@@ -5,10 +5,12 @@ import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
@@ -97,5 +99,15 @@ public class ItemHelper {
             head.setItemMeta(meta);
         }
         return head;
+    }
+
+    public static ItemStack createLeatherArmor(Material material, Color color) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta instanceof LeatherArmorMeta leatherMeta) {
+            leatherMeta.setColor(color);
+            item.setItemMeta(leatherMeta);
+        }
+        return item;
     }
 }

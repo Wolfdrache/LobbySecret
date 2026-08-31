@@ -37,6 +37,7 @@ public class FileManager {
             int number = (int) secretMap.get("number");
             String name = (String) secretMap.get("name");
             Location location = readLocation((String) secretMap.get("location"));
+            location.setWorld(getSecretsWorld());
             int reward = (int) secretMap.get("reward");
             Material material = Material.valueOf((String) secretMap.get("material"));
             String headTexture = secretMap.get("headTexture") == null ? null : (String) secretMap.get("headTexture");
@@ -53,7 +54,9 @@ public class FileManager {
         double x = Double.parseDouble(parts[0]);
         double y = Double.parseDouble(parts[1]);
         double z = Double.parseDouble(parts[2]);
-        return new Location(getSecretsWorld(), x, y, z);
+        double yaw = parts.length >= 4 ? Double.parseDouble(parts[3]) : 0.0;
+        double pitch = parts.length >= 5 ? Double.parseDouble(parts[4]) : 0.0;
+        return new Location(null , x, y, z, (float) yaw, (float) pitch);
     }
 
     public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {
@@ -95,5 +98,18 @@ public class FileManager {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
         String worldName = config.getString("world");
         return plugin.getServer().getWorld(worldName);
+    }
+
+    public Location getNpcLocation() {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
+        String locationString = config.getString("npc.location");
+        if (locationString == null) {
+            return null;
+        }
+        Location location = readLocation(locationString);
+        String worldName = config.getString("npc.world");
+        World world = plugin.getServer().getWorld(worldName);
+        location.setWorld(world);
+        return location;
     }
 }

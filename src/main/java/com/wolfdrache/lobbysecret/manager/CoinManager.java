@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.manager;
 
 import org.bukkit.entity.Player;
 
+import com.wolfdrache.lobbysecret.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.models.LobbySecretData;
 
 import net.milkbowl.vault.economy.Economy;
@@ -17,7 +18,8 @@ public class CoinManager {
     public void rewardPlayer(Player player, LobbySecretData secret) {
         if (economy != null) {
             economy.depositPlayer(player, secret.reward());
-            player.sendMessage("Du hast das Lobby-Secret " + secret.name() + " gefunden und " + secret.reward() + " Münzen erhalten!");
+            MessageHelper.sendMessage(player, "Du hast das Lobby-Secret Nummer " + secret.number() + " " + secret.name() + " gefunden.");
+            MessageHelper.sendMessage(player, "Belohnung: " + secret.reward() + " Coins erhalten.");
         }
     }
 }
