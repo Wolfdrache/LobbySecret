@@ -21,6 +21,7 @@ public class ConnectionListener implements Listener {
 
     @EventHandler 
     public void onPlayerQuit(PlayerQuitEvent event) {
-        // Handle player quit event if necessary
+        secretManager.savePlayerSecrets(event.getPlayer());
+        secretManager.playerSecrets.remove(event.getPlayer());
     }
 }
