@@ -1,0 +1,98 @@
+package com.wolfdrache.lobbysecret.manager;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+
+import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.models.PlayerSecret;
+
+public class FileManager {
+    private LobbySecret plugin;
+
+    private final File secretsFile;
+    private final File playerSecretsFile;
+
+    public FileManager(LobbySecret plugin) {
+        this.plugin = plugin;
+        this.secretsFile = new File(plugin.getDataFolder(), "lobbysecrets.yml");
+        this.playerSecretsFile = new File(plugin.getDataFolder(), "playersecrets.yml");
+    }
+
+    public List<LobbySecretData> loadSecrets() {
+        List<LobbySecretData> secrets = new ArrayList<>();
+
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
+        List<Map<?, ?>> secretList = config.getMapList("secrets");
+        for (Map<?, ?> secretMap : secretList) {
+            int number = (int) secretMap.get("number");
+            String name = (String) secretMap.get("name");
+            Location location = readLocation((String) secretMap.get("location"));
+            int reward = (int) secretMap.get("reward");
+            Material material = Material.valueOf((String) secretMap.get("material"));
+            String headTexture = secretMap.get("headTexture") == null ? null : (String) secretMap.get("headTexture");
+            int radius = (int) secretMap.get("radius");
+
+            secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, radius));
+        }
+        return secrets;
+    }
+
+    private Location readLocation(String string) {
+        String[] parts = string.split(" ");
+        double x = Double.parseDouble(parts[0]);
+        double y = Double.parseDouble(parts[1]);
+        double z = Double.parseDouble(parts[2]);
+        return new Location(getSecretsWorld(), x, y, z);
+    }
+
+    public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerSecretsFile);
+        String uuid = player.getUniqueId().toString();
+        if (!config.contains(uuid)) {
+            return new PlayerSecret(new ArrayList<>());
+        }
+        List<Integer> foundIds = config.getIntegerList(uuid + ".found");
+        List<LobbySecretData> found = new ArrayList<>();
+        for (Integer id : foundIds) {
+            for (LobbySecretData secret : allSecrets) {
+                if (secret.number() == id) {
+                    found.add(secret);
+                    break;
+                }
+            }
+        }
+        return new PlayerSecret(found);
+    }
+
+    public void savePlayerSecret(Player player, PlayerSecret playerSecret) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerSecretsFile);
+        String uuid = player.getUniqueId().toString();
+        List<Integer> foundIds = new ArrayList<>();
+        for (LobbySecretData secret : playerSecret.foundSecrets()) {
+            foundIds.add(secret.number());
+        }
+        config.set(uuid + ".name", player.getName());
+        config.set(uuid + ".found", foundIds);
+        try {
+            config.save(playerSecretsFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public World getSecretsWorld() {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
+        String worldName = config.getString("world");
+        return plugin.getServer().getWorld(worldName);
+    }
+}
