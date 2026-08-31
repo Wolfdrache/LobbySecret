@@ -54,18 +54,20 @@ public class LobbySecretGui implements Listener {
         Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("Lobby-Secrets: " + (page+1)));
         for (int i = 0; i < inventory.getSize(); i++) {
             if (!freeSlots.contains(i)) {
-                inventory.setItem(i, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
+                inventory.setItem(i, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
             }
         }
 
         inventory.setItem(0, new ItemStack(Material.WRITABLE_BOOK));
+        inventory.setItem(1, ItemHelper.createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0="));
         inventory.setItem(2, new ItemStack(Material.CAKE));
-        inventory.setItem(3, ItemHelper.createFillerItem(Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(4, ItemHelper.createPlayerHead(player));
+        inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
         inventory.setItem(6, new ItemStack(Material.TOTEM_OF_UNDYING));
-        inventory.setItem(7, ItemHelper.createFillerItem(Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(8, new ItemStack(Material.COMPARATOR));
-        inventory.setItem(15, ItemHelper.createFillerItem(Material.GREEN_STAINED_GLASS_PANE));
+        inventory.setItem(15, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
         inventory.setItem(18, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
         inventory.setItem(26, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
         inventory.setItem(27, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
@@ -105,6 +107,7 @@ public class LobbySecretGui implements Listener {
         if (!event.getView().getTopInventory().equals(data.inventory)) return;
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null) return;
         if (clickedItem.equals(previousArrow)) {
             open(player, data.page - 1);
         } else if (clickedItem.equals(nextArrow)) {

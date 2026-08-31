@@ -10,6 +10,6 @@ public record LobbySecretData(
     int reward,
     Material material,
     String headTexture,
+    String playerName,
     int radius
-) {
-}
+) { }

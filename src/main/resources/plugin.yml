@@ -10,3 +10,15 @@ commands:
   lobbysecretui:
     description: Opens the LobbySecret UI
     usage: /lobbysecretui
+  secrethead:
+    description: Gives the player the secret head
+    usage: /secrethead
+    permission: lobbysecret.secrethead
+
+permissions:
+  lobbysecret.secrethead:
+    description: Allows the use of the /secrethead command.
+    default: false
+  lobbysecret.hanging:
+    description: Allows user to interact with hanging entities (item frames, paintings, etc.)
+    default: false

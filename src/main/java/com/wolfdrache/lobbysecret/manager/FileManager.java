@@ -41,9 +41,10 @@ public class FileManager {
             int reward = (int) secretMap.get("reward");
             Material material = Material.valueOf((String) secretMap.get("material"));
             String headTexture = secretMap.get("headTexture") == null ? null : (String) secretMap.get("headTexture");
+            String playerName = secretMap.get("playerName") == null ? null : (String) secretMap.get("playerName");
             int radius = (int) secretMap.get("radius");
 
-            secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, radius));
+            secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, playerName, radius));
         }
         secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
         return secrets;

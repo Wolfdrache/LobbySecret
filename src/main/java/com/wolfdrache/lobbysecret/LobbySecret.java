@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret;
 
+import com.wolfdrache.lobbysecret.commands.SecretHeadCommand;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
@@ -52,6 +53,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbySecretGui, this), this);
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbySecretGui));
+        getCommand("secrethead").setExecutor(new SecretHeadCommand());
 
         Location npcLocation = fileManager.getNpcLocation();
         Chunk npcChunk = npcLocation.getChunk();

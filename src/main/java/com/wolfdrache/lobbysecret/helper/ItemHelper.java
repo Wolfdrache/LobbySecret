@@ -63,7 +63,12 @@ public class ItemHelper {
         if (secret.material() == null || secret.material() == Material.AIR) {
             item = new ItemStack(Material.LIME_DYE);
         } else if (secret.material() == Material.PLAYER_HEAD) {
-            item = createTexturedHead(secret.headTexture());
+            if (secret.headTexture() != null && !secret.headTexture().isEmpty()) {
+                item = createTexturedHead(secret.headTexture());
+            } else {
+                OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(secret.playerName());
+                item = createPlayerHead(offlinePlayer);
+            }
         } else {
             item = new ItemStack(secret.material());
         }
@@ -109,5 +114,9 @@ public class ItemHelper {
             item.setItemMeta(leatherMeta);
         }
         return item;
+    }
+
+    public static ItemStack getSecretPresent() {
+        return createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxNWY1MzdmZTdhZjZmNWFhNmViOThhZDY5MDJjMTNkMDVmYjM2YzE2YjMxMWVkODMyYjA5YjU5ODgyOCJ9fX0=");
     }
 }
