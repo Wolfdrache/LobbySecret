@@ -1,4 +1,5 @@
 package com.wolfdrache.lobbysecret.models;
+
 import org.bukkit.Location;
 import org.bukkit.Material;
 

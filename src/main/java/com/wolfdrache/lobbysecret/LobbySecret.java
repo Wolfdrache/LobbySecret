@@ -4,11 +4,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import com.wolfdrache.lobbysecret.commands.LobbySecretCommand;
 import com.wolfdrache.lobbysecret.listener.ConnectionListener;
 import com.wolfdrache.lobbysecret.listener.LobbySecretListener;
 import com.wolfdrache.lobbysecret.manager.CoinManager;
 import com.wolfdrache.lobbysecret.manager.FileManager;
 import com.wolfdrache.lobbysecret.manager.SecretManager;
+import com.wolfdrache.lobbysecret.ui.LobbySecretGui;
 
 import net.milkbowl.vault.economy.Economy;
 
@@ -19,6 +21,8 @@ public class LobbySecret extends JavaPlugin {
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
+
+    private LobbySecretGui lobbySecretGui;
 
     @Override
     public void onEnable(){
@@ -33,8 +37,13 @@ public class LobbySecret extends JavaPlugin {
 
         secretManager = new SecretManager(fileManager, coinManager);
 
+        lobbySecretGui = new LobbySecretGui(secretManager);
+
+        getServer().getPluginManager().registerEvents(lobbySecretGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager), this);
         getServer().getPluginManager().registerEvents(new ConnectionListener(secretManager), this);
+
+        getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbySecretGui));
 
         getLogger().info("LobbySecret has been enabled!");
     }

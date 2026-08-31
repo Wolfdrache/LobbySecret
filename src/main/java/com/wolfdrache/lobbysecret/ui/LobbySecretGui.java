@@ -1,0 +1,106 @@
+package com.wolfdrache.lobbysecret.ui;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+
+import com.wolfdrache.lobbysecret.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.manager.SecretManager;
+import com.wolfdrache.lobbysecret.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.models.PlayerSecret;
+
+public class LobbySecretGui implements Listener {
+    private static class Data {
+        public int page;
+        public Inventory inventory;
+        public Data(int page, Inventory inventory) {
+            this.page = page;
+            this.inventory = inventory;
+        }
+    }
+
+    private final SecretManager secretManager;
+
+    private final Map<Player, Data> playerDataMap = new HashMap<>();
+
+    private final List<Integer> freeSlots = new ArrayList<>(List.of(
+        19, 20, 21, 22, 23, 24, 25,
+        28, 29, 30, 31, 32, 33, 34,
+        37, 38, 39, 40, 41, 42, 43)
+    );
+    private final ItemStack nextArrow = ItemHelper.createNextArrow(true);
+    private final ItemStack previousArrow = ItemHelper.createNextArrow(false);
+
+    private final int maxPages;
+
+    public LobbySecretGui(SecretManager secretManager) {
+        this.secretManager = secretManager;
+        maxPages = secretManager.secrets.size() / freeSlots.size();
+    }
+
+    public void open(Player player, int page) {
+        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("Lobby-Secrets: " + (page+1)));
+        for (int i = 0; i < inventory.getSize(); i++) {
+            if (!freeSlots.contains(i)) {
+                inventory.setItem(i, ItemHelper.createFillerItem());
+            }
+        }
+        if (page > 0) {
+            inventory.setItem(45, previousArrow);
+        }
+        if (page < maxPages) {
+            inventory.setItem(53, nextArrow);
+        }
+
+        PlayerSecret playerSecret = secretManager.playerSecrets.get(player);
+        List<LobbySecretData> lobbySecrets;
+        int firstSecret = page * freeSlots.size();
+        int lastSecret = Math.min(firstSecret + freeSlots.size(), secretManager.secrets.size());
+        lobbySecrets = secretManager.secrets.subList(firstSecret, lastSecret);
+        for (int i = 0; i < lobbySecrets.size(); i++) {
+            LobbySecretData secret = lobbySecrets.get(i);
+            if (playerSecret.foundSecrets().contains(secret)) {
+                inventory.setItem(freeSlots.get(i), ItemHelper.lobbySecretItem(secret));
+            } else {
+                inventory.setItem(freeSlots.get(i), ItemHelper.createHiddenSecret(secret));
+            }
+        }
+        playerDataMap.put(player, new Data(page, inventory));
+        player.openInventory(inventory);
+    }
+
+    @EventHandler 
+    public void onInventoryClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        if (!playerDataMap.containsKey(player)) return;
+        Data data = playerDataMap.get(player);
+        if (!event.getView().getTopInventory().equals(data.inventory)) return;
+        event.setCancelled(true);
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem.equals(previousArrow)) {
+            open(player, data.page - 1);
+        } else if (clickedItem.equals(nextArrow)) {
+            open(player, data.page + 1);
+        }
+    }
+
+    @EventHandler 
+    public void onInventoryClose(InventoryCloseEvent event) {
+        Player player = (Player) event.getPlayer();
+        if (!playerDataMap.containsKey(player)) return;
+        if (event.getView().getTopInventory().equals(playerDataMap.get(player).inventory)) {
+            playerDataMap.remove(player);
+        }
+    }
+}

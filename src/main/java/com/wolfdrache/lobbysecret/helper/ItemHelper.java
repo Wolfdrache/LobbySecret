@@ -1,0 +1,86 @@
+package com.wolfdrache.lobbysecret.helper;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+
+import com.destroystokyo.paper.profile.PlayerProfile;
+import com.destroystokyo.paper.profile.ProfileProperty;
+import com.wolfdrache.lobbysecret.models.LobbySecretData;
+
+import net.kyori.adventure.text.Component;
+
+public class ItemHelper {
+    public static ItemStack createFillerItem() {
+        ItemStack item = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(" "));
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+    
+    public static ItemStack createNextArrow(boolean next) {
+        ItemStack item = new ItemStack(Material.ARROW);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            if (next) {
+                meta.displayName(MessageHelper.createComponent("§aNexte Seite"));
+            } else {
+                meta.displayName(MessageHelper.createComponent("§aVorherige Seite"));
+            }
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+    
+    public static ItemStack createHiddenSecret(LobbySecretData secret) {
+        ItemStack item = new ItemStack(Material.GRAY_DYE);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent("§7???"));
+            List<Component> lore = new ArrayList<>();
+            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + secret.number()));
+            lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack lobbySecretItem(LobbySecretData secret) {
+        ItemStack item;
+        if (secret.material() == null || secret.material() == Material.AIR) {
+            item = new ItemStack(Material.LIME_DYE);
+        } else if (secret.material() == Material.PLAYER_HEAD) {
+            item = new ItemStack(Material.PLAYER_HEAD);
+            SkullMeta meta = (SkullMeta) item.getItemMeta();
+
+            PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID());
+            profile.setProperty(new ProfileProperty("textures", secret.headTexture()));
+
+            meta.setPlayerProfile(profile);
+
+            item.setItemMeta(meta);
+        } else {
+            item = new ItemStack(secret.material());
+        }
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(secret.name()));
+            List<Component> lore = new ArrayList<>();
+            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + secret.number()));
+            lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+}

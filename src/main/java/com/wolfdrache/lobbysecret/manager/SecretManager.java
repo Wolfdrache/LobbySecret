@@ -11,6 +11,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 
+import com.wolfdrache.lobbysecret.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.models.PlayerSecret;
 
@@ -44,10 +45,10 @@ public class SecretManager {
             world.getBlockAt(secret.location()).setType(Material.SPRUCE_SIGN);
         }
         Sign sign = (Sign) world.getBlockAt(secret.location()).getState();
-        sign.setLine(0, "§k-§f----------§k-");
-        sign.setLine(1, "§bSecret §e#" + formatNumber(secret.number()));
-        sign.setLine(2, "§a" + secret.name());
-        sign.setLine(3, "§k-§f----------§k-");
+        sign.line(0, MessageHelper.createComponent("§k-§f----------§k-"));
+        sign.line(1, MessageHelper.createComponent("§bSecret §e#" + formatNumber(secret.number())));
+        sign.line(2, MessageHelper.createComponent("§a" + secret.name()));
+        sign.line(3, MessageHelper.createComponent("§k-§f----------§k-"));
         sign.update();
     }
     private String formatNumber(int number) {
