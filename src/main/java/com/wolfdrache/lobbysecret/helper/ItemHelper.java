@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -17,8 +18,8 @@ import com.wolfdrache.lobbysecret.models.LobbySecretData;
 import net.kyori.adventure.text.Component;
 
 public class ItemHelper {
-    public static ItemStack createFillerItem() {
-        ItemStack item = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
+    public static ItemStack createFillerItem(Material material) {
+        ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent(" "));
@@ -60,15 +61,7 @@ public class ItemHelper {
         if (secret.material() == null || secret.material() == Material.AIR) {
             item = new ItemStack(Material.LIME_DYE);
         } else if (secret.material() == Material.PLAYER_HEAD) {
-            item = new ItemStack(Material.PLAYER_HEAD);
-            SkullMeta meta = (SkullMeta) item.getItemMeta();
-
-            PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID());
-            profile.setProperty(new ProfileProperty("textures", secret.headTexture()));
-
-            meta.setPlayerProfile(profile);
-
-            item.setItemMeta(meta);
+            item = createTexturedHead(secret.headTexture());
         } else {
             item = new ItemStack(secret.material());
         }
@@ -82,5 +75,27 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public static ItemStack createTexturedHead(String texture) {
+        ItemStack item = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta meta = (SkullMeta) item.getItemMeta();
+
+        PlayerProfile profile = Bukkit.createProfile(UUID.randomUUID());
+        profile.setProperty(new ProfileProperty("textures", texture));
+
+        meta.setPlayerProfile(profile);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public static ItemStack createPlayerHead(OfflinePlayer offlinePlayer) {
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta meta = (SkullMeta) head.getItemMeta();
+        if (meta != null) {
+            meta.setOwningPlayer(offlinePlayer);
+            head.setItemMeta(meta);
+        }
+        return head;
     }
 }

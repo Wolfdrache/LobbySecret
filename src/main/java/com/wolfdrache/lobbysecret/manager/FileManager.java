@@ -44,6 +44,7 @@ public class FileManager {
 
             secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, radius));
         }
+        secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
         return secrets;
     }
 

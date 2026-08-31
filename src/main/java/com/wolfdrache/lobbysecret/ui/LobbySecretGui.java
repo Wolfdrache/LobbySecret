@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -53,9 +54,25 @@ public class LobbySecretGui implements Listener {
         Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("Lobby-Secrets: " + (page+1)));
         for (int i = 0; i < inventory.getSize(); i++) {
             if (!freeSlots.contains(i)) {
-                inventory.setItem(i, ItemHelper.createFillerItem());
+                inventory.setItem(i, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
             }
         }
+
+        inventory.setItem(0, new ItemStack(Material.WRITABLE_BOOK));
+        inventory.setItem(2, new ItemStack(Material.CAKE));
+        inventory.setItem(3, ItemHelper.createFillerItem(Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(4, ItemHelper.createPlayerHead(player));
+        inventory.setItem(6, new ItemStack(Material.TOTEM_OF_UNDYING));
+        inventory.setItem(7, ItemHelper.createFillerItem(Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(8, new ItemStack(Material.COMPARATOR));
+        inventory.setItem(15, ItemHelper.createFillerItem(Material.GREEN_STAINED_GLASS_PANE));
+        inventory.setItem(18, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(26, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(27, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(35, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(36, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(44, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+
         if (page > 0) {
             inventory.setItem(45, previousArrow);
         }
