@@ -5,7 +5,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.lobbysecret.models.LobbySecretData;
@@ -25,6 +28,30 @@ public class SecretManager {
         this.world = fileManager.getSecretsWorld();
 
         this.secrets.addAll(fileManager.loadSecrets());
+
+        loadAllSigns();
+    }
+
+    private void loadAllSigns() {
+        for (LobbySecretData secret : secrets) {
+            loadSign(secret);
+        }
+    }
+
+    private void loadSign(LobbySecretData secret) {
+        Block block = world.getBlockAt(secret.location());
+        if (!(block.getState() instanceof Sign)) {
+            world.getBlockAt(secret.location()).setType(Material.SPRUCE_SIGN);
+        }
+        Sign sign = (Sign) world.getBlockAt(secret.location()).getState();
+        sign.setLine(0, "§k-§f----------§k-");
+        sign.setLine(1, "§bSecret §e#" + formatNumber(secret.number()));
+        sign.setLine(2, "§a" + secret.name());
+        sign.setLine(3, "§k-§f----------§k-");
+        sign.update();
+    }
+    private String formatNumber(int number) {
+        return String.format("%03d", number);
     }
 
     public void loadPlayerSecrets(Player player) {
