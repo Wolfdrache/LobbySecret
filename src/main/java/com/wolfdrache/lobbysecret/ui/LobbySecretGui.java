@@ -47,7 +47,15 @@ public class LobbySecretGui implements Listener {
 
     public LobbySecretGui(SecretManager secretManager) {
         this.secretManager = secretManager;
-        maxPages = secretManager.secrets.size() / freeSlots.size();
+        maxPages = calculateMaxPages();
+    }
+
+    private int calculateMaxPages() {
+        int maxPages = secretManager.secrets.size() / freeSlots.size();
+        if (secretManager.secrets.size() % freeSlots.size() == 0) {
+            maxPages--;
+        }
+        return maxPages;
     }
 
     public void open(Player player, int page) {
