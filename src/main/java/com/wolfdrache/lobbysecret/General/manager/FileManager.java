@@ -15,17 +15,20 @@ import org.bukkit.entity.Player;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
+import com.wolfdrache.lobbysecret.MinecartRoad.RoadModel;
 
 public class FileManager {
     private LobbySecret plugin;
 
     private final File secretsFile;
     private final File playerSecretsFile;
+    private final File minecartRoadsFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
         this.secretsFile = new File(plugin.getDataFolder(), "lobbysecrets.yml");
         this.playerSecretsFile = new File(plugin.getDataFolder(), "playersecrets.yml");
+        this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -112,5 +115,25 @@ public class FileManager {
         World world = plugin.getServer().getWorld(worldName);
         location.setWorld(world);
         return location;
+    }
+
+    public List<RoadModel> loadMinecartRoads() {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(minecartRoadsFile);
+        List<RoadModel> roads = new ArrayList<>();
+        List<Map<?, ?>> roadMaps = config.getMapList("roads");
+        for (Map<?, ?> roadMap : roadMaps) {
+            String worldName = (String) roadMap.get("worldName");
+            World world = plugin.getServer().getWorld(worldName);
+            Location start = readLocation((String) roadMap.get("start"));
+            Location end = readLocation((String) roadMap.get("end"));
+            Location button = readLocation((String) roadMap.get("button"));
+            Location wrongWay = readLocation((String) roadMap.get("wrongWay"));
+            if (start != null) start.setWorld(world);
+            if (end != null) end.setWorld(world);
+            if (button != null) button.setWorld(world);
+            if (wrongWay != null) wrongWay.setWorld(world);
+            roads.add(new RoadModel(start, end, button, wrongWay));
+        }
+        return roads;
     }
 }

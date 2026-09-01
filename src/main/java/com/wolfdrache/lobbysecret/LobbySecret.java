@@ -16,6 +16,8 @@ import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.LobbySecretCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.SecretHeadCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
+import com.wolfdrache.lobbysecret.MinecartRoad.RoadListener;
+import com.wolfdrache.lobbysecret.MinecartRoad.RoadManager;
 
 import net.milkbowl.vault.economy.Economy;
 
@@ -26,10 +28,10 @@ public class LobbySecret extends JavaPlugin {
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
-
     private LobbySecretGui lobbySecretGui;
-
     private ArmorStand npc;
+
+    private RoadManager roadManager;
 
     @Override
     public void onEnable(){
@@ -61,6 +63,10 @@ public class LobbySecret extends JavaPlugin {
         this.npc = NpcHelper.summonArmorStandNpc(npcLocation);
 
         getLogger().info("LobbySecret has been enabled!");
+
+
+        roadManager = new RoadManager(fileManager);
+        getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
     }
     
     @Override

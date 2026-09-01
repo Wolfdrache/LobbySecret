@@ -1,0 +1,6 @@
+roads:
+  - worldName: "world"
+    start: "30.5 70 23.5"
+    end: "40.5 70 23.5"
+    button: "35 70 23"
+    wrongWay: "30.5 70 20.5"
