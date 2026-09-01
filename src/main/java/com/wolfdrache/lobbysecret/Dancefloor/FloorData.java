@@ -1,0 +1,36 @@
+package com.wolfdrache.lobbysecret.Dancefloor;
+
+import org.bukkit.Location;
+
+public class FloorData {
+    public static class FloorArea {
+        public final Location cornerMax;
+        public final Location cornerMin;
+
+        public FloorArea(Location corner1, Location corner2) {
+            this.cornerMax = new Location(corner1.getWorld(), Math.max(corner1.getX(), corner2.getX()), Math.max(corner1.getY(), corner2.getY()), Math.max(corner1.getZ(), corner2.getZ()));
+            this.cornerMin = new Location(corner1.getWorld(), Math.min(corner1.getX(), corner2.getX()), Math.min(corner1.getY(), corner2.getY()), Math.min(corner1.getZ(), corner2.getZ()));
+        }
+
+        public boolean isInside(Location location) {
+            if (!location.getWorld().equals(cornerMin.getWorld())) {
+                return false;
+            }
+            double x = location.getX();
+            double y = location.getY();
+            double z = location.getZ();
+            return x >= cornerMin.getX() && x <= cornerMax.getX()
+                && y >= cornerMin.getY() && y <= cornerMax.getY()
+                && z >= cornerMin.getZ() && z <= cornerMax.getZ();
+        }
+    }
+    public FloorMode mode;
+
+    public final FloorArea area;
+    public final FloorArea detectionArea;
+
+    public FloorData(FloorArea area, FloorArea detectionArea) {
+        this.area = area;
+        this.detectionArea = detectionArea;
+    }
+}

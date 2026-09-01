@@ -41,7 +41,7 @@ public class ProtectionListener implements Listener {
         if (!(event.getVehicle() instanceof Boat boat)) return;
         if (!boat.getLocation().getBlock().getWorld().getName().equalsIgnoreCase("world")) return;
 
-        if (!(boat.getPassenger() instanceof Player driver)) {
+        if (!(boat.getPassengers().get(0) instanceof Player driver)) {
             boat.teleport(event.getFrom());
             return;
         }
