@@ -1,9 +1,9 @@
-package com.wolfdrache.lobbysecret.manager;
+package com.wolfdrache.lobbysecret.General.manager;
 
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 import net.milkbowl.vault.economy.Economy;
 

@@ -1,6 +1,5 @@
 package com.wolfdrache.lobbysecret;
 
-import com.wolfdrache.lobbysecret.commands.SecretHeadCommand;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
@@ -8,15 +7,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import com.wolfdrache.lobbysecret.commands.LobbySecretCommand;
-import com.wolfdrache.lobbysecret.helper.NpcHelper;
-import com.wolfdrache.lobbysecret.listener.ConnectionListener;
-import com.wolfdrache.lobbysecret.listener.InteractionListener;
-import com.wolfdrache.lobbysecret.listener.LobbySecretListener;
-import com.wolfdrache.lobbysecret.manager.CoinManager;
-import com.wolfdrache.lobbysecret.manager.FileManager;
-import com.wolfdrache.lobbysecret.manager.SecretManager;
-import com.wolfdrache.lobbysecret.ui.LobbySecretGui;
+import com.wolfdrache.lobbysecret.General.listener.ProtectionListener;
+import com.wolfdrache.lobbysecret.General.manager.CoinManager;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.LobbySecretListener;
+import com.wolfdrache.lobbysecret.LobbySecrets.NpcHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.commands.LobbySecretCommand;
+import com.wolfdrache.lobbysecret.LobbySecrets.commands.SecretHeadCommand;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 
 import net.milkbowl.vault.economy.Economy;
 
@@ -48,9 +47,8 @@ public class LobbySecret extends JavaPlugin {
         lobbySecretGui = new LobbySecretGui(secretManager);
 
         getServer().getPluginManager().registerEvents(lobbySecretGui, this);
-        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager), this);
-        getServer().getPluginManager().registerEvents(new ConnectionListener(secretManager), this);
-        getServer().getPluginManager().registerEvents(new InteractionListener(lobbySecretGui, this), this);
+        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbySecretGui, this), this);
+        getServer().getPluginManager().registerEvents(new ProtectionListener(), this);
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbySecretGui));
         getCommand("secrethead").setExecutor(new SecretHeadCommand());

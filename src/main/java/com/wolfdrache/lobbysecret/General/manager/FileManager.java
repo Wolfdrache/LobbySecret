@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.manager;
+package com.wolfdrache.lobbysecret.General.manager;
 
 import java.io.File;
 import java.io.IOException;
@@ -13,8 +13,8 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
-import com.wolfdrache.lobbysecret.models.LobbySecretData;
-import com.wolfdrache.lobbysecret.models.PlayerSecret;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 
 public class FileManager {
     private LobbySecret plugin;

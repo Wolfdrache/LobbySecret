@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.manager;
+package com.wolfdrache.lobbysecret.LobbySecrets;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,9 +11,11 @@ import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.models.LobbySecretData;
-import com.wolfdrache.lobbysecret.models.PlayerSecret;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.General.manager.CoinManager;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 
 public class SecretManager {
     private final FileManager fileManager;

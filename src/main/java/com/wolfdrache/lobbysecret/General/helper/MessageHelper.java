@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.helper;
+package com.wolfdrache.lobbysecret.General.helper;
 
 import org.bukkit.entity.Player;
 

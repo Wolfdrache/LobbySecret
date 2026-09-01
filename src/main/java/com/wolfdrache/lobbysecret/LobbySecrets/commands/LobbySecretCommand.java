@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.commands;
+package com.wolfdrache.lobbysecret.LobbySecrets.commands;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.ui.LobbySecretGui;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 
 public class LobbySecretCommand implements TabExecutor {
     private final LobbySecretGui lobbySecretGui;

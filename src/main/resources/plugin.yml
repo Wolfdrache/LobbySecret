@@ -22,3 +22,6 @@ permissions:
   lobbysecret.hanging:
     description: Allows user to interact with hanging entities (item frames, paintings, etc.)
     default: false
+  lobbysecret.boat:
+    description: Allows user to interact with boats.
+    default: false

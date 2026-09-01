@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.helper;
+package com.wolfdrache.lobbysecret.General.helper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +15,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
-import com.wolfdrache.lobbysecret.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 import net.kyori.adventure.text.Component;
 

@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.ui;
+package com.wolfdrache.lobbysecret.LobbySecrets.ui;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -15,11 +15,11 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import com.wolfdrache.lobbysecret.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.manager.SecretManager;
-import com.wolfdrache.lobbysecret.models.LobbySecretData;
-import com.wolfdrache.lobbysecret.models.PlayerSecret;
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 
 public class LobbySecretGui implements Listener {
     private static class Data {

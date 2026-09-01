@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.models;
+package com.wolfdrache.lobbysecret.LobbySecrets.models;
 import java.util.List;
 
 public record PlayerSecret(

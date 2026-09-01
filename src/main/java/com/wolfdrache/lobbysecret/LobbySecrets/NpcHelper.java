@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.helper;
+package com.wolfdrache.lobbysecret.LobbySecrets;
 
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -6,6 +6,9 @@ import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.util.EulerAngle;
+
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 public class NpcHelper {
     public static final String npcTag = "LobbySecretNPC";
