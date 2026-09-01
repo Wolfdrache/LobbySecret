@@ -13,6 +13,8 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
+import com.wolfdrache.lobbysecret.Dancefloor.FloorData.FloorArea;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadModel;
@@ -23,12 +25,14 @@ public class FileManager {
     private final File secretsFile;
     private final File playerSecretsFile;
     private final File minecartRoadsFile;
+    private final File danceFloorsFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
         this.secretsFile = new File(plugin.getDataFolder(), "lobbysecrets.yml");
         this.playerSecretsFile = new File(plugin.getDataFolder(), "playersecrets.yml");
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
+        this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -135,5 +139,28 @@ public class FileManager {
             roads.add(new RoadModel(start, end, button, wrongWay));
         }
         return roads;
+    }
+
+    public List<FloorData> loadDanceFloors() {
+        List<FloorData> floors = new ArrayList<>();
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(danceFloorsFile);
+        List<Map<?, ?>> floorMaps = config.getMapList("floors");
+        for (Map<?, ?> floorMap : floorMaps) {
+            String worldName = (String) floorMap.get("worldName");
+            World world = plugin.getServer().getWorld(worldName);
+            Location corner1 = readLocation((String) floorMap.get("corner1"));
+            if (corner1 != null) corner1.setWorld(world);
+            Location corner2 = readLocation((String) floorMap.get("corner2"));
+            if (corner2 != null) corner2.setWorld(world);
+            FloorArea floor = new FloorArea(corner1, corner2);
+
+            Location detectioncorner1 = readLocation((String) floorMap.get("detectioncorner1"));
+            if (detectioncorner1 != null) detectioncorner1.setWorld(world);
+            Location detectioncorner2 = readLocation((String) floorMap.get("detectioncorner2"));
+            if (detectioncorner2 != null) detectioncorner2.setWorld(world);
+            FloorArea detection = new FloorArea(detectioncorner1, detectioncorner2);
+            floors.add(new FloorData(floor, detection));
+        }
+        return floors;
     }
 }

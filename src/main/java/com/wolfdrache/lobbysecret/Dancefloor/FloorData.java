@@ -1,5 +1,8 @@
 package com.wolfdrache.lobbysecret.Dancefloor;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.bukkit.Location;
 
 public class FloorData {
@@ -28,6 +31,8 @@ public class FloorData {
 
     public final FloorArea area;
     public final FloorArea detectionArea;
+    
+    public final Set<Location> activeLamps = new HashSet<>();
 
     public FloorData(FloorArea area, FloorArea detectionArea) {
         this.area = area;
