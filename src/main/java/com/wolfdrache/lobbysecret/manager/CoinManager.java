@@ -18,8 +18,8 @@ public class CoinManager {
     public void rewardPlayer(Player player, LobbySecretData secret) {
         if (economy != null) {
             economy.depositPlayer(player, secret.reward());
-            MessageHelper.sendMessage(player, "Du hast das Lobby-Secret Nummer " + secret.number() + " " + secret.name() + " gefunden.");
-            MessageHelper.sendMessage(player, "Belohnung: " + secret.reward() + " Coins erhalten.");
+            MessageHelper.sendMessage(player, "§eDu hast das Lobby-Secret Nummer " + secret.number() + " §3" + secret.name() + " §egefunden.");
+            MessageHelper.sendMessage(player, "§eBelohnung: §3" + secret.reward() + " Coins §eerhalten.");
         }
     }
 }

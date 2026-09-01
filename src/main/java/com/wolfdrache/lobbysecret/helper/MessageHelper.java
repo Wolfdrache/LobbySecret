@@ -15,4 +15,8 @@ public class MessageHelper {
     public static void sendMessage(Player player, String message) {
         player.sendMessage(prefix + message);
     }
+    
+    public static String formatNumber(int number) {
+        return String.format("%03d", number);
+    }
 }

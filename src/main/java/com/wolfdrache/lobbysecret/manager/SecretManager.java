@@ -46,13 +46,10 @@ public class SecretManager {
         }
         Sign sign = (Sign) world.getBlockAt(secret.location()).getState();
         sign.line(0, MessageHelper.createComponent("§f§k-§f----------§k-"));
-        sign.line(1, MessageHelper.createComponent("§bSecret §e#" + formatNumber(secret.number())));
+        sign.line(1, MessageHelper.createComponent("§bSecret §e#" + MessageHelper.formatNumber(secret.number())));
         sign.line(2, MessageHelper.createComponent("§a" + secret.name()));
         sign.line(3, MessageHelper.createComponent("§f§k-§f----------§k-"));
         sign.update();
-    }
-    private String formatNumber(int number) {
-        return String.format("%03d", number);
     }
 
     public void loadPlayerSecrets(Player player) {

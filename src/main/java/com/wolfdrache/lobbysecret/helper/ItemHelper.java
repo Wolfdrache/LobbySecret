@@ -50,7 +50,7 @@ public class ItemHelper {
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent("§7???"));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + secret.number()));
+            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
             lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
             meta.lore(lore);
             item.setItemMeta(meta);
@@ -74,9 +74,9 @@ public class ItemHelper {
         }
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(secret.name()));
+            meta.displayName(MessageHelper.createComponent("§e#" + MessageHelper.formatNumber(secret.number()) + " §3" + secret.name()));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + secret.number()));
+            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
             lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
             meta.lore(lore);
             item.setItemMeta(meta);
