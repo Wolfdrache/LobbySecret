@@ -35,12 +35,14 @@ public class RoadListener implements Listener {
         if (!event.getVehicle().getScoreboardTags().contains(roadManager.ROAD_MINECART_TAG)) return;
         Player player = (Player) minecart.getPassengers().get(0);
         RoadModel road = roadManager.activeRides.get(player);
-        if (road.end().distance(minecart.getLocation()) <= 0.25) {
+        if (road.end().distance(minecart.getLocation()) <= 0.1) {
             roadManager.activeRides.remove(player);
+            minecart.removePassenger(player);
             minecart.remove();
             return;
-        } else if (road.wrongWay().distance(minecart.getLocation()) <= 0.25) {
+        } else if (road.wrongWay().distance(minecart.getLocation()) <= 0.1) {
             roadManager.activeRides.remove(player);
+            minecart.removePassenger(player);
             minecart.remove();
             return;
         }
@@ -52,6 +54,7 @@ public class RoadListener implements Listener {
         if (!minecart.getScoreboardTags().contains(roadManager.ROAD_MINECART_TAG)) return;
         Player player = (Player) event.getEntity();
         roadManager.activeRides.remove(player);
+        minecart.removePassenger(player);
         minecart.remove();
     }
 }
