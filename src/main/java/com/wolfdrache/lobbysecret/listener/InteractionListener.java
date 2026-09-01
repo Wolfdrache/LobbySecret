@@ -2,7 +2,6 @@ package com.wolfdrache.lobbysecret.listener;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
-import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Hanging;
 import org.bukkit.entity.ItemFrame;
@@ -39,7 +38,7 @@ public class InteractionListener implements Listener {
     @EventHandler
     public void onPlayerInteract(PlayerInteractAtEntityEvent event) {
         if (!(event.getRightClicked() instanceof ItemFrame itemFrame)) return;
-        if (!itemFrame.getWorld().getName().equals("world")) return;
+        if (!itemFrame.getWorld().getName().equalsIgnoreCase("world")) return;
         Player player = event.getPlayer();
         if (player.hasPermission("lobbysecret.hanging") && player.getGameMode() == GameMode.CREATIVE) return;
         event.setCancelled(true);
@@ -48,7 +47,7 @@ public class InteractionListener implements Listener {
     @EventHandler 
     public void onHangingDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Hanging hanging)) return;
-        if (!hanging.getWorld().getName().equals("world")) return;
+        if (!hanging.getWorld().getName().equalsIgnoreCase("world")) return;
         if (event instanceof EntityDamageByEntityEvent damageByEntityEvent) {
             if (damageByEntityEvent.getDamager() instanceof Player player) {
                 if (player.hasPermission("lobbysecret.hanging") && player.getGameMode() == GameMode.CREATIVE) return;
