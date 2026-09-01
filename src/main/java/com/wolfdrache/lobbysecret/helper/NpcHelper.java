@@ -66,6 +66,8 @@ public class NpcHelper {
         equipment.setChestplate(ItemHelper.createLeatherArmor(Material.LEATHER_CHESTPLATE, Color.LIME));
         equipment.setLeggings(ItemHelper.createLeatherArmor(Material.LEATHER_LEGGINGS, Color.LIME));
         equipment.setBoots(ItemHelper.createLeatherArmor(Material.LEATHER_BOOTS, Color.LIME));
+        equipment.setItemInMainHand(ItemHelper.getSecretPresent());
+        equipment.setItemInOffHand(ItemHelper.getSecretPresent());
 
         armorStand.addScoreboardTag(npcTag);
         return armorStand;
