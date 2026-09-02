@@ -45,6 +45,10 @@ public class FloorTimer {
         FloorMode floorMode = floorManager.getRandomFloorMode();
         if (floorMode != null) {
             floorManager.doFloorAction(floorData, floorMode);
+            if (floorManager.isPlayerInDetection(floorData))
+                startDanceFloor(floorData);
+            else
+                startFloorDetection(floorData);
         }
     }
 }
