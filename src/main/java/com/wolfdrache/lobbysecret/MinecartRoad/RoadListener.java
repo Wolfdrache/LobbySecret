@@ -1,5 +1,7 @@
 package com.wolfdrache.lobbysecret.MinecartRoad;
 
+import com.wolfdrache.lobbysecret.LobbySecret;
+import org.bukkit.Bukkit;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Minecart;
@@ -9,13 +11,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleMoveEvent;
+import org.bukkit.util.Vector;
 import org.spigotmc.event.entity.EntityDismountEvent;
 
 public class RoadListener implements Listener {
     private final RoadManager roadManager;
+    private final LobbySecret plugin;
 
-    public RoadListener(RoadManager roadManager) {
+    public RoadListener(RoadManager roadManager, LobbySecret plugin) {
         this.roadManager = roadManager;
+        this.plugin = plugin;
     }
     
     @EventHandler 
@@ -35,15 +40,17 @@ public class RoadListener implements Listener {
         if (!event.getVehicle().getScoreboardTags().contains(roadManager.ROAD_MINECART_TAG)) return;
         Player player = (Player) minecart.getPassengers().get(0);
         RoadModel road = roadManager.activeRides.get(player);
-        if (road.end().distance(minecart.getLocation()) <= 0.1) {
+        Vector vector = minecart.getVelocity();
+        vector.normalize().multiply(0.6);
+        minecart.setVelocity(vector);
+        if (road.end().distance(minecart.getLocation()) < 0.01) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
-            minecart.remove();
+            player.sendMessage(minecart.getLocation().toString());
             return;
-        } else if (road.wrongWay().distance(minecart.getLocation()) <= 0.1) {
+        } else if (road.wrongWay().distance(minecart.getLocation()) < 0.01) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
-            minecart.remove();
             return;
         }
     }
@@ -55,6 +62,8 @@ public class RoadListener implements Listener {
         Player player = (Player) event.getEntity();
         roadManager.activeRides.remove(player);
         minecart.removePassenger(player);
-        minecart.remove();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            minecart.remove();
+        }, 1L);
     }
 }

@@ -136,7 +136,7 @@ public class FileManager {
             if (end != null) end.setWorld(world);
             if (button != null) button.setWorld(world);
             if (wrongWay != null) wrongWay.setWorld(world);
-            roads.add(new RoadModel(start, end, button, wrongWay));
+            roads.add(new RoadModel(start.add(0, 0.0625, 0), end.add(0, 0.0625, 0), button, wrongWay.add(0, 0.0625, 0)));
         }
         return roads;
     }

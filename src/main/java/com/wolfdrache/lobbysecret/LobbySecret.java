@@ -68,7 +68,7 @@ public class LobbySecret extends JavaPlugin {
         this.npc = NpcHelper.summonArmorStandNpc(npcLocation);
         
         roadManager = new RoadManager(fileManager);
-        getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
+        getServer().getPluginManager().registerEvents(new RoadListener(roadManager, this), this);
         
         floorManager = new FloorManager(fileManager, this);
         floorTimer = new FloorTimer(floorManager, this);
