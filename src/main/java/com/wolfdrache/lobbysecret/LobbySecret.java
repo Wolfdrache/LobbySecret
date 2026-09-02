@@ -70,7 +70,7 @@ public class LobbySecret extends JavaPlugin {
         roadManager = new RoadManager(fileManager);
         getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
         
-        floorManager = new FloorManager(fileManager);
+        floorManager = new FloorManager(fileManager, this);
         floorTimer = new FloorTimer(floorManager, this);
         floorManager.setFloorTimer(floorTimer);
         floorManager.startTimers();
