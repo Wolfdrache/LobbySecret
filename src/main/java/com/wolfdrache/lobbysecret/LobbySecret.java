@@ -7,6 +7,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import com.wolfdrache.lobbysecret.Dancefloor.FloorManager;
+import com.wolfdrache.lobbysecret.Dancefloor.FloorTimer;
 import com.wolfdrache.lobbysecret.General.listener.ProtectionListener;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
@@ -32,6 +34,9 @@ public class LobbySecret extends JavaPlugin {
     private ArmorStand npc;
 
     private RoadManager roadManager;
+
+    private FloorManager floorManager;
+    private FloorTimer floorTimer;
 
     @Override
     public void onEnable(){
@@ -61,12 +66,16 @@ public class LobbySecret extends JavaPlugin {
             npcChunk.load();
         }
         this.npc = NpcHelper.summonArmorStandNpc(npcLocation);
-
-        getLogger().info("LobbySecret has been enabled!");
-
-
+        
         roadManager = new RoadManager(fileManager);
         getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
+        
+        floorManager = new FloorManager(fileManager);
+        floorTimer = new FloorTimer(floorManager, this);
+        floorManager.setFloorTimer(floorTimer);
+        floorManager.startTimers();
+
+        getLogger().info("LobbySecret has been enabled!");
     }
     
     @Override
@@ -85,6 +94,7 @@ public class LobbySecret extends JavaPlugin {
             npc = null;
         }
 
+        floorManager.stopTimers();
         getLogger().info("LobbySecret has been disabled!");
     }
 

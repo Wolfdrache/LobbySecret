@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -19,12 +20,17 @@ public class FloorManager {
 
     private final Set<FloorMode> floorModes = new HashSet<>();
 
+    private FloorTimer floorTimer;
+
     public FloorManager(FileManager fileManager) {
         floors.addAll(fileManager.loadDanceFloors());
-        setFloors();
+        setFloorModes();
+        for (FloorData floorData : floors) {
+            resetFloor(floorData);
+        }
     }
 
-    private void setFloors() {
+    private void setFloorModes() {
         for (FloorMode floorMode : FloorMode.values()) {
             floorModes.add(floorMode);
         }
@@ -57,6 +63,14 @@ public class FloorManager {
             case CENTER_OUT -> doCenterOut(data);
             case CENTER_IN -> doCenterIn(data);
             case CROSS -> doCross(data);
+            case WAVE_UP -> doWave(data, FloorMode.WAVE_UP);
+            case WAVE_DOWN -> doWave(data, FloorMode.WAVE_DOWN);
+            case WAVE_LEFT -> doWave(data, FloorMode.WAVE_LEFT);
+            case WAVE_RIGHT -> doWave(data, FloorMode.WAVE_RIGHT);
+            case DIAGONAL_RIGHT_UP -> doWave(data, FloorMode.DIAGONAL_RIGHT_UP);
+            case DIAGONAL_RIGHT_DOWN -> doWave(data, FloorMode.DIAGONAL_RIGHT_DOWN);
+            case DIAGONAL_LEFT_UP -> doWave(data, FloorMode.DIAGONAL_LEFT_UP);
+            case DIAGONAL_LEFT_DOWN -> doWave(data, FloorMode.DIAGONAL_LEFT_DOWN);
             default -> doRandom(data);
         }
 
@@ -99,11 +113,7 @@ public class FloorManager {
                     }
                 }
             }
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            Bukkit.getScheduler().runTaskLater(null, () -> {}, 10); // 10 ticks = 500ms assuming 20 ticks per second
         }
     }
 
@@ -122,11 +132,7 @@ public class FloorManager {
                 }
             }
             startWithBlack = !startWithBlack;
-            try {
-                Thread.sleep(500);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            Bukkit.getScheduler().runTaskLater(null, () -> {}, 10); // 10 ticks = 500ms assuming 20 ticks per second
         }
     }
 
@@ -157,11 +163,7 @@ public class FloorManager {
                 }
 
                 distanceCenter++;
-                try {
-                    Thread.sleep(250);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+                Bukkit.getScheduler().runTaskLater(null, () -> {}, 5); // 5 ticks = 250ms assuming 20 ticks per second
             }
         }
     }
@@ -204,12 +206,7 @@ public class FloorManager {
                 }
 
                 distanceCenter++;
-                try {
-                    Thread.sleep(250);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    break;
-                }
+                Bukkit.getScheduler().runTaskLater(null, () -> {}, 5); // 5 ticks = 250ms assuming 20 ticks per second
             }
         }
     }
@@ -243,11 +240,110 @@ public class FloorManager {
                     }
                 }
                 distanceBorder++;
-                try {
-                    Thread.sleep(250);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+                Bukkit.getScheduler().runTaskLater(null, () -> {}, 5); // 5 ticks = 250ms assuming 20 ticks per second
+            }
+        }
+    }
+
+    private void doWave(FloorData data, FloorMode mode) {
+        int repetitions = ThreadLocalRandom.current().nextInt(6);
+
+        int minX = data.area.cornerMin.getBlockX();
+        int maxX = data.area.cornerMax.getBlockX();
+        int minZ = data.area.cornerMin.getBlockZ();
+        int maxZ = data.area.cornerMax.getBlockZ();
+        for (int r = 0; r < repetitions; r++) {
+            resetFloor(data);
+            int maxDistance;
+
+            switch (mode) {
+                case WAVE_RIGHT:
+                case WAVE_LEFT:
+                    maxDistance = maxX - minX;
+                    break;
+                case WAVE_UP:
+                case WAVE_DOWN:
+                    maxDistance = maxZ - minZ;
+                    break;
+                case DIAGONAL_RIGHT_UP:
+                case DIAGONAL_RIGHT_DOWN:
+                case DIAGONAL_LEFT_UP:
+                case DIAGONAL_LEFT_DOWN:
+                    maxDistance = (maxX - minX) + (maxZ - minZ);
+                    break;
+                default:
+                    return;
+            }
+
+            for (int distance = 0; distance <= maxDistance; distance++) {
+                for (int x = minX; x <= maxX; x++) {
+                    for (int z = minZ; z <= maxZ; z++) {
+                        Location location = new Location(data.area.center.getWorld(), x, data.area.center.getBlockY(), z);
+                        if (!data.area.isInside(location)) {
+                            continue;
+                        }
+
+                        int waveDistance = getWaveDistance(mode, x, z, minX, maxX, minZ, maxZ);
+
+                        // Light everything up to the current wave
+                        if (waveDistance <= distance) {
+                            lightLamp(location, true);
+                            data.activeLamps.add(location);
+                        }
+                    }
                 }
+                Bukkit.getScheduler().runTaskLater(null, () -> {}, 5); // 5 ticks = 250ms assuming 20 ticks per second
+            }
+        }
+    }
+
+    private int getWaveDistance(FloorMode mode, int x, int z, int minX, int maxX, int minZ, int maxZ) {
+        switch (mode) {
+            // Z decreases when moving "up"
+            case WAVE_UP:
+                return maxZ - z;
+            // Z increases when moving "down"
+            case WAVE_DOWN:
+                return z - minZ;
+            // X decreases when moving "left"
+            case WAVE_LEFT:
+                return maxX - x;
+            // X increases when moving "right"
+            case WAVE_RIGHT:
+                return x - minX;
+            // ↗ Right + Up
+            case DIAGONAL_RIGHT_UP:
+                return (x - minX) + (maxZ - z);
+            // ↘ Right + Down
+            case DIAGONAL_RIGHT_DOWN:
+                return (x - minX) + (z - minZ);
+            // ↖ Left + Up
+            case DIAGONAL_LEFT_UP:
+                return (maxX - x) + (maxZ - z);
+            // ↙ Left + Down
+            case DIAGONAL_LEFT_DOWN:
+                return (maxX - x) + (z - minZ);
+            default:
+                return 0;
+        }
+    }
+
+    public void setFloorTimer(FloorTimer floorTimer) {
+        this.floorTimer = floorTimer;
+    }
+    public void startTimers() {
+        if (floorTimer != null) {
+            for (FloorData floorData : floors) {
+                floorTimer.startFloorDetection(floorData);
+            }
+        }
+    }
+
+    public void stopTimers() {
+        if (floorTimer != null) {
+            for (FloorData floorData : floors) {
+                floorTimer.stopFloorDetection(floorData);
+                resetFloor(floorData);
             }
         }
     }

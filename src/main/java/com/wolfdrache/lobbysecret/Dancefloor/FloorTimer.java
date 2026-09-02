@@ -29,6 +29,14 @@ public class FloorTimer {
         floorTasks.put(floorData, task);
     }
 
+    public void stopFloorDetection(FloorData floorData) {
+        BukkitTask task = floorTasks.get(floorData);
+        if (task != null) {
+            task.cancel();
+            floorTasks.remove(floorData);
+        }
+    }
+
     private void detectPlayerOnFloor(FloorData floorData) {
         if (floorManager.isPlayerInDetection(floorData)) {
             startDanceFloor(floorData);
@@ -36,11 +44,7 @@ public class FloorTimer {
     }
 
     private void startDanceFloor(FloorData floorData) {
-        BukkitTask task = floorTasks.get(floorData);
-        if (task != null) {
-            task.cancel();
-            floorTasks.remove(floorData);
-        }
+        stopFloorDetection(floorData);
         
         FloorMode floorMode = floorManager.getRandomFloorMode();
         if (floorMode != null) {
