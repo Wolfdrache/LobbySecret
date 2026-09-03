@@ -46,7 +46,6 @@ public class RoadListener implements Listener {
         if (road.end().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
-            player.sendMessage(minecart.getLocation().toString());
             return;
         } else if (road.wrongWay().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
@@ -62,8 +61,6 @@ public class RoadListener implements Listener {
         Player player = (Player) event.getEntity();
         roadManager.activeRides.remove(player);
         minecart.removePassenger(player);
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            minecart.remove();
-        }, 1L);
+        Bukkit.getScheduler().runTaskLater(plugin, minecart::remove, 1L);
     }
 }
