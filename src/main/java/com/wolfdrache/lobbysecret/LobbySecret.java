@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorManager;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorTimer;
 import com.wolfdrache.lobbysecret.General.listener.ProtectionListener;
@@ -70,10 +71,14 @@ public class LobbySecret extends JavaPlugin {
         roadManager = new RoadManager(fileManager);
         getServer().getPluginManager().registerEvents(new RoadListener(roadManager, this), this);
         
-        floorManager = new FloorManager(fileManager, this);
-        floorTimer = new FloorTimer(floorManager, this);
-        floorManager.setFloorTimer(floorTimer);
-        floorManager.startTimers();
+        floorManager = new FloorManager(this);
+        floorTimer = floorManager.getFloorTimer();
+
+        for (FloorData floor : fileManager.loadDanceFloors()) {
+            floorManager.addFloor(floor);
+        }
+
+        floorTimer.startTimers();
 
         getLogger().info("LobbySecret has been enabled!");
     }
@@ -94,7 +99,7 @@ public class LobbySecret extends JavaPlugin {
             npc = null;
         }
 
-        floorManager.stopTimers();
+        floorTimer.stopTimers();
         getLogger().info("LobbySecret has been disabled!");
     }
 
