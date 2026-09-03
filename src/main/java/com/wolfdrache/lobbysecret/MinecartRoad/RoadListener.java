@@ -43,12 +43,12 @@ public class RoadListener implements Listener {
         Vector vector = minecart.getVelocity();
         vector.normalize().multiply(0.6);
         minecart.setVelocity(vector);
-        if (road.end().distance(minecart.getLocation()) < 0.01) {
+        if (road.end().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
             player.sendMessage(minecart.getLocation().toString());
             return;
-        } else if (road.wrongWay().distance(minecart.getLocation()) < 0.01) {
+        } else if (road.wrongWay().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
             return;

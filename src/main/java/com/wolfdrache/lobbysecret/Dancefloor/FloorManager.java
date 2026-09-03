@@ -107,7 +107,6 @@ public class FloorManager {
             onDone.run();
             return;
         }
-        resetFloor(data);
         for (int i = data.area.cornerMin.getBlockX(); i <= data.area.cornerMax.getBlockX(); i++) {
             for (int j = data.area.cornerMin.getBlockZ(); j <= data.area.cornerMax.getBlockZ(); j++) {
                 Location blockLocation = new Location(data.area.cornerMin.getWorld(), i, data.area.cornerMin.getBlockY(), j);
@@ -127,7 +126,6 @@ public class FloorManager {
             onDone.run();
             return;
         }
-        resetFloor(data);
         for (int i = data.area.cornerMin.getBlockX(); i <= data.area.cornerMax.getBlockX(); i++) {
             for (int j = data.area.cornerMin.getBlockZ(); j <= data.area.cornerMax.getBlockZ(); j++) {
                 Location blockLocation = new Location(data.area.cornerMin.getWorld(), i, data.area.cornerMin.getBlockY(), j);
@@ -155,7 +153,6 @@ public class FloorManager {
             }
             return;
         }
-        resetFloor(data);
         int cx = data.area.center.getBlockX();
         int cz = data.area.center.getBlockZ();
         for (int i = cx - step; i <= cx + step; i++) {
@@ -184,7 +181,6 @@ public class FloorManager {
             }
             return;
         }
-        resetFloor(data);
         int cx = data.area.center.getBlockX();
         int cz = data.area.center.getBlockZ();
         int ringDist = maxStep - step; // the wave front moves from edge toward center
@@ -217,7 +213,6 @@ public class FloorManager {
             }
             return;
         }
-        resetFloor(data);
         int cx = data.area.center.getBlockX();
         int cz = data.area.center.getBlockZ();
         for (int i = data.area.cornerMin.getBlockX(); i <= data.area.cornerMax.getBlockX(); i++) {
@@ -272,7 +267,6 @@ public class FloorManager {
             return;
         }
 
-        resetFloor(data);
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
                 Location location = new Location(data.area.center.getWorld(), x, data.area.center.getBlockY(), z);
