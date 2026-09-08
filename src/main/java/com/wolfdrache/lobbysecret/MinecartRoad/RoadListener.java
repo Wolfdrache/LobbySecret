@@ -40,9 +40,13 @@ public class RoadListener implements Listener {
         if (!event.getVehicle().getScoreboardTags().contains(roadManager.ROAD_MINECART_TAG)) return;
         Player player = (Player) minecart.getPassengers().get(0);
         RoadModel road = roadManager.activeRides.get(player);
+        
         Vector vector = minecart.getVelocity();
-        vector.normalize().multiply(0.6);
-        minecart.setVelocity(vector);
+        if (vector.lengthSquared() > 0) {
+            vector.normalize().multiply(0.6);
+            minecart.setVelocity(vector);
+        }
+
         if (road.end().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
