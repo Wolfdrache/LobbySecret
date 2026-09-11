@@ -1,8 +1,6 @@
 package com.wolfdrache.lobbysecret;
 
-import org.bukkit.Chunk;
 import org.bukkit.Location;
-import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -17,6 +15,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.LobbySecretListener;
 import com.wolfdrache.lobbysecret.LobbySecrets.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.LobbySecretCommand;
+import com.wolfdrache.lobbysecret.LobbySecrets.commands.NpcReloadCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.SecretHeadCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadListener;
@@ -32,7 +31,6 @@ public class LobbySecret extends JavaPlugin {
     private CoinManager coinManager;
     private SecretManager secretManager;
     private LobbySecretGui lobbySecretGui;
-    private ArmorStand npc;
 
     private RoadManager roadManager;
 
@@ -60,13 +58,10 @@ public class LobbySecret extends JavaPlugin {
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbySecretGui));
         getCommand("secrethead").setExecutor(new SecretHeadCommand());
+        getCommand("npcreload").setExecutor(new NpcReloadCommand(fileManager));
 
         Location npcLocation = fileManager.getNpcLocation();
-        Chunk npcChunk = npcLocation.getChunk();
-        if (!npcChunk.isLoaded()) {
-            npcChunk.load();
-        }
-        this.npc = NpcHelper.summonArmorStandNpc(npcLocation);
+        NpcHelper.summonArmorStandNpc(npcLocation);
         
         roadManager = new RoadManager(fileManager);
         getServer().getPluginManager().registerEvents(new RoadListener(roadManager, this), this);
@@ -89,15 +84,7 @@ public class LobbySecret extends JavaPlugin {
             secretManager.savePlayerSecrets(player);
         }
 
-        if (npc != null && !npc.isDead()) {
-            Chunk npcChunk = npc.getLocation().getChunk();
-            if (!npcChunk.isLoaded()) {
-                npcChunk.load();
-            }
-            npc.remove();
-            npcChunk.unload();
-            npc = null;
-        }
+        NpcHelper.removeLastSummonedNpc();
 
         floorTimer.stopTimers();
         getLogger().info("LobbySecret has been disabled!");

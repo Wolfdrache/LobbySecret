@@ -14,6 +14,10 @@ commands:
     description: Gives the player the secret head
     usage: /secrethead
     permission: lobbysecret.secrethead
+  npcreload:
+    description: Reloads the NPC.
+    usage: /npcreload
+    permission: lobbysecret.npcreload
 
 permissions:
   lobbysecret.secrethead:
@@ -24,4 +28,7 @@ permissions:
     default: false
   lobbysecret.boat:
     description: Allows user to interact with boats.
+    default: false
+  lobbysecret.npcreload:
+    description: Allows the use of the /npcreload command.
     default: false

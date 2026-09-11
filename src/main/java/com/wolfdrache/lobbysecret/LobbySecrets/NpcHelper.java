@@ -1,9 +1,11 @@
 package com.wolfdrache.lobbysecret.LobbySecrets;
 
+import org.bukkit.Chunk;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Entity;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.util.EulerAngle;
 
@@ -13,7 +15,14 @@ import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 public class NpcHelper {
     public static final String npcTag = "LobbySecretNPC";
 
-    public static ArmorStand summonArmorStandNpc(Location location) {
+    private static ArmorStand lastSummonedNpc;
+
+    public static void summonArmorStandNpc(Location location) {
+        Chunk npcChunk = location.getChunk();
+        if (!npcChunk.isLoaded()) {
+            npcChunk.load();
+        }
+
         ArmorStand armorStand = location.getWorld().spawn(location, ArmorStand.class);
         armorStand.customName(MessageHelper.createComponent("§aLobby Secret NPC"));
         armorStand.setCustomNameVisible(true);
@@ -73,6 +82,34 @@ public class NpcHelper {
         equipment.setItemInOffHand(ItemHelper.getSecretPresent());
 
         armorStand.addScoreboardTag(npcTag);
-        return armorStand;
+        lastSummonedNpc = armorStand;
+    }
+
+    public static void removeLastSummonedNpc() {
+        if (lastSummonedNpc != null && !lastSummonedNpc.isDead()) {
+            Chunk npcChunk = lastSummonedNpc.getLocation().getChunk();
+            if (!npcChunk.isLoaded()) {
+                npcChunk.load();
+            }
+            lastSummonedNpc.remove();
+            npcChunk.unload();
+            lastSummonedNpc = null;
+        }
+    }
+
+    public static void removeAllSummonedNpcs() {
+        if (lastSummonedNpc != null) {
+            Chunk npcChunk = lastSummonedNpc.getLocation().getChunk();
+            if (!npcChunk.isLoaded()) {
+                npcChunk.load();
+            }
+            for (Entity entity : npcChunk.getEntities()) {
+                if (entity instanceof ArmorStand && entity.getScoreboardTags().contains(npcTag)) {
+                    entity.remove();
+                }
+            }
+            npcChunk.unload();
+            lastSummonedNpc = null;
+        }
     }
 }
