@@ -119,4 +119,14 @@ public class ItemHelper {
     public static ItemStack getSecretPresent() {
         return createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxNWY1MzdmZTdhZjZmNWFhNmViOThhZDY5MDJjMTNkMDVmYjM2YzE2YjMxMWVkODMyYjA5YjU5ODgyOCJ9fX0=");
     }
+
+    public static ItemStack createNavItem(Material material, String displayName) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(displayName));
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
 }

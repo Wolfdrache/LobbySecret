@@ -18,19 +18,24 @@ import com.wolfdrache.lobbysecret.LobbySecrets.commands.LobbySecretCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.NpcReloadCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.SecretHeadCommand;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadListener;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadManager;
 
+import com.wolfdrache.party.api.PartyService;
 import net.milkbowl.vault.economy.Economy;
 
 public class LobbySecret extends JavaPlugin {
 
     private Economy economy;
+    private PartyService partyService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
     private LobbySecretGui lobbySecretGui;
+
+    private PartyGui partyGui;
 
     private RoadManager roadManager;
 
@@ -44,6 +49,11 @@ public class LobbySecret extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        if (!setupPartyService()) {
+            getLogger().severe("Party API not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         fileManager = new FileManager(this);
         coinManager = new CoinManager(economy);
@@ -51,8 +61,11 @@ public class LobbySecret extends JavaPlugin {
         secretManager = new SecretManager(fileManager, coinManager);
 
         lobbySecretGui = new LobbySecretGui(secretManager);
+        partyGui = new PartyGui(partyService, lobbySecretGui);
+        lobbySecretGui.setPartyGui(partyGui);
 
         getServer().getPluginManager().registerEvents(lobbySecretGui, this);
+        getServer().getPluginManager().registerEvents(partyGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbySecretGui, this), this);
         getServer().getPluginManager().registerEvents(new ProtectionListener(), this);
 
@@ -101,6 +114,16 @@ public class LobbySecret extends JavaPlugin {
         }
 
         economy = rsp.getProvider();
+        return true;
+    }
+
+    private boolean setupPartyService() {
+        RegisteredServiceProvider<PartyService> rsp = getServer().getServicesManager().getRegistration(PartyService.class);
+        if (rsp == null) {
+            return false;
+        }
+
+        partyService = rsp.getProvider();
         return true;
     }
 }

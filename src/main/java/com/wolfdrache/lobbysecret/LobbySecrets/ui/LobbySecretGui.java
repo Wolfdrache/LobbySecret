@@ -32,6 +32,7 @@ public class LobbySecretGui implements Listener {
     }
 
     private final SecretManager secretManager;
+    private PartyGui partyGui;
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
@@ -40,14 +41,16 @@ public class LobbySecretGui implements Listener {
         28, 29, 30, 31, 32, 33, 34,
         37, 38, 39, 40, 41, 42, 43)
     );
-    private final ItemStack nextArrow = ItemHelper.createNextArrow(true);
-    private final ItemStack previousArrow = ItemHelper.createNextArrow(false);
 
     private final int maxPages;
 
     public LobbySecretGui(SecretManager secretManager) {
         this.secretManager = secretManager;
         maxPages = calculateMaxPages();
+    }
+
+    public void setPartyGui(PartyGui partyGui) {
+        this.partyGui = partyGui;
     }
 
     private int calculateMaxPages() {
@@ -59,7 +62,7 @@ public class LobbySecretGui implements Listener {
     }
 
     public void open(Player player, int page) {
-        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("Lobby-Secrets: " + (page+1)));
+        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("§6Lobby-Secrets: " + (page+1)));
         for (int i = 0; i < inventory.getSize(); i++) {
             if (!freeSlots.contains(i)) {
                 inventory.setItem(i, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
@@ -68,11 +71,11 @@ public class LobbySecretGui implements Listener {
 
         inventory.setItem(0, new ItemStack(Material.WRITABLE_BOOK));
         inventory.setItem(1, ItemHelper.createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0="));
-        inventory.setItem(2, new ItemStack(Material.CAKE));
+        inventory.setItem(2, NavItems.PARTY_ITEM);
         inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(4, ItemHelper.createPlayerHead(player));
         inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
-        inventory.setItem(6, new ItemStack(Material.TOTEM_OF_UNDYING));
+        inventory.setItem(6, NavItems.SECRET_ITEM);
         inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(8, new ItemStack(Material.COMPARATOR));
         inventory.setItem(15, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
@@ -84,10 +87,10 @@ public class LobbySecretGui implements Listener {
         inventory.setItem(44, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
 
         if (page > 0) {
-            inventory.setItem(45, previousArrow);
+            inventory.setItem(45, NavItems.PREVIOUS_ARROW);
         }
         if (page < maxPages) {
-            inventory.setItem(53, nextArrow);
+            inventory.setItem(53, NavItems.NEXT_ARROW);
         }
 
         PlayerSecret playerSecret = secretManager.playerSecrets.get(player);
@@ -116,10 +119,12 @@ public class LobbySecretGui implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
-        if (clickedItem.equals(previousArrow)) {
+        if (clickedItem.equals(NavItems.PREVIOUS_ARROW)) {
             open(player, data.page - 1);
-        } else if (clickedItem.equals(nextArrow)) {
+        } else if (clickedItem.equals(NavItems.NEXT_ARROW)) {
             open(player, data.page + 1);
+        } else if (clickedItem.equals(NavItems.PARTY_ITEM)) {
+            partyGui.open(player, 0);
         }
     }
 
