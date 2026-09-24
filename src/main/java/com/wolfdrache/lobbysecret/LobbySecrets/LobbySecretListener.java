@@ -5,10 +5,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.*;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
@@ -52,8 +49,8 @@ public class LobbySecretListener implements Listener {
     }
     
     @EventHandler 
-    public void onArmorStandInteract(PlayerInteractEntityEvent event) {
-        if (!(event.getRightClicked() instanceof ArmorStand armorStand)) return;
+    public void onArmorStandInteract(PlayerArmorStandManipulateEvent event) {
+        ArmorStand armorStand = event.getRightClicked();
         if (!armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
         event.setCancelled(true);
 

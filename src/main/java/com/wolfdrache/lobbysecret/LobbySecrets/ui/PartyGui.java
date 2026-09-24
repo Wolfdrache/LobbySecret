@@ -69,13 +69,15 @@ public class PartyGui implements Listener {
         inventory.setItem(6, NavItems.SECRET_ITEM);
         inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(8, new ItemStack(Material.COMPARATOR));
-        inventory.setItem(15, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
-        inventory.setItem(18, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
-        inventory.setItem(26, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
-        inventory.setItem(27, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
-        inventory.setItem(35, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
-        inventory.setItem(36, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
-        inventory.setItem(44, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(11, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
+        inventory.setItem(18, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(26, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(27, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(35, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(36, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(44, ItemHelper.createFillerItem(Material.BLUE_STAINED_GLASS_PANE));
+        inventory.setItem(45, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        inventory.setItem(53, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
 
         if (partyService.isInParty(player)) {
             if (page > 0) {
@@ -84,7 +86,7 @@ public class PartyGui implements Listener {
             if (page < calculateMaxPages(player)) {
                 inventory.setItem(53, NavItems.NEXT_ARROW);
             }
-    
+
             List<Player> partyMembers;
             int firstMember = page * freeSlots.size();
             int lastMember = Math.min(firstMember + freeSlots.size(), partyService.getPartyMembers(player).size());
@@ -93,6 +95,8 @@ public class PartyGui implements Listener {
                 Player partyMember = partyMembers.get(i);
                 inventory.setItem(freeSlots.get(i), ItemHelper.createPlayerHead(partyMember));
             }
+        } else {
+            inventory.setItem(31, ItemHelper.createNavItem(Material.BARRIER, "§cDu bist in keiner Party"));
         }
         
         playerDataMap.put(player, new Data(page, inventory));

@@ -85,6 +85,8 @@ public class LobbySecretGui implements Listener {
         inventory.setItem(35, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
         inventory.setItem(36, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
         inventory.setItem(44, ItemHelper.createFillerItem(Material.ORANGE_STAINED_GLASS_PANE));
+        inventory.setItem(45, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        inventory.setItem(53, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
 
         if (page > 0) {
             inventory.setItem(45, NavItems.PREVIOUS_ARROW);
