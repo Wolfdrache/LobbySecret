@@ -9,7 +9,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.hanging.HangingBreakByEntityEvent;
+import org.bukkit.event.hanging.HangingBreakEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.bukkit.event.vehicle.VehicleMoveEvent;
 
 public class ProtectionListener implements Listener {
@@ -23,7 +26,7 @@ public class ProtectionListener implements Listener {
         event.setCancelled(true);
     }
 
-    @EventHandler 
+    @EventHandler
     public void onHangingDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Hanging hanging)) return;
         if (!hanging.getWorld().getName().equalsIgnoreCase("world")) return;
@@ -35,14 +38,24 @@ public class ProtectionListener implements Listener {
         event.setCancelled(true);
     }
 
-    @EventHandler
-    public void onBoatDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Boat boat)) return;
-        if (!boat.getWorld().getName().equalsIgnoreCase("world")) return;
-        if (event instanceof EntityDamageByEntityEvent damageByEntityEvent) {
-            if (damageByEntityEvent.getDamager() instanceof Player player) {
-                if (player.hasPermission("lobbysecret.boat") && player.getGameMode() == GameMode.CREATIVE) return;
+    @EventHandler 
+    public void onHangingBreak(HangingBreakEvent event) {
+        Hanging hanging = event.getEntity();
+        if (!hanging.getWorld().getName().equalsIgnoreCase("world")) return;
+        if (event instanceof HangingBreakByEntityEvent damageByEntityEvent) {
+            if (damageByEntityEvent.getRemover() instanceof Player player) {
+                if (player.hasPermission("lobbysecret.hanging") && player.getGameMode() == GameMode.CREATIVE) return;
             }
+        }
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onBoatDamage(VehicleDamageEvent event) {
+        if (!(event.getVehicle() instanceof Boat boat)) return;
+        if (!boat.getWorld().getName().equalsIgnoreCase("world")) return;
+        if (event.getAttacker() instanceof Player player) {
+            if (player.hasPermission("lobbysecret.boat") && player.getGameMode() == GameMode.CREATIVE) return;
         }
         event.setCancelled(true);
     }
