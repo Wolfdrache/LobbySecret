@@ -18,6 +18,8 @@ public class NpcHelper {
     private static ArmorStand lastSummonedNpc;
 
     public static void summonArmorStandNpc(Location location) {
+        removeAllSummonedNpcs();
+        
         Chunk npcChunk = location.getChunk();
         if (!npcChunk.isLoaded()) {
             npcChunk.load();
