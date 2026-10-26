@@ -2,7 +2,6 @@ package com.wolfdrache.lobbysecret.LobbySecrets;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Nullable;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 
@@ -18,6 +17,7 @@ public class NavItems {
     public static final ItemStack PARTY_INVITE_ITEM_Disabled = ItemHelper.createNavItem(Material.BARRIER, "§cIn Party einladen");
     public static final ItemStack REMOVE_FRIEND_ITEM = ItemHelper.createNavItem(Material.BARRIER, "§cFreund entfernen");
     public static final ItemStack Friend_REQUEST_ITEM = ItemHelper.createNavItem(Material.PAPER, "§eFreundschaftsanfragen");
-    public static final @Nullable ItemStack DENY_FRIEND_REQUEST_ITEM = ItemHelper.createNavItem(Material.BARRIER, "§cFreundschaftsanfrage ablehnen");
-    public static final @Nullable ItemStack ACCEPT_FRIEND_REQUEST_ITEM = ItemHelper.createNavItem(Material.GREEN_WOOL, "§aFreundschaftsanfrage annehmen");
+    public static final ItemStack DENY_FRIEND_REQUEST_ITEM = ItemHelper.createNavItem(Material.BARRIER, "§cFreundschaftsanfrage ablehnen");
+    public static final ItemStack ACCEPT_FRIEND_REQUEST_ITEM = ItemHelper.createNavItem(Material.GREEN_WOOL, "§aFreundschaftsanfrage annehmen");
+    public static final ItemStack KICK_PARTY_MEMBER_ITEM = ItemHelper.createNavItem(Material.BARRIER, "§cParty-Mitglied kicken");
 }

@@ -182,4 +182,38 @@ public class LobbyGuiListener implements Listener {
             openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
         }
     }
+
+    @EventHandler 
+    public void onPartyClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        if (!playerDataMap.containsKey(player)) return;
+        Data data = playerDataMap.get(player);
+        if (!(data instanceof GuiData guiData)) return;
+        if (!event.getView().getTopInventory().equals(guiData.inventory)) return;
+        if (guiData.type != LobbyInvHelper.LobbyInvType.PARTY) return;
+        event.setCancelled(true);
+        if (!partyService.isInParty(player)) return;
+        if (!partyService.isPartyLeader(player)) return;
+        int slot = event.getSlot();
+        Map<Integer, Player> partyPage = partyGui.partyPages.get(player);
+        if (partyPage == null) return;
+        Player partyMember = partyPage.get(slot);
+        if (partyMember == null) return;
+        Inventory inventory = partyGui.openPartyMemberMenu(player, partyMember);
+        playerDataMap.put(player, new FriendsMenuData(partyMember, inventory));
+    }
+
+    @EventHandler 
+    public void onPartyMemberClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        if (!playerDataMap.containsKey(player)) return;
+        Data data = playerDataMap.get(player);
+        if (!(data instanceof FriendsMenuData friendsMenuData)) return;
+        if (!event.getView().getTopInventory().equals(friendsMenuData.inventory)) return;
+        if (event.getCurrentItem().equals(NavItems.KICK_PARTY_MEMBER_ITEM)) {
+            Player partyMember = (Player) friendsMenuData.friend;
+            partyService.kickPlayer(partyMember, player);
+            openGui(LobbyInvType.PARTY, player, 0);
+        }
+    }
 }

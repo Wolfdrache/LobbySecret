@@ -1,6 +1,8 @@
 package com.wolfdrache.lobbysecret.LobbySecrets.ui;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -12,6 +14,8 @@ import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.party.api.PartyService;
 
 public class PartyGui {
+
+    public final Map<Player, Map<Integer, Player>> partyPages = new HashMap<>();
 
     private final PartyService partyService;
 
@@ -34,13 +38,25 @@ public class PartyGui {
             int firstMember = page * LobbyInvHelper.freeSlots.size();
             int lastMember = Math.min(firstMember + LobbyInvHelper.freeSlots.size(), partyService.getPartyMembers(player).size());
             partyMembers = partyService.getPartyMembers(player).subList(firstMember, lastMember);
+            Map<Integer, Player> pageMap = new HashMap<>();
             for (int i = 0; i < partyMembers.size(); i++) {
                 Player partyMember = partyMembers.get(i);
-                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createPlayerHead(partyMember, false));
+                int slot = LobbyInvHelper.freeSlots.get(i);
+                inventory.setItem(slot, ItemHelper.createPlayerHead(partyMember, false));
+                pageMap.put(slot, partyMember);
             }
+            partyPages.put(player, pageMap);
         } else {
             inventory.setItem(31, ItemHelper.createNavItem(Material.BARRIER, "§cDu bist in keiner Party"));
         }
+        player.openInventory(inventory);
+        return inventory;
+    }
+
+    public Inventory openPartyMemberMenu(Player player, Player partyMember) {
+        Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PARTY, player);
+        inventory.setItem(22, ItemHelper.createPlayerHead(partyMember, false));
+        inventory.setItem(29, NavItems.KICK_PARTY_MEMBER_ITEM);
         player.openInventory(inventory);
         return inventory;
     }
