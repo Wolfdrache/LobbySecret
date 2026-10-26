@@ -168,7 +168,7 @@ public class LobbyGuiListener implements Listener {
             OfflinePlayer friend = friendsMenuData.friend;
             Player onlineFriend = friend.getPlayer();
             if (onlineFriend != null) {
-                partyService.invitePlayer(onlineFriend, player);
+                partyService.invitePlayer(player, onlineFriend);
             }
             player.closeInventory();
             playerDataMap.remove(player);
@@ -212,7 +212,7 @@ public class LobbyGuiListener implements Listener {
         if (!event.getView().getTopInventory().equals(friendsMenuData.inventory)) return;
         if (event.getCurrentItem().equals(NavItems.KICK_PARTY_MEMBER_ITEM)) {
             Player partyMember = (Player) friendsMenuData.friend;
-            partyService.kickPlayer(partyMember, player);
+            partyService.kickPlayer(player, partyMember);
             openGui(LobbyInvType.PARTY, player, 0);
         }
     }

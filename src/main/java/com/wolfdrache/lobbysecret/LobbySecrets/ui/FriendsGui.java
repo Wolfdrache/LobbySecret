@@ -26,9 +26,8 @@ public class FriendsGui {
 
     public Inventory open(Player player, int page) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.FRIENDS, player);
-        inventory.setItem(31, NavItems.Friend_REQUEST_ITEM);
 
-        if (friendsService.getFriends(player).size() > 0) {
+        if (!friendsService.getFriends(player).isEmpty()) {
             if (page > 0) {
                 inventory.setItem(45, NavItems.PREVIOUS_ARROW);
             }
@@ -65,9 +64,8 @@ public class FriendsGui {
 
     public Inventory openFriendRequests(Player player, int page) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS, player);
-        inventory.setItem(31, NavItems.Friend_REQUEST_ITEM);
 
-        if (friendsService.getFriendRequests(player).size() > 0) {
+        if (!friendsService.getFriendRequests(player).isEmpty()) {
             if (page > 0) {
                 inventory.setItem(45, NavItems.PREVIOUS_ARROW);
             }

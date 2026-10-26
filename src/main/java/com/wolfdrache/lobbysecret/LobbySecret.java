@@ -37,17 +37,22 @@ public class LobbySecret extends JavaPlugin {
 
     @Override
     public void onEnable(){
-        if (!setupService(economy)) {
-            getLogger().severe("Vault not found! Disabling plugin.");
+        economy = setupService(Economy.class);
+        if (economy == null) {
+            getLogger().severe("Vault economy service not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        if (!setupService(partyService)) {
-            getLogger().severe("Party API not found! Disabling plugin.");
+
+        partyService = setupService(PartyService.class);
+        if (partyService == null) {
+            getLogger().severe("Party API service not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        if (!setupService(friendsService)) {
+
+        friendsService = setupService(FriendsService.class);
+        if (friendsService == null) {
             getLogger().severe("FriendsService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
@@ -98,13 +103,14 @@ public class LobbySecret extends JavaPlugin {
         getLogger().info("LobbySecret has been disabled!");
     }
 
-    private boolean setupService(Object serviceClass) {
-        RegisteredServiceProvider<?> rsp = getServer().getServicesManager().getRegistration(serviceClass.getClass());
+    private <T> T setupService(Class<T> serviceClass) {
+        RegisteredServiceProvider<T> rsp =
+                getServer().getServicesManager().getRegistration(serviceClass);
+
         if (rsp == null) {
-            return false;
+            return null;
         }
 
-        serviceClass = rsp.getProvider();
-        return true;
+        return rsp.getProvider();
     }
 }

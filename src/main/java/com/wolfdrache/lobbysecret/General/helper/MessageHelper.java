@@ -26,7 +26,7 @@ public class MessageHelper {
     }
 
     public static String getLastOnline(OfflinePlayer offlinePlayer) {
-        long lastLogin = offlinePlayer.getLastLogin();
+        long lastLogin = offlinePlayer.getLastSeen();
         if (lastLogin <= 0) {
             return "Unbekannt";
         }

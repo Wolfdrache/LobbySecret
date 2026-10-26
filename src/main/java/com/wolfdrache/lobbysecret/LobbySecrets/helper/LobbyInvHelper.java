@@ -14,9 +14,9 @@ import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
 
 public class LobbyInvHelper {
-    public static enum LobbyInvType {
-        FRIENDS ("§aFreunde", 10, Material.GREEN_STAINED_GLASS_PANE),
-        FRIEND_REQUESTS ("§eFreundschaftsanfragen", -1, Material.YELLOW_STAINED_GLASS_PANE),
+    public enum LobbyInvType {
+        FRIENDS ("§2Freunde", 10, Material.GREEN_STAINED_GLASS_PANE),
+        FRIEND_REQUESTS ("§eFreundschaftsanfragen", 9, Material.YELLOW_STAINED_GLASS_PANE),
         PARTY ("§9Party", 11, Material.BLUE_STAINED_GLASS_PANE),
         SECRET ("§6Lobby-Secrets", 15, Material.ORANGE_STAINED_GLASS_PANE);
 
@@ -53,7 +53,7 @@ public class LobbyInvHelper {
             }
         }
 
-        inventory.setItem(0, new ItemStack(Material.WRITABLE_BOOK));
+        inventory.setItem(0, NavItems.Friend_REQUEST_ITEM);
         inventory.setItem(1, NavItems.FRIENDS_ITEM);
         inventory.setItem(2, NavItems.PARTY_ITEM);
         inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
