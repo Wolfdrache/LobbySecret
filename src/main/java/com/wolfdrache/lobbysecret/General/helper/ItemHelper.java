@@ -104,7 +104,12 @@ public class ItemHelper {
             if (showOnline) {
                 meta.displayName(MessageHelper.createComponent((offlinePlayer.isOnline() ? "§a" : "§c") + offlinePlayer.getName()));
                 List<Component> lore = new ArrayList<>();
-                lore.add(MessageHelper.createComponent("§7Status: " + (offlinePlayer.isOnline() ? "§aOnline" : "§cOffline")));
+                if (offlinePlayer.isOnline()) {
+                    lore.add(MessageHelper.createComponent("§7Spieler ist online"));
+                } else {
+                    lore.add(MessageHelper.createComponent("§cOffline"));
+                    lore.add(MessageHelper.createComponent("§7Zuletzt Online: " + MessageHelper.getLastOnline(offlinePlayer)));
+                }
                 meta.lore(lore);
             } else {
                 meta.displayName(MessageHelper.createComponent(offlinePlayer.getName()));

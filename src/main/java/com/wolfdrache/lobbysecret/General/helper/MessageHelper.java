@@ -1,5 +1,10 @@
 package com.wolfdrache.lobbysecret.General.helper;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import net.kyori.adventure.text.Component;
@@ -18,5 +23,17 @@ public class MessageHelper {
     
     public static String formatNumber(int number) {
         return String.format("%03d", number);
+    }
+
+    public static String getLastOnline(OfflinePlayer offlinePlayer) {
+        long lastLogin = offlinePlayer.getLastLogin();
+        if (lastLogin <= 0) {
+            return "Unbekannt";
+        }
+        LocalDateTime loginDate = LocalDateTime.ofInstant(
+            Instant.ofEpochMilli(lastLogin),
+            ZoneId.systemDefault()
+        );
+        return loginDate.toString();
     }
 }
