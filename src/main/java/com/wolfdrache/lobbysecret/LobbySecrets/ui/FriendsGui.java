@@ -57,13 +57,8 @@ public class FriendsGui {
     public Inventory openFriendsMenu(Player player, OfflinePlayer friend, boolean canInvite, boolean areFriends) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.FRIENDS, player);
         inventory.setItem(22, ItemHelper.createPlayerHead(friend, true));
-        if (areFriends) {
-            inventory.setItem(29, NavItems.REMOVE_FRIEND_ITEM);
-            inventory.setItem(33, canInvite ? NavItems.PARTY_INVITE_ITEM : NavItems.PARTY_INVITE_ITEM_Disabled);
-        } else {
-            inventory.setItem(29, NavItems.DENY_FRIEND_REQUEST_ITEM);
-            inventory.setItem(33, NavItems.ACCEPT_FRIEND_REQUEST_ITEM);
-        }
+        inventory.setItem(29, areFriends ? NavItems.REMOVE_FRIEND_ITEM : NavItems.DENY_FRIEND_REQUEST_ITEM);
+        inventory.setItem(33, areFriends ? (canInvite ? NavItems.PARTY_INVITE_ITEM : NavItems.PARTY_INVITE_ITEM_Disabled) : NavItems.ACCEPT_FRIEND_REQUEST_ITEM);
         player.openInventory(inventory);
         return inventory;
     }
