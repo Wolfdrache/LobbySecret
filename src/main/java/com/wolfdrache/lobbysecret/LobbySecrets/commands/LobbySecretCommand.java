@@ -7,19 +7,21 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.listener.LobbyGuiListener;
 
 public class LobbySecretCommand implements TabExecutor {
-    private final LobbySecretGui lobbySecretGui;
 
-    public LobbySecretCommand(LobbySecretGui lobbySecretGui) {
-        this.lobbySecretGui = lobbySecretGui;
+    private final LobbyGuiListener lobbyGui;
+
+    public LobbySecretCommand(LobbyGuiListener lobbyGui) {
+        this.lobbyGui = lobbyGui;
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (sender instanceof Player player) {
-            lobbySecretGui.open(player, 0);
+            lobbyGui.openGui(LobbyInvHelper.LobbyInvType.SECRET, player, 0);
             return true;
         }
         return true;

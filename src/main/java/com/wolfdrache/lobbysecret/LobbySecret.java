@@ -5,23 +5,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
-import com.wolfdrache.lobbysecret.Dancefloor.FloorManager;
-import com.wolfdrache.lobbysecret.Dancefloor.FloorTimer;
+import com.wolfdrache.lobbysecret.Dancefloor.*;
 import com.wolfdrache.lobbysecret.General.listener.ProtectionListener;
-import com.wolfdrache.lobbysecret.General.manager.CoinManager;
-import com.wolfdrache.lobbysecret.General.manager.FileManager;
-import com.wolfdrache.lobbysecret.LobbySecrets.LobbySecretListener;
-import com.wolfdrache.lobbysecret.LobbySecrets.NpcHelper;
-import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
-import com.wolfdrache.lobbysecret.LobbySecrets.commands.LobbySecretCommand;
-import com.wolfdrache.lobbysecret.LobbySecrets.commands.NpcReloadCommand;
-import com.wolfdrache.lobbysecret.LobbySecrets.commands.SecretHeadCommand;
-import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
-import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
-import com.wolfdrache.lobbysecret.MinecartRoad.RoadListener;
-import com.wolfdrache.lobbysecret.MinecartRoad.RoadManager;
+import com.wolfdrache.lobbysecret.General.manager.*;
+import com.wolfdrache.lobbysecret.LobbySecrets.*;
+import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.listener.*;
+import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
+import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
 import net.milkbowl.vault.economy.Economy;
 
@@ -29,13 +22,13 @@ public class LobbySecret extends JavaPlugin {
 
     private Economy economy;
     private PartyService partyService;
+    private FriendsService friendsService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
-    private LobbySecretGui lobbySecretGui;
 
-    private PartyGui partyGui;
+    private LobbyGuiListener lobbyGuiListener;
 
     private RoadManager roadManager;
 
@@ -44,13 +37,18 @@ public class LobbySecret extends JavaPlugin {
 
     @Override
     public void onEnable(){
-        if (!setupEconomy()) {
+        if (!setupService(economy)) {
             getLogger().severe("Vault not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        if (!setupPartyService()) {
+        if (!setupService(partyService)) {
             getLogger().severe("Party API not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        if (!setupService(friendsService)) {
+            getLogger().severe("FriendsService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -60,16 +58,13 @@ public class LobbySecret extends JavaPlugin {
 
         secretManager = new SecretManager(fileManager, coinManager);
 
-        lobbySecretGui = new LobbySecretGui(secretManager);
-        partyGui = new PartyGui(partyService, lobbySecretGui);
-        lobbySecretGui.setPartyGui(partyGui);
+        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService);
 
-        getServer().getPluginManager().registerEvents(lobbySecretGui, this);
-        getServer().getPluginManager().registerEvents(partyGui, this);
-        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbySecretGui, this), this);
+        getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
+        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, this, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new ProtectionListener(), this);
 
-        getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbySecretGui));
+        getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbyGuiListener));
         getCommand("secrethead").setExecutor(new SecretHeadCommand());
         getCommand("npcreload").setExecutor(new NpcReloadCommand(fileManager));
 
@@ -103,27 +98,13 @@ public class LobbySecret extends JavaPlugin {
         getLogger().info("LobbySecret has been disabled!");
     }
 
-    private boolean setupEconomy() {
-        if (getServer().getPluginManager().getPlugin("Vault") == null) {
-            return false;
-        }
-
-        RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
+    private boolean setupService(Object serviceClass) {
+        RegisteredServiceProvider<?> rsp = getServer().getServicesManager().getRegistration(serviceClass.getClass());
         if (rsp == null) {
             return false;
         }
 
-        economy = rsp.getProvider();
-        return true;
-    }
-
-    private boolean setupPartyService() {
-        RegisteredServiceProvider<PartyService> rsp = getServer().getServicesManager().getRegistration(PartyService.class);
-        if (rsp == null) {
-            return false;
-        }
-
-        partyService = rsp.getProvider();
+        serviceClass = rsp.getProvider();
         return true;
     }
 }

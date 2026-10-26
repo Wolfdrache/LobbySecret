@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.LobbySecrets;
+package com.wolfdrache.lobbysecret.LobbySecrets.helper;
 
 import org.bukkit.Chunk;
 import org.bukkit.Color;

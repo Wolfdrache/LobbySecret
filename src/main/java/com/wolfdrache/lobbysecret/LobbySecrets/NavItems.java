@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.LobbySecrets.ui;
+package com.wolfdrache.lobbysecret.LobbySecrets;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -11,4 +11,5 @@ public class NavItems {
 
     public static final ItemStack SECRET_ITEM = ItemHelper.createNavItem(Material.TOTEM_OF_UNDYING, "§6Lobby Secrets");
     public static final ItemStack PARTY_ITEM = ItemHelper.createNavItem(Material.CAKE, "§9Party");
+    public static final ItemStack FRIENDS_ITEM = ItemHelper.createNavHead("§aFriends", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0=");
 }

@@ -8,7 +8,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
-import com.wolfdrache.lobbysecret.LobbySecrets.NpcHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 
 public class NpcReloadCommand implements TabExecutor {
     private final FileManager fileManager;

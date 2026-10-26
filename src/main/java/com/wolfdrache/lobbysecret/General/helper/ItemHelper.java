@@ -67,7 +67,7 @@ public class ItemHelper {
                 item = createTexturedHead(secret.headTexture());
             } else {
                 OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(secret.playerName());
-                item = createPlayerHead(offlinePlayer);
+                item = createPlayerHead(offlinePlayer, false);
             }
         } else {
             item = new ItemStack(secret.material());
@@ -96,11 +96,19 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createPlayerHead(OfflinePlayer offlinePlayer) {
+    public static ItemStack createPlayerHead(OfflinePlayer offlinePlayer, boolean showOnline) {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta meta = (SkullMeta) head.getItemMeta();
         if (meta != null) {
             meta.setOwningPlayer(offlinePlayer);
+            if (showOnline) {
+                meta.displayName(MessageHelper.createComponent((offlinePlayer.isOnline() ? "§a" : "§c") + offlinePlayer.getName()));
+                List<Component> lore = new ArrayList<>();
+                lore.add(MessageHelper.createComponent("§7Status: " + (offlinePlayer.isOnline() ? "§aOnline" : "§cOffline")));
+                meta.lore(lore);
+            } else {
+                meta.displayName(MessageHelper.createComponent(offlinePlayer.getName()));
+            }
             head.setItemMeta(meta);
         }
         return head;
@@ -125,6 +133,16 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent(displayName));
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createNavHead(String name, String texture) {
+        ItemStack item = createTexturedHead(texture);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(name));
             item.setItemMeta(meta);
         }
         return item;

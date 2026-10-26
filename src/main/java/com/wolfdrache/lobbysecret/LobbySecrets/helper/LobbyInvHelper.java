@@ -1,0 +1,75 @@
+package com.wolfdrache.lobbysecret.LobbySecrets.helper;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+
+public class LobbyInvHelper {
+    public static enum LobbyInvType {
+        FRIENDS ("§aFreunde", 10, Material.GREEN_STAINED_GLASS_PANE),
+        PARTY ("§9Party", 11, Material.BLUE_STAINED_GLASS_PANE),
+        SECRET ("§6Lobby-Secrets", 15, Material.ORANGE_STAINED_GLASS_PANE);
+
+        public final String title;
+        public final int slot;
+        public final Material borderMaterial;
+
+        LobbyInvType(String title, int slot, Material borderMaterial) {
+            this.title = title;
+            this.slot = slot;
+            this.borderMaterial = borderMaterial;
+        }
+    }
+
+    public static final List<Integer> freeSlots = new ArrayList<>(List.of(
+        19, 20, 21, 22, 23, 24, 25,
+        28, 29, 30, 31, 32, 33, 34,
+        37, 38, 39, 40, 41, 42, 43)
+    );
+
+    public static int calculateMaxPages(List<?> list) {
+        int maxPages = list.size() / freeSlots.size();
+        if (list.size() % freeSlots.size() == 0) {
+            maxPages--;
+        }
+        return maxPages;
+    }
+
+    public static Inventory createBaseInventory(LobbyInvType type, Player player) {
+        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent(type.title));
+        for (int i = 0; i < inventory.getSize(); i++) {
+            if (!freeSlots.contains(i)) {
+                inventory.setItem(i, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+            }
+        }
+
+        inventory.setItem(0, new ItemStack(Material.WRITABLE_BOOK));
+        inventory.setItem(1, NavItems.FRIENDS_ITEM);
+        inventory.setItem(2, NavItems.PARTY_ITEM);
+        inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(4, ItemHelper.createPlayerHead(player, false));
+        inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
+        inventory.setItem(6, NavItems.SECRET_ITEM);
+        inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
+        inventory.setItem(8, new ItemStack(Material.COMPARATOR));
+        inventory.setItem(type.slot, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
+        inventory.setItem(18, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(26, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(27, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(35, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(36, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(44, ItemHelper.createFillerItem(type.borderMaterial));
+        inventory.setItem(45, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        inventory.setItem(53, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        return inventory;
+    }
+}

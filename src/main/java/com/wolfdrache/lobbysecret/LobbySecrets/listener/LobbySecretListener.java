@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.LobbySecrets;
+package com.wolfdrache.lobbysecret.LobbySecrets.listener;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.ArmorStand;
@@ -8,19 +8,21 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.*;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
-import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 
 public class LobbySecretListener implements Listener {
     private final SecretManager secretManager;
-    private final LobbySecretGui lobbySecretGui;
     private final LobbySecret plugin;
+    private final LobbyGuiListener lobbyGuiListener;
 
-    public LobbySecretListener(SecretManager secretManager, LobbySecretGui lobbySecretGui, LobbySecret plugin) {
+    public LobbySecretListener(SecretManager secretManager, LobbySecret plugin, LobbyGuiListener lobbyGuiListener) {
         this.secretManager = secretManager;
-        this.lobbySecretGui = lobbySecretGui;
         this.plugin = plugin;
+        this.lobbyGuiListener = lobbyGuiListener;
     }
 
     @EventHandler 
@@ -54,6 +56,6 @@ public class LobbySecretListener implements Listener {
         if (!armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
         event.setCancelled(true);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> lobbySecretGui.open(event.getPlayer(), 0), 1L);
+        Bukkit.getScheduler().runTaskLater(plugin, () -> lobbyGuiListener.openGui(LobbyInvHelper.LobbyInvType.SECRET, event.getPlayer(), 0), 1L);
     }
 }
