@@ -85,6 +85,9 @@ public class LobbyGuiListener implements Listener {
             case PARTY:
                 inventory = partyGui.open(player, page);
                 break;
+            case FRIEND_REQUESTS:
+                inventory = friendsGui.openFriendRequests(player, page);
+                break;
         }
         playerDataMap.put(player, new GuiData(page, inventory, type));
     }
@@ -115,6 +118,8 @@ public class LobbyGuiListener implements Listener {
             openGui(LobbyInvHelper.LobbyInvType.FRIENDS, player, 0);
         } else if (clickedItem.equals(NavItems.PARTY_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.PARTY, player, 0);
+        } else if (clickedItem.equals(NavItems.Friend_REQUEST_ITEM)) {
+            openGui(LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS, player, 0);
         }
     }
     
@@ -134,7 +139,7 @@ public class LobbyGuiListener implements Listener {
         Data data = playerDataMap.get(player);
         if (!(data instanceof GuiData guiData)) return;
         if (!event.getView().getTopInventory().equals(guiData.inventory)) return;
-        if (guiData.type != LobbyInvHelper.LobbyInvType.FRIENDS) return;
+        if (guiData.type != LobbyInvHelper.LobbyInvType.FRIENDS && guiData.type != LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS) return;
         event.setCancelled(true);
         int slot = event.getSlot();
         Map<Integer, OfflinePlayer> friendsPage = friendsGui.friendsPages.get(player);
@@ -142,7 +147,7 @@ public class LobbyGuiListener implements Listener {
         OfflinePlayer friend = friendsPage.get(slot);
         if (friend == null) return;
         boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
-        Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite);
+        Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS);
         playerDataMap.put(player, new FriendsMenuData(friend, inventory));
     }
 
@@ -167,6 +172,14 @@ public class LobbyGuiListener implements Listener {
             }
             player.closeInventory();
             playerDataMap.remove(player);
+        } else if (clickedItem.equals(NavItems.DENY_FRIEND_REQUEST_ITEM)) {
+            OfflinePlayer friend = friendsMenuData.friend;
+            friendsService.replyFriendRequest(player, friend, false);
+            openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
+        } else if (clickedItem.equals(NavItems.ACCEPT_FRIEND_REQUEST_ITEM)) {
+            OfflinePlayer friend = friendsMenuData.friend;
+            friendsService.replyFriendRequest(player, friend, true);
+            openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
         }
     }
 }
