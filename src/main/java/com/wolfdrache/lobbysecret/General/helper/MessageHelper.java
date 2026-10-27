@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.helper;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -34,6 +35,7 @@ public class MessageHelper {
             Instant.ofEpochMilli(lastLogin),
             ZoneId.systemDefault()
         );
-        return loginDate.toString();
+        String formattedDate = loginDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+        return formattedDate;
     }
 }

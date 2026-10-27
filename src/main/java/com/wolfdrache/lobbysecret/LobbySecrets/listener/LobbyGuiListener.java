@@ -1,6 +1,7 @@
 package com.wolfdrache.lobbysecret.LobbySecrets.listener;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.bukkit.OfflinePlayer;
@@ -13,6 +14,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.friends.FriendsService;
+import com.wolfdrache.friends.FriendsUpdateEvent;
 import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
@@ -44,16 +46,39 @@ public class LobbyGuiListener implements Listener {
     private static class FriendsMenuData implements Data {
         public OfflinePlayer friend;
         private Inventory inventory;
+        public boolean isFriend;
 
-        public FriendsMenuData(OfflinePlayer friend, Inventory inventory) {
+        public FriendsMenuData(OfflinePlayer friend, Inventory inventory, boolean isFriend) {
             this.friend = friend;
             this.inventory = inventory;
+            this.isFriend = isFriend;
         }
         @Override
         public Inventory getInventory() {
             return inventory;
         }
     }
+    private static class PartyMenuData implements Data {
+        public OfflinePlayer partyMember;
+        private Inventory inventory;
+
+        public PartyMenuData(OfflinePlayer partyMember, Inventory inventory) {
+            this.partyMember = partyMember;
+            this.inventory = inventory;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
+    }
+
+    private final List<FriendsUpdateEvent.FriendsUpdateType> friendsPageUpdateTypes = List.of(
+        FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE, FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE, FriendsUpdateEvent.FriendsUpdateType.REQUEST_ACCEPTED, FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED);
+    private final List<FriendsUpdateEvent.FriendsUpdateType> friendRequestsPageUpdateTypes = List.of(
+        FriendsUpdateEvent.FriendsUpdateType.REQUEST_SENT, FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED);
+    private final List<FriendsUpdateEvent.FriendsUpdateType> friendMenuUpdateTypes = List.of(
+        FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE, FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE, FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED, FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED);
 
     private final FriendsService friendsService;
     private final PartyService partyService;
@@ -148,7 +173,7 @@ public class LobbyGuiListener implements Listener {
         if (friend == null) return;
         boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
         Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS);
-        playerDataMap.put(player, new FriendsMenuData(friend, inventory));
+        playerDataMap.put(player, new FriendsMenuData(friend, inventory, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS));
     }
 
     @EventHandler 
@@ -200,7 +225,7 @@ public class LobbyGuiListener implements Listener {
         Player partyMember = partyPage.get(slot);
         if (partyMember == null) return;
         Inventory inventory = partyGui.openPartyMemberMenu(player, partyMember);
-        playerDataMap.put(player, new FriendsMenuData(partyMember, inventory));
+        playerDataMap.put(player, new PartyMenuData(partyMember, inventory));
     }
 
     @EventHandler 
@@ -208,12 +233,50 @@ public class LobbyGuiListener implements Listener {
         Player player = (Player) event.getWhoClicked();
         if (!playerDataMap.containsKey(player)) return;
         Data data = playerDataMap.get(player);
-        if (!(data instanceof FriendsMenuData friendsMenuData)) return;
-        if (!event.getView().getTopInventory().equals(friendsMenuData.inventory)) return;
+        if (!(data instanceof PartyMenuData friendsMenuData)) return;
+        if (!event.getView().getTopInventory().equals(friendsMenuData.getInventory())) return;
         if (event.getCurrentItem().equals(NavItems.KICK_PARTY_MEMBER_ITEM)) {
-            Player partyMember = (Player) friendsMenuData.friend;
+            Player partyMember = (Player) friendsMenuData.partyMember;
             partyService.kickPlayer(player, partyMember);
             openGui(LobbyInvType.PARTY, player, 0);
+        }
+    }
+
+    @EventHandler 
+    public void onFriendsUpdate(FriendsUpdateEvent event) {
+        Player player = event.getPlayer();
+        Data data = playerDataMap.get(player);
+        if (data == null) return;
+        if (data instanceof GuiData guiData) {
+            if (guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS) {
+                if (friendsPageUpdateTypes.contains(event.getUpdateType())) {
+                    openGui(LobbyInvType.FRIENDS, player, guiData.page);
+                }
+            } else if (guiData.type == LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS) {
+                if (friendRequestsPageUpdateTypes.contains(event.getUpdateType())) {
+                    openGui(LobbyInvType.FRIEND_REQUESTS, player, guiData.page);
+                }
+            }
+        } else if (data instanceof FriendsMenuData friendsMenuData) {
+            if (friendsMenuData.friend.equals(event.getTarget())) {
+                if (friendMenuUpdateTypes.contains(event.getUpdateType())) {
+                    if (friendsMenuData.isFriend) {
+                        if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE ||
+                            event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE) {
+                                OfflinePlayer friend = friendsMenuData.friend;
+                                boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
+                                Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, true);
+                                playerDataMap.put(player, new FriendsMenuData(friend, inventory, true));
+                        } else if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED) {
+                            openGui(LobbyInvType.FRIENDS, player, 0);
+                        }
+                    } else {
+                        if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED) {
+                            openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
+                        }
+                    }
+                } 
+            }
         }
     }
 }

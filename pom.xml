@@ -67,7 +67,7 @@
         <dependency>
             <groupId>com.github.Wolfdrache.Party</groupId>
             <artifactId>party-api</artifactId>
-            <version>Friends-SNAPSHOT</version>
+            <version>Friends-183f69c04f-1</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
