@@ -11,9 +11,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.General.items.TeleporterItems;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 
 public class TeleporterGui implements Listener {
@@ -30,6 +32,8 @@ public class TeleporterGui implements Listener {
         for (int i = 0; i < inventory.getSize(); i++) {
             inventory.setItem(i, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         }
+        inventory.setItem(22, TeleporterItems.lobbyItem);
+        inventory.setItem(40, TeleporterItems.museumItem);
         playerInventories.put(player, inventory);
         player.openInventory(inventory);
     }
@@ -40,6 +44,15 @@ public class TeleporterGui implements Listener {
         if (!playerInventories.containsKey(player)) return;
         if (!event.getView().getTopInventory().equals(playerInventories.get(player))) return;
         event.setCancelled(true);
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null) return;
+        if (clickedItem.equals(TeleporterItems.lobbyItem)) {
+            lobbyManager.teleportToLobby(player);
+            player.closeInventory();
+        } else if (clickedItem.equals(TeleporterItems.museumItem)) {
+            lobbyManager.toggleBuildMode(player);
+            player.closeInventory();
+        }
     }
 
     @EventHandler 

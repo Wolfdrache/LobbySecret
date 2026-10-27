@@ -7,6 +7,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 
 public class LobbyManager {
@@ -28,10 +29,12 @@ public class LobbyManager {
             buildModePlayers.remove(player);
             player.setGameMode(GameMode.ADVENTURE);
             giveLobbyItems(player);
+            MessageHelper.sendMessage(player, "§7Du bist nicht mehr im §cBaumodus§7."); 
         } else {
             buildModePlayers.add(player);
             player.setGameMode(GameMode.CREATIVE);
             player.getInventory().clear();
+            MessageHelper.sendMessage(player, "§7Du bist nun im §aBaumodus§7."); 
         }
     }
 
