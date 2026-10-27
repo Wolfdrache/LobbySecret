@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -66,6 +67,17 @@ public class InteractionListener implements Listener {
         Player player = event.getPlayer();
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onPlayerInteractBlock(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        Block block = event.getClickedBlock();
+        if (block.getType().name().contains("BUTTON")) return;
         event.setCancelled(true);
     }
 }
