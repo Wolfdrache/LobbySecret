@@ -190,6 +190,7 @@ public class FileManager {
         world.setGameRule(GameRule.MOB_GRIEFING, false);
         world.setGameRule(GameRule.NATURAL_REGENERATION, true);
         world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
+        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
         if (location != null) location.setWorld(world);
         return location;
     }
