@@ -67,7 +67,7 @@ public class LobbySecret extends JavaPlugin {
 
         secretManager = new SecretManager(fileManager, coinManager);
 
-        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService);
+        lobbyGuiListener = new LobbyGuiListener(this, secretManager, friendsService, partyService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);

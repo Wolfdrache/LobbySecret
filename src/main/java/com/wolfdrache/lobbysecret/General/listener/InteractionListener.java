@@ -1,6 +1,8 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import org.bukkit.block.Block;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -39,16 +41,19 @@ public class InteractionListener implements Listener {
         if (lobbyManager.isInBuildMode(player)) return;
         if (item.equals(NavItems.TELEPORTER_ITEM)) {
             teleporterGui.open(player);
-            return;
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
             lobbyGuiListener.openGui(LobbyInvType.SECRET, player, 0);
-            return;
         }
     }
 
     @EventHandler 
     public void onEntityInteract(PlayerInteractEntityEvent event) {
         Player player = event.getPlayer();
+        if (event.getRightClicked() instanceof ArmorStand armorStand) {
+            if (armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) {
+                return;
+            }
+        }
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
@@ -57,6 +62,11 @@ public class InteractionListener implements Listener {
     @EventHandler 
     public void onAtEntityInteract(PlayerInteractAtEntityEvent event) {
         Player player = event.getPlayer();
+        if (event.getRightClicked() instanceof ArmorStand armorStand) {
+            if (armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) {
+                return;
+            }
+        }
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
@@ -65,6 +75,8 @@ public class InteractionListener implements Listener {
     @EventHandler 
     public void onArmorStandInteract(PlayerArmorStandManipulateEvent event) {
         Player player = event.getPlayer();
+        ArmorStand armorStand = event.getRightClicked();
+        if (armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
