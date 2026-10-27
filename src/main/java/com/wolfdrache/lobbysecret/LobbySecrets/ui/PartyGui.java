@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.party.api.PartyService;
 
@@ -28,10 +28,10 @@ public class PartyGui {
 
         if (partyService.isInParty(player)) {
             if (page > 0) {
-                inventory.setItem(45, NavItems.PREVIOUS_ARROW);
+                inventory.setItem(45, ProfileItems.PREVIOUS_ARROW);
             }
             if (page < LobbyInvHelper.calculateMaxPages(partyService.getPartyMembers(player))) {
-                inventory.setItem(53, NavItems.NEXT_ARROW);
+                inventory.setItem(53, ProfileItems.NEXT_ARROW);
             }
 
             List<Player> partyMembers;
@@ -47,7 +47,7 @@ public class PartyGui {
             }
             partyPages.put(player, pageMap);
         } else {
-            inventory.setItem(31, ItemHelper.createNavItem(Material.BARRIER, "§cDu bist in keiner Party"));
+            inventory.setItem(31, ItemHelper.createProfItem(Material.BARRIER, "§cDu bist in keiner Party"));
         }
         player.openInventory(inventory);
         return inventory;
@@ -56,7 +56,7 @@ public class PartyGui {
     public Inventory openPartyMemberMenu(Player player, Player partyMember) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PARTY, player);
         inventory.setItem(22, ItemHelper.createPlayerHead(partyMember, false));
-        inventory.setItem(29, NavItems.KICK_PARTY_MEMBER_ITEM);
+        inventory.setItem(29, ProfileItems.KICK_PARTY_MEMBER_ITEM);
         player.openInventory(inventory);
         return inventory;
     }

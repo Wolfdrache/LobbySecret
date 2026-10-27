@@ -1,0 +1,71 @@
+package com.wolfdrache.lobbysecret.General.listener;
+
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
+
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvType;
+import com.wolfdrache.lobbysecret.LobbySecrets.listener.LobbyGuiListener;
+
+public class InteractionListener implements Listener {
+    private final LobbyManager lobbyManager;
+    private final TeleporterGui teleporterGui;
+    private final LobbyGuiListener lobbyGuiListener;
+
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener) {
+        this.lobbyManager = lobbyManager;
+        this.teleporterGui = teleporterGui;
+        this.lobbyGuiListener = lobbyGuiListener;
+    }
+
+    @EventHandler 
+    public void onItemInteract(PlayerInteractEvent event) {
+        if (event.getAction() == Action.LEFT_CLICK_AIR || event.getAction() == Action.LEFT_CLICK_BLOCK) return;
+        ItemStack item = event.getItem();
+        if (item == null) return;
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        if (item.equals(NavItems.TELEPORTER_ITEM)) {
+            teleporterGui.open(player);
+            return;
+        } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
+            lobbyGuiListener.openGui(LobbyInvType.SECRET, player, 0);
+            return;
+        }
+    }
+
+    @EventHandler 
+    public void onEntityInteract(PlayerInteractEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onAtEntityInteract(PlayerInteractAtEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onArmorStandInteract(PlayerArmorStandManipulateEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+}

@@ -1,0 +1,60 @@
+package com.wolfdrache.lobbysecret.General.manager;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+
+import com.wolfdrache.lobbysecret.General.items.NavItems;
+
+public class LobbyManager {
+    private final FileManager fileManager;
+
+    private final Set<Player> buildModePlayers = new HashSet<>();
+
+    public LobbyManager(FileManager fileManager) {
+        this.fileManager = fileManager;
+    }
+
+    public boolean isInLobby(Location location) {
+        return location.getWorld().getName().equalsIgnoreCase("world");
+    }
+
+    public void toggleBuildMode(Player player) {
+        if (!isInLobby(player.getLocation())) return;
+        if (buildModePlayers.contains(player)) {
+            buildModePlayers.remove(player);
+            player.setGameMode(GameMode.ADVENTURE);
+            giveLobbyItems(player);
+        } else {
+            buildModePlayers.add(player);
+            player.setGameMode(GameMode.CREATIVE);
+            player.getInventory().clear();
+        }
+    }
+
+    public boolean isInBuildMode(Player player) {
+        return buildModePlayers.contains(player);
+    }
+
+    public void giveLobbyItems(Player player) {
+        player.getInventory().clear();
+        player.getInventory().setItem(0, NavItems.TELEPORTER_ITEM);
+        player.getInventory().setItem(4, NavItems.PROFILE_ITEM(player));
+    }
+
+    public void teleportToLobby(Player player) {
+        Location lobbyLocation = fileManager.getLobbySpawn();
+        if (lobbyLocation != null) {
+            player.teleport(lobbyLocation);
+        }
+        if (isInBuildMode(player)) {
+            buildModePlayers.remove(player);
+        }
+        player.setGameMode(GameMode.ADVENTURE);
+        giveLobbyItems(player);
+    }
+    
+}

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.GameRule;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -26,6 +27,7 @@ public class FileManager {
     private final File playerSecretsFile;
     private final File minecartRoadsFile;
     private final File danceFloorsFile;
+    private final File lobbyFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
@@ -33,6 +35,7 @@ public class FileManager {
         this.playerSecretsFile = new File(plugin.getDataFolder(), "playersecrets.yml");
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
+        this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -162,5 +165,32 @@ public class FileManager {
             floors.add(new FloorData(floor, detection));
         }
         return floors;
+    }
+
+    public Location getLobbySpawn() {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyFile);
+        String locationString = config.getString("lobbySpawn");
+        Location location = readLocation(locationString);
+        World world = plugin.getServer().getWorld(config.getString("worldName"));
+        world.setAutoSave(true);
+        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
+        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
+        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
+        world.setGameRule(GameRule.SPAWN_RADIUS, 0);
+        world.setGameRule(GameRule.DO_FIRE_TICK, false);
+        world.setGameRule(GameRule.DO_TILE_DROPS, false);
+        world.setGameRule(GameRule.KEEP_INVENTORY, true);
+        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRule.DISABLE_RAIDS, true);
+        world.setGameRule(GameRule.DO_INSOMNIA, false);
+        world.setGameRule(GameRule.COMMAND_BLOCK_OUTPUT, false);
+        world.setGameRule(GameRule.LOG_ADMIN_COMMANDS, false);
+        world.setGameRule(GameRule.SHOW_DEATH_MESSAGES, false);
+        world.setGameRule(GameRule.MOB_GRIEFING, false);
+        world.setGameRule(GameRule.NATURAL_REGENERATION, true);
+        world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
+        if (location != null) location.setWorld(world);
+        return location;
     }
 }

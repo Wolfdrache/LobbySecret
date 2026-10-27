@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.friends.FriendsUpdateEvent;
-import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvType;
@@ -132,21 +132,21 @@ public class LobbyGuiListener implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
-        if (clickedItem.equals(NavItems.PREVIOUS_ARROW)) {
+        if (clickedItem.equals(ProfileItems.PREVIOUS_ARROW)) {
             if (data instanceof GuiData guiData) {
                 openGui(guiData.type, player, guiData.page - 1);
             }
-        } else if (clickedItem.equals(NavItems.NEXT_ARROW)) {
+        } else if (clickedItem.equals(ProfileItems.NEXT_ARROW)) {
             if (data instanceof GuiData guiData) {
                 openGui(guiData.type, player, guiData.page + 1);
             }
-        } else if (clickedItem.equals(NavItems.SECRET_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.SECRET_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.SECRET, player, 0);
-        } else if (clickedItem.equals(NavItems.FRIENDS_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.FRIENDS_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.FRIENDS, player, 0);
-        } else if (clickedItem.equals(NavItems.PARTY_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.PARTY_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.PARTY, player, 0);
-        } else if (clickedItem.equals(NavItems.Friend_REQUEST_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.Friend_REQUEST_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS, player, 0);
         }
     }
@@ -188,11 +188,11 @@ public class LobbyGuiListener implements Listener {
         if (!event.getView().getTopInventory().equals(friendsMenuData.inventory)) return;
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
-        if (clickedItem.equals(NavItems.REMOVE_FRIEND_ITEM)) {
+        if (clickedItem.equals(ProfileItems.REMOVE_FRIEND_ITEM)) {
             OfflinePlayer friend = friendsMenuData.friend;
             friendsService.removeFriend(player, friend);
             openGui(LobbyInvType.FRIENDS, player, 0);
-        } else if (clickedItem.equals(NavItems.PARTY_INVITE_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.PARTY_INVITE_ITEM)) {
             OfflinePlayer friend = friendsMenuData.friend;
             Player onlineFriend = friend.getPlayer();
             if (onlineFriend != null) {
@@ -200,11 +200,11 @@ public class LobbyGuiListener implements Listener {
             }
             player.closeInventory();
             playerDataMap.remove(player);
-        } else if (clickedItem.equals(NavItems.DENY_FRIEND_REQUEST_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.DENY_FRIEND_REQUEST_ITEM)) {
             OfflinePlayer friend = friendsMenuData.friend;
             friendsService.replyFriendRequest(player, friend, false);
             openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
-        } else if (clickedItem.equals(NavItems.ACCEPT_FRIEND_REQUEST_ITEM)) {
+        } else if (clickedItem.equals(ProfileItems.ACCEPT_FRIEND_REQUEST_ITEM)) {
             OfflinePlayer friend = friendsMenuData.friend;
             friendsService.replyFriendRequest(player, friend, true);
             openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
@@ -238,7 +238,7 @@ public class LobbyGuiListener implements Listener {
         Data data = playerDataMap.get(player);
         if (!(data instanceof PartyMenuData friendsMenuData)) return;
         if (!event.getView().getTopInventory().equals(friendsMenuData.getInventory())) return;
-        if (event.getCurrentItem().equals(NavItems.KICK_PARTY_MEMBER_ITEM)) {
+        if (event.getCurrentItem().equals(ProfileItems.KICK_PARTY_MEMBER_ITEM)) {
             Player partyMember = (Player) friendsMenuData.partyMember;
             partyService.kickPlayer(player, partyMember);
             openGui(LobbyInvType.PARTY, player, 0);

@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.friends.FriendsService;
 
@@ -29,10 +29,10 @@ public class FriendsGui {
 
         if (!friendsService.getFriends(player).isEmpty()) {
             if (page > 0) {
-                inventory.setItem(45, NavItems.PREVIOUS_ARROW);
+                inventory.setItem(45, ProfileItems.PREVIOUS_ARROW);
             }
             if (page < LobbyInvHelper.calculateMaxPages(friendsService.getFriends(player))) {
-                inventory.setItem(53, NavItems.NEXT_ARROW);
+                inventory.setItem(53, ProfileItems.NEXT_ARROW);
             }
 
             List<OfflinePlayer> friends;
@@ -47,7 +47,7 @@ public class FriendsGui {
             }
             friendsPages.put(player, friendsPage);
         } else {
-            inventory.setItem(31, ItemHelper.createNavItem(Material.BARRIER, "§cDu hast keine Freunde"));
+            inventory.setItem(31, ItemHelper.createProfItem(Material.BARRIER, "§cDu hast keine Freunde"));
         }
         player.openInventory(inventory);
         return inventory; 
@@ -56,8 +56,8 @@ public class FriendsGui {
     public Inventory openFriendsMenu(Player player, OfflinePlayer friend, boolean canInvite, boolean areFriends) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.FRIENDS, player);
         inventory.setItem(22, ItemHelper.createPlayerHead(friend, true));
-        inventory.setItem(29, areFriends ? NavItems.REMOVE_FRIEND_ITEM : NavItems.DENY_FRIEND_REQUEST_ITEM);
-        inventory.setItem(33, areFriends ? (canInvite ? NavItems.PARTY_INVITE_ITEM : NavItems.PARTY_INVITE_ITEM_Disabled) : NavItems.ACCEPT_FRIEND_REQUEST_ITEM);
+        inventory.setItem(29, areFriends ? ProfileItems.REMOVE_FRIEND_ITEM : ProfileItems.DENY_FRIEND_REQUEST_ITEM);
+        inventory.setItem(33, areFriends ? (canInvite ? ProfileItems.PARTY_INVITE_ITEM : ProfileItems.PARTY_INVITE_ITEM_Disabled) : ProfileItems.ACCEPT_FRIEND_REQUEST_ITEM);
         player.openInventory(inventory);
         return inventory;
     }
@@ -67,10 +67,10 @@ public class FriendsGui {
 
         if (!friendsService.getFriendRequests(player).isEmpty()) {
             if (page > 0) {
-                inventory.setItem(45, NavItems.PREVIOUS_ARROW);
+                inventory.setItem(45, ProfileItems.PREVIOUS_ARROW);
             }
             if (page < LobbyInvHelper.calculateMaxPages(friendsService.getFriendRequests(player))) {
-                inventory.setItem(53, NavItems.NEXT_ARROW);
+                inventory.setItem(53, ProfileItems.NEXT_ARROW);
             }
 
             List<OfflinePlayer> friends;
@@ -85,7 +85,7 @@ public class FriendsGui {
             }
             friendsPages.put(player, friendsPage);
         } else {
-            inventory.setItem(31, ItemHelper.createNavItem(Material.BARRIER, "§cDu hast keine Freundschaftsanfragen"));
+            inventory.setItem(31, ItemHelper.createProfItem(Material.BARRIER, "§cDu hast keine Freundschaftsanfragen"));
         }
         player.openInventory(inventory);
         return inventory;

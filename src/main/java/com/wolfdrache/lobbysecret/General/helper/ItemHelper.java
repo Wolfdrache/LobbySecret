@@ -4,22 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import javax.annotation.Nullable;
+
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.persistence.PersistentDataType;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
+import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 import net.kyori.adventure.text.Component;
 
 public class ItemHelper {
+    private static final NamespacedKey navKey = new NamespacedKey("lobbysecret", "nav");
+
     public static ItemStack createFillerItem(Material material) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
@@ -133,7 +141,7 @@ public class ItemHelper {
         return createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxNWY1MzdmZTdhZjZmNWFhNmViOThhZDY5MDJjMTNkMDVmYjM2YzE2YjMxMWVkODMyYjA5YjU5ODgyOCJ9fX0=");
     }
 
-    public static ItemStack createNavItem(Material material, String displayName) {
+    public static ItemStack createProfItem(Material material, String displayName) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -143,7 +151,7 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createNavHead(String name, String texture) {
+    public static ItemStack createProfNavHead(String name, String texture) {
         ItemStack item = createTexturedHead(texture);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -151,5 +159,59 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public static ItemStack createNavItem(Material material, String displayName, NavMode navMode) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createGameModeItem(Material material, String displayName, String developer) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.lore(List.of(MessageHelper.createComponent("§7Entwickler: " + developer)));
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createTeleporterItem(Material material, String displayName, List<String> lore) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.lore(lore.stream().map(MessageHelper::createComponent).toList());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createNavHead(String name, Player player, NavMode navMode) {
+        ItemStack head = createPlayerHead(player, false);
+        ItemMeta meta = head.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent(name));
+            meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
+            head.setItemMeta(meta);
+        }
+        return head;
+    }
+
+    public static boolean isNavItem(ItemStack item, @Nullable NavMode navMode) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return false;
+        String navValue = meta.getPersistentDataContainer().get(navKey, PersistentDataType.STRING);
+        if (navValue == null) return false;
+        if (navMode == null) return true;
+        return navValue.equals(navMode.name());
     }
 }

@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
@@ -27,10 +27,10 @@ public class LobbySecretGui {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.SECRET, player);
 
         if (page > 0) {
-            inventory.setItem(45, NavItems.PREVIOUS_ARROW);
+            inventory.setItem(45, ProfileItems.PREVIOUS_ARROW);
         }
         if (page < maxPages) {
-            inventory.setItem(53, NavItems.NEXT_ARROW);
+            inventory.setItem(53, ProfileItems.NEXT_ARROW);
         }
 
         PlayerSecret playerSecret = secretManager.playerSecrets.get(player);

@@ -6,8 +6,10 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import com.wolfdrache.lobbysecret.Dancefloor.*;
-import com.wolfdrache.lobbysecret.General.listener.ProtectionListener;
+import com.wolfdrache.lobbysecret.General.commands.LobbyCommand;
+import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
+import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
@@ -27,8 +29,10 @@ public class LobbySecret extends JavaPlugin {
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
+    private LobbyManager lobbyManager;
 
     private LobbyGuiListener lobbyGuiListener;
+    private TeleporterGui teleporterGui;
 
     private RoadManager roadManager;
 
@@ -64,10 +68,11 @@ public class LobbySecret extends JavaPlugin {
         secretManager = new SecretManager(fileManager, coinManager);
 
         lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService);
-
+        lobbyManager = new LobbyManager(fileManager);
+        teleporterGui = new TeleporterGui(lobbyManager);
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, this, lobbyGuiListener), this);
-        getServer().getPluginManager().registerEvents(new ProtectionListener(), this);
+        getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbyGuiListener));
         getCommand("secrethead").setExecutor(new SecretHeadCommand());
@@ -87,6 +92,12 @@ public class LobbySecret extends JavaPlugin {
         }
 
         floorTimer.startTimers();
+
+        getServer().getPluginManager().registerEvents(teleporterGui, this);
+        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager), this);
+        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
+
+        getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         getLogger().info("LobbySecret has been enabled!");
     }

@@ -1,0 +1,128 @@
+package com.wolfdrache.lobbysecret.General.listener;
+
+import org.bukkit.GameMode;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.player.*;
+
+import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
+
+public class LobbyProtectionListener implements Listener {
+    private final LobbyManager lobbyManager;
+    private final FileManager fileManager;
+
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager) {
+        this.lobbyManager = lobbyManager;
+        this.fileManager = fileManager;
+    }
+
+    @EventHandler 
+    public void onLobbyDamage(EntityDamageEvent event) {
+        Location loc = event.getEntity().getLocation();
+        if (!lobbyManager.isInLobby(loc)) return;
+        if (event instanceof EntityDamageByEntityEvent byEntityEvent) {
+            if (byEntityEvent.getDamager() instanceof Player damager) {
+                if (lobbyManager.isInBuildMode(damager)) return;
+            }
+        }
+        event.setCancelled(true);
+        
+    }
+
+    @EventHandler 
+    public void onBlockPlace(BlockPlaceEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onBlockBreak(BlockBreakEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        event.joinMessage(null);
+        Player player = event.getPlayer();
+        Location lobbySpawn = fileManager.getLobbySpawn();
+        if (lobbySpawn != null) {
+            player.teleport(lobbySpawn);
+        }
+        player.setGameMode(GameMode.ADVENTURE);
+        lobbyManager.giveLobbyItems(player);
+    }
+
+    @EventHandler 
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        event.quitMessage(null);
+    }
+
+    @EventHandler 
+    public void onFoodLevelChange(FoodLevelChangeEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            if (!lobbyManager.isInLobby(player.getLocation())) return;
+            event.setCancelled(true);
+            player.setFoodLevel(20);
+            player.setSaturation(20);
+        }
+    }
+
+    @EventHandler
+    public void onEntityExplosion(EntityExplodeEvent event) {
+        if (!lobbyManager.isInLobby(event.getLocation())) return;
+        event.blockList().clear();
+    }
+
+    @EventHandler 
+    public void onBlockExplode(BlockExplodeEvent event) {
+        if (!lobbyManager.isInLobby(event.getBlock().getLocation())) return;
+        event.blockList().clear();
+    }
+
+    @EventHandler 
+    public void onPlayerRespawn(PlayerRespawnEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        Location lobbySpawn = fileManager.getLobbySpawn();
+        if (lobbySpawn != null) {
+            event.setRespawnLocation(lobbySpawn);
+        }
+        lobbyManager.giveLobbyItems(player);
+    }
+
+    @EventHandler 
+    public void onInventoryClick(InventoryClickEvent event) {
+        if (event.getWhoClicked() instanceof Player player) {
+            if (!lobbyManager.isInLobby(player.getLocation())) return;
+            if (lobbyManager.isInBuildMode(player)) return;
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler 
+    public void onItemDrop(PlayerDropItemEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onPlayerPickupItem(EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
+}

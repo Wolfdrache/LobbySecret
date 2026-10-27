@@ -11,7 +11,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.LobbySecrets.NavItems;
+import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 
 public class LobbyInvHelper {
     public enum LobbyInvType {
@@ -53,13 +53,13 @@ public class LobbyInvHelper {
             }
         }
 
-        inventory.setItem(0, NavItems.Friend_REQUEST_ITEM);
-        inventory.setItem(1, NavItems.FRIENDS_ITEM);
-        inventory.setItem(2, NavItems.PARTY_ITEM);
+        inventory.setItem(0, ProfileItems.Friend_REQUEST_ITEM);
+        inventory.setItem(1, ProfileItems.FRIENDS_ITEM);
+        inventory.setItem(2, ProfileItems.PARTY_ITEM);
         inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(4, ItemHelper.createPlayerHead(player, false));
         inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
-        inventory.setItem(6, NavItems.SECRET_ITEM);
+        inventory.setItem(6, ProfileItems.SECRET_ITEM);
         inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(8, new ItemStack(Material.COMPARATOR));
         if (type.slot >= 0) {
