@@ -76,6 +76,12 @@ public class LobbyProtectionListener implements Listener {
         }
     }
 
+    @EventHandler 
+    public void onAirLevelChange(EntityAirChangeEvent event) {
+        if (!lobbyManager.isInLobby(event.getEntity().getLocation())) return;
+        event.setCancelled(true);
+    }
+
     @EventHandler
     public void onEntityExplosion(EntityExplodeEvent event) {
         if (!lobbyManager.isInLobby(event.getLocation())) return;
