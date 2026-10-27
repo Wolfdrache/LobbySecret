@@ -23,6 +23,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ui.FriendsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
 import com.wolfdrache.party.api.PartyService;
+import com.wolfdrache.party.api.PartyUpdateEvent;
 
 public class LobbyGuiListener implements Listener {
     private static interface Data {
@@ -79,6 +80,8 @@ public class LobbyGuiListener implements Listener {
         FriendsUpdateEvent.FriendsUpdateType.REQUEST_SENT, FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED);
     private final List<FriendsUpdateEvent.FriendsUpdateType> friendMenuUpdateTypes = List.of(
         FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE, FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE, FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED, FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED);
+    private final List<PartyUpdateEvent.PartyUpdateType> partyPageUpdateTypes = List.of(
+        PartyUpdateEvent.PartyUpdateType.INVITE_ACCEPTED, PartyUpdateEvent.PartyUpdateType.PARTY_LEFT, PartyUpdateEvent.PartyUpdateType.PARTY_DISBANDED);
 
     private final FriendsService friendsService;
     private final PartyService partyService;
@@ -276,6 +279,27 @@ public class LobbyGuiListener implements Listener {
                         }
                     }
                 } 
+            }
+        }
+    }
+
+    @EventHandler 
+    public void onPartyUpdate(PartyUpdateEvent event) {
+        Player player = event.getPlayer();
+        Data data = playerDataMap.get(player);
+        if (data == null) return;
+        if (data instanceof GuiData guiData) {
+            if (guiData.type == LobbyInvHelper.LobbyInvType.PARTY) {
+                if (partyPageUpdateTypes.contains(event.getUpdateType())) {
+                    openGui(LobbyInvType.PARTY, player, guiData.page);
+                }
+            }
+        } else if (data instanceof PartyMenuData partyMenuData) {
+            if (partyMenuData.partyMember.equals(event.getTarget())) {
+                if (event.getUpdateType() == PartyUpdateEvent.PartyUpdateType.PARTY_LEFT ||
+                    event.getUpdateType() == PartyUpdateEvent.PartyUpdateType.PARTY_DISBANDED) {
+                    openGui(LobbyInvType.PARTY, player, 0);
+                }
             }
         }
     }
