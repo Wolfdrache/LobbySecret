@@ -1,11 +1,14 @@
 package com.wolfdrache.lobbysecret.General.manager;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
@@ -14,9 +17,11 @@ public class LobbyManager {
     private final FileManager fileManager;
 
     private final Set<Player> buildModePlayers = new HashSet<>();
+    private final Map<Integer, ItemStack> teleporterItems = new HashMap<>();
 
     public LobbyManager(FileManager fileManager) {
         this.fileManager = fileManager;
+        teleporterItems.putAll(fileManager.getTeleporterItems());
     }
 
     public boolean isInLobby(Location location) {
@@ -58,6 +63,10 @@ public class LobbyManager {
         }
         player.setGameMode(GameMode.ADVENTURE);
         giveLobbyItems(player);
+    }
+
+    public Map<Integer, ItemStack> getTeleporterItems() {
+        return teleporterItems;
     }
     
 }

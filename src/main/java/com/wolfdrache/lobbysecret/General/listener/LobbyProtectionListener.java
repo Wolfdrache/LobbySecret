@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -134,5 +135,13 @@ public class LobbyProtectionListener implements Listener {
     public void onEntityTarget(EntityTargetEvent event) {
         if (!lobbyManager.isInLobby(event.getEntity().getLocation())) return;
         event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onPlayerWorldChangeLobby(PlayerChangedWorldEvent event) {
+        Player player = event.getPlayer();
+        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        player.setGameMode(GameMode.ADVENTURE);
+        lobbyManager.giveLobbyItems(player);
     }
 }

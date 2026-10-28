@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,7 +16,6 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.General.items.TeleporterItems;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 
 public class TeleporterGui implements Listener {
@@ -28,12 +28,13 @@ public class TeleporterGui implements Listener {
     }
     
     public void open(Player player) {
-        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent("§6Teleporter"));
+        Inventory inventory = Bukkit.createInventory(null, 45, MessageHelper.createComponent("§6Teleporter"));
         for (int i = 0; i < inventory.getSize(); i++) {
             inventory.setItem(i, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         }
-        inventory.setItem(22, TeleporterItems.lobbyItem);
-        inventory.setItem(40, TeleporterItems.museumItem);
+        for (Map.Entry<Integer, ItemStack> entry : lobbyManager.getTeleporterItems().entrySet()) {
+            inventory.setItem(entry.getKey(), entry.getValue());
+        }
         playerInventories.put(player, inventory);
         player.openInventory(inventory);
     }
@@ -46,12 +47,11 @@ public class TeleporterGui implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
-        if (clickedItem.equals(TeleporterItems.lobbyItem)) {
-            lobbyManager.teleportToLobby(player);
-            player.closeInventory();
-        } else if (clickedItem.equals(TeleporterItems.museumItem)) {
-            lobbyManager.toggleBuildMode(player);
-            player.closeInventory();
+        if (ItemHelper.isTeleporterItem(clickedItem)) {
+            Location teleport = ItemHelper.getTeleport(clickedItem);
+            if (teleport != null) {
+                    player.teleport(teleport);
+            }
         }
     }
 

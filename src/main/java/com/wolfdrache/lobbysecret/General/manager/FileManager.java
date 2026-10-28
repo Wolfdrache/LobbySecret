@@ -3,19 +3,24 @@ package com.wolfdrache.lobbysecret.General.manager;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData.FloorArea;
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadModel;
@@ -60,14 +65,15 @@ public class FileManager {
         return secrets;
     }
 
-    private Location readLocation(String string) {
+    public static Location readLocation(String string) {
         String[] parts = string.split(" ");
         double x = Double.parseDouble(parts[0]);
         double y = Double.parseDouble(parts[1]);
         double z = Double.parseDouble(parts[2]);
         double yaw = parts.length >= 4 ? Double.parseDouble(parts[3]) : 0.0;
         double pitch = parts.length >= 5 ? Double.parseDouble(parts[4]) : 0.0;
-        return new Location(null , x, y, z, (float) yaw, (float) pitch);
+        String worldName = parts.length >= 6 ? parts[5] : null;
+        return new Location(worldName != null ? Bukkit.getWorld(worldName) : null, x, y, z, (float) yaw, (float) pitch);
     }
 
     public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {
@@ -193,5 +199,44 @@ public class FileManager {
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
         if (location != null) location.setWorld(world);
         return location;
+    }
+
+    public Map<Integer, ItemStack> getTeleporterItems() {
+        Map<Integer, ItemStack> items = new HashMap<>();
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyFile);
+        ConfigurationSection section = config.getConfigurationSection("teleporterItems");
+        if (section != null) {
+            for (String key : section.getKeys(false)) {
+                int slot = Integer.parseInt(key);
+                ConfigurationSection itemSection = section.getConfigurationSection(key);
+                if (itemSection != null) {
+                    String materialName = itemSection.getString("material");
+                    Material material = Material.getMaterial(materialName.toUpperCase());
+                    if (material == null) {
+                        plugin.getLogger().warning("Invalid material: " + materialName + " in teleporterItems slot " + slot);
+                        continue;
+                    }
+                    String name = itemSection.getString("name");
+                    String developer = itemSection.getString("developer");
+                    List<String> lore = itemSection.getStringList("lore");
+                    String teleport = itemSection.getString("teleport");
+                    if (developer == null) developer = "";
+                    developer = developer.replace("&", "§");
+                    if (name == null) {
+                        plugin.getLogger().warning("Invalid name in teleporterItems slot " + slot);
+                        continue;
+                    }
+                    name = name.replace("&", "§");
+                    if (teleport == null) {
+                        Location lobbySpawn = getLobbySpawn();
+                        teleport = lobbySpawn.getX() + " " + lobbySpawn.getY() + " " + lobbySpawn.getZ() + " " + lobbySpawn.getYaw() + " " + lobbySpawn.getPitch() + " " + lobbySpawn.getWorld().getName();
+                    }
+                    lore = lore.stream().map(s -> s.replace("&", "§")).toList();
+                    ItemStack item = ItemHelper.createTeleporterItem(material, name, developer, lore, teleport);
+                    items.put(slot, item);
+                }
+            }
+        }
+        return items;
     }
 }

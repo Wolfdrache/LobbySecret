@@ -1,2 +1,80 @@
 lobbySpawn: "-27.5 76 270.5 90 0"
 worldName: "world"
+
+teleporterItems:
+  0: 
+    material: "SNOWBALL"
+    name: "$fB$0l$fo$0c$fk$0B$fa$0l$fl"
+    developer: "$4Admin $7| 321Productions"
+    lore: 
+      - "$8($cComming Soon$8)"
+    teleport: "-27.5 76 270.5 90 0"
+  4:
+    material: "CAKE"
+    name: "$2C$5o$6m$9m$au$bn$ci$dt$ey"
+    lore: 
+      - "$7Bringt dich in"
+      - "$7den Community-Bereich"
+    teleport: "-27.5 76 270.5 90 0"
+  8:
+    material: "DIAMOND_CHESTPLATE"
+    name: "$6KitPvP"
+    developer: "$9Dev $7| WolfDrache"
+    teleport: "-27.5 76 270.5 90 0"
+  10:
+    material: "IRON_SWORD"
+    name: "$4Murder"
+    developer: "$4Admin $7| 321Productions"
+    teleport: "-27.5 76 270.5 90 0"
+  16:
+    material: "GRASS_BLOCK"
+    name: "$2SkyWars"
+    lore: 
+      - "$8($cComming Soon$8)"
+    developer: "$9Dev $7| WolfDrache"
+    teleport: "-27.5 76 270.5 90 0"
+  20: 
+    material: "TRIDENT"
+    name: "$3Sailors$cMurder"
+    developer: "$9Dev $7| WolfDrache"
+    teleport: "-27.5 76 270.5 90 0"
+  22: 
+    material: "NETHER_STAR"
+    name: "$aZurück zum Spawn"
+    lore: 
+      - "$7Bringt dich in die Mitte"
+      - "$7der $3Lobby $7zurück."
+    teleport: "-27.5 76 270.5 90 0"
+  27:
+    material: "RED_BED"
+    name: "$cBedWars"
+    developer: "$9Dev $7| WolfDrache"
+    teleport: "-27.5 76 270.5 90 0"
+  35:
+    material: "GLOW_SQID_SPAWN_EGG"
+    name: "$9HideAndSeek"
+    developer: "$9Dev $7| WolfDrache"
+    teleport: "-27.5 76 270.5 90 0"
+  38:
+    material: "GOLD_INGOT"
+    name: "$5Premuim$7-$eShop"
+    lore: 
+      - "$8($cComming Soon$8)"
+      - ""
+      - "$7Bringt dich zum"
+      - "$7Premuim-Shop"
+    teleport: "-27.5 76 270.5 90 0"
+  40:
+    material: "PAINTING"
+    name: "$dMuseum"
+    lore: 
+      - "$7Bringt dich zu unseren glorreichen Tagen"
+      - "$7Unsere Geschichte: Von der Idee bis zur Entstehung"
+    teleport: "-27.5 76 270.5 90 0"
+  42:
+    material: "END_CRYSTAL"
+    name: "$6Teamhalle"
+    lore:
+      - "$7Bringt dich" 
+      - "$7zur Teamhalle"
+    teleport: "-27.5 76 270.5 90 0"

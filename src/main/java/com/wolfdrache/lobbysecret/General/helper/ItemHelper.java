@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
@@ -21,12 +22,14 @@ import org.bukkit.persistence.PersistentDataType;
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 import net.kyori.adventure.text.Component;
 
 public class ItemHelper {
     private static final NamespacedKey navKey = new NamespacedKey("lobbysecret", "nav");
+    private static final NamespacedKey teleportKey = new NamespacedKey("lobbysecret", "teleport");
 
     public static ItemStack createFillerItem(Material material) {
         ItemStack item = new ItemStack(material);
@@ -172,26 +175,37 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createGameModeItem(Material material, String displayName, String developer) {
+    public static ItemStack createTeleporterItem(Material material, String displayName, String developer, List<String> lore, String teleport) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent(displayName));
-            meta.lore(List.of(MessageHelper.createComponent("§7Entwickler: " + developer)));
+            List<String> loreList = new ArrayList<>(lore);
+            if (!developer.isEmpty()) {
+                loreList.add("§8§7Plugin by " + developer + "§8)");
+                loreList.add("");
+                loreList.add("§7Bringt dich zur");
+                loreList.add(displayName + "§7-§cLobby");
+            }
+            meta = setTeleportLore(meta, loreList);
+            meta.getPersistentDataContainer().set(teleportKey, PersistentDataType.STRING, teleport);
             item.setItemMeta(meta);
         }
         return item;
     }
 
-    public static ItemStack createTeleporterItem(Material material, String displayName, List<String> lore) {
-        ItemStack item = new ItemStack(material);
-        ItemMeta meta = item.getItemMeta();
+    private static ItemMeta setTeleportLore(ItemMeta meta, List<String> lore) {
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(displayName));
-            meta.lore(lore.stream().map(MessageHelper::createComponent).toList());
-            item.setItemMeta(meta);
+            List<Component> loreList = new ArrayList<>();
+            if (lore != null) {
+                loreList.add(MessageHelper.createComponent(""));
+                loreList.addAll(lore.stream().map(MessageHelper::createComponent).toList());
+            }
+            loreList.add(MessageHelper.createComponent(""));
+            loreList.add(MessageHelper.createComponent("§7Klicke zum Teleportieren..."));
+            meta.lore(loreList);
         }
-        return item;
+        return meta;
     }
 
     public static ItemStack createNavHead(String name, Player player, NavMode navMode) {
@@ -213,5 +227,21 @@ public class ItemHelper {
         if (navValue == null) return false;
         if (navMode == null) return true;
         return navValue.equals(navMode.name());
+    }
+
+    public static boolean isTeleporterItem(ItemStack clickedItem) {
+        if (clickedItem == null || !clickedItem.hasItemMeta()) return false;
+        ItemMeta meta = clickedItem.getItemMeta();
+        if (meta == null) return false;
+        return meta.getPersistentDataContainer().has(teleportKey, PersistentDataType.STRING);
+    }
+
+    public static Location getTeleport(ItemStack clickedItem) {
+        if (!isTeleporterItem(clickedItem)) return null;
+        ItemMeta meta = clickedItem.getItemMeta();
+        if (meta == null) return null;
+        String teleportValue = meta.getPersistentDataContainer().get(teleportKey, PersistentDataType.STRING);
+        if (teleportValue == null) return null;
+        return FileManager.readLocation(teleportValue);
     }
 }
