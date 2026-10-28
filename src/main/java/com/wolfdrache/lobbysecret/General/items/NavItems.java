@@ -12,8 +12,8 @@ public class NavItems {
     }
 
     public static ItemStack PROFILE_ITEM (Player player) {
-        return ItemHelper.createNavHead("§5Profile", player, NavMode.PROFILE);
+        return ItemHelper.createNavHead("§a§lMein Profil §7(Rechtsklick)", player, NavMode.PROFILE);
     }
 
-    public static final ItemStack TELEPORTER_ITEM = ItemHelper.createNavItem(org.bukkit.Material.COMPASS, "§5Teleporter", NavMode.TELEPORTER);
+    public static final ItemStack TELEPORTER_ITEM = ItemHelper.createNavItem(org.bukkit.Material.COMPASS, "§e§lTeleporter §7(Rechtsklick)", NavMode.TELEPORTER);
 }

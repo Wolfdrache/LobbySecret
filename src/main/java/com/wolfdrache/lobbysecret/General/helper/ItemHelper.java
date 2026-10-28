@@ -182,10 +182,10 @@ public class ItemHelper {
             meta.displayName(MessageHelper.createComponent(displayName));
             List<String> loreList = new ArrayList<>(lore);
             if (!developer.isEmpty()) {
-                loreList.add("§8§7Plugin by " + developer + "§8)");
+                loreList.add("§r§8(§7Plugin by " + developer + "§8)");
                 loreList.add("");
-                loreList.add("§7Bringt dich zur");
-                loreList.add(displayName + "§7-§cLobby");
+                loreList.add("§r§7Bringt dich zur");
+                loreList.add("§r" + displayName + "§7-§cLobby");
             }
             meta = setTeleportLore(meta, loreList);
             meta.getPersistentDataContainer().set(teleportKey, PersistentDataType.STRING, teleport);

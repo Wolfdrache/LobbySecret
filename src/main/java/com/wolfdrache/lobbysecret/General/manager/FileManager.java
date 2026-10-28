@@ -72,8 +72,8 @@ public class FileManager {
         double z = Double.parseDouble(parts[2]);
         double yaw = parts.length >= 4 ? Double.parseDouble(parts[3]) : 0.0;
         double pitch = parts.length >= 5 ? Double.parseDouble(parts[4]) : 0.0;
-        String worldName = parts.length >= 6 ? parts[5] : null;
-        return new Location(worldName != null ? Bukkit.getWorld(worldName) : null, x, y, z, (float) yaw, (float) pitch);
+        String worldName = parts.length >= 6 ? parts[5] : "world";
+        return new Location(Bukkit.getWorld(worldName), x, y, z, (float) yaw, (float) pitch);
     }
 
     public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {

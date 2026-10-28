@@ -6,6 +6,7 @@ import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -50,7 +51,8 @@ public class TeleporterGui implements Listener {
         if (ItemHelper.isTeleporterItem(clickedItem)) {
             Location teleport = ItemHelper.getTeleport(clickedItem);
             if (teleport != null) {
-                    player.teleport(teleport);
+                player.teleport(teleport);
+                player.playSound(player.getLocation(), Sound.ENTITY_SHULKER_TELEPORT, 1.0f, 0.5f);
             }
         }
     }
