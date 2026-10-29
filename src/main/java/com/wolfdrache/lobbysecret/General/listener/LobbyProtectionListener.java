@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -143,5 +144,6 @@ public class LobbyProtectionListener implements Listener {
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         player.setGameMode(GameMode.ADVENTURE);
         lobbyManager.giveLobbyItems(player);
+        player.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
     }
 }

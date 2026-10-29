@@ -19,6 +19,8 @@ import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
+import com.wolfdrache.serverapi.reports.ReportService;
+
 import net.milkbowl.vault.economy.Economy;
 
 public class LobbySecret extends JavaPlugin {
@@ -26,6 +28,7 @@ public class LobbySecret extends JavaPlugin {
     private Economy economy;
     private PartyService partyService;
     private FriendsService friendsService;
+    private ReportService reportService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -53,6 +56,13 @@ public class LobbySecret extends JavaPlugin {
         partyService = setupService(PartyService.class);
         if (partyService == null) {
             getLogger().severe("Party API service not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        reportService = setupService(ReportService.class);
+        if (reportService == null) {
+            getLogger().severe("ReportService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -102,6 +112,12 @@ public class LobbySecret extends JavaPlugin {
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         tabTimer = new TabTimer(this);
+
+        String baseReportCategory = reportService.getBaseCategoryName();
+        reportService.addReason(baseReportCategory, "chat");
+        reportService.addReason(baseReportCategory, "skin");
+        reportService.addReason(baseReportCategory, "hacking");
+        reportService.addReason(baseReportCategory, "spam");
 
         getLogger().info("LobbySecret has been enabled!");
     }
