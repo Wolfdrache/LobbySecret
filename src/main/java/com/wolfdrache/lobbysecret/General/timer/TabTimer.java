@@ -19,7 +19,7 @@ public class TabTimer {
     
     public void startTabUpdateTask() {
         tabUpdateTask = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
-            LobbyTab.updateTab(world);
+            LobbyTab.updateTab(world, plugin);
         }, 0L, 2L); // Update every second (20 ticks)
     }
 

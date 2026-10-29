@@ -11,6 +11,7 @@ import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -19,7 +20,15 @@ import org.bukkit.scoreboard.Scoreboard;
 
 
 public class LobbyTab {
-    public static void updateTab(World world) {
+    public static void updateTab(World world, Plugin plugin) {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
+                if (otherPlayer == player) continue;
+                if (!player.getWorld().equals(otherPlayer.getWorld())) {
+                    player.hidePlayer(plugin, otherPlayer);
+                }
+            }
+        }
         Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
         Objective objective = scoreboard.getObjective("ping");
         if (objective == null) {
