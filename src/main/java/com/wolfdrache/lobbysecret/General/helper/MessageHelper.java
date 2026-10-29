@@ -9,13 +9,14 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
 public class MessageHelper {
     private static final String prefix = "§3§lLobby §7 >> §e";
 
     public static Component createComponent(String text) {
-        return LegacyComponentSerializer.legacySection().deserialize(text);
+        return LegacyComponentSerializer.legacySection().deserialize(text).decoration(TextDecoration.ITALIC, false);
     }
 
     public static void sendMessage(Player player, String message) {
