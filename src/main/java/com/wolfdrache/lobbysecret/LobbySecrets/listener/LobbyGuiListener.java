@@ -85,7 +85,6 @@ public class LobbyGuiListener implements Listener {
     private final List<PartyUpdateEvent.PartyUpdateType> partyPageUpdateTypes = List.of(
         PartyUpdateEvent.PartyUpdateType.INVITE_ACCEPTED, PartyUpdateEvent.PartyUpdateType.PARTY_LEFT, PartyUpdateEvent.PartyUpdateType.PARTY_DISBANDED);
 
-    private final LobbySecret plugin;
     private final FriendsService friendsService;
     private final PartyService partyService;
 
@@ -95,8 +94,7 @@ public class LobbyGuiListener implements Listener {
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(LobbySecret plugin, SecretManager secretManager, FriendsService friendsService, PartyService partyService) {
-        this.plugin = plugin;
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
@@ -251,11 +249,11 @@ public class LobbyGuiListener implements Listener {
         if (data instanceof GuiData guiData) {
             if (guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS) {
                 if (friendsPageUpdateTypes.contains(event.getUpdateType())) {
-                    Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.FRIENDS, player, guiData.page), 1L);
+                    Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.FRIENDS, player, guiData.page), 1L);
                 }
             } else if (guiData.type == LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS) {
                 if (friendRequestsPageUpdateTypes.contains(event.getUpdateType())) {
-                    Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.FRIEND_REQUESTS, player, guiData.page), 1L);
+                    Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.FRIEND_REQUESTS, player, guiData.page), 1L);
                 }
             }
         } else if (data instanceof FriendsMenuData friendsMenuData) {
@@ -265,17 +263,17 @@ public class LobbyGuiListener implements Listener {
                         if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE ||
                             event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE) {
                                 OfflinePlayer friend = friendsMenuData.friend;
-                                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                                Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> {
                                     boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
                                     Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, true);
                                     playerDataMap.put(player, new FriendsMenuData(friend, inventory, true));
                                 }, 1L);
                         } else if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED) {
-                            Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.FRIENDS, player, 0), 1L);
+                            Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.FRIENDS, player, 0), 1L);
                         }
                     } else {
                         if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.REQUEST_CANCELLED) {
-                            Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.FRIEND_REQUESTS, player, 0), 1L);
+                            Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.FRIEND_REQUESTS, player, 0), 1L);
                         }
                     }
                 } 
@@ -291,14 +289,14 @@ public class LobbyGuiListener implements Listener {
         if (data instanceof GuiData guiData) {
             if (guiData.type == LobbyInvHelper.LobbyInvType.PARTY) {
                 if (partyPageUpdateTypes.contains(event.getUpdateType())) {
-                    Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.PARTY, player, guiData.page), 1L);
+                    Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.PARTY, player, guiData.page), 1L);
                 }
             }
         } else if (data instanceof PartyMenuData partyMenuData) {
             if (partyMenuData.partyMember.equals(event.getTarget())) {
                 if (event.getUpdateType() == PartyUpdateEvent.PartyUpdateType.PARTY_LEFT ||
                     event.getUpdateType() == PartyUpdateEvent.PartyUpdateType.PARTY_DISBANDED) {
-                    Bukkit.getScheduler().runTaskLater(plugin, () -> openGui(LobbyInvType.PARTY, player, 0), 1L);
+                    Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> openGui(LobbyInvType.PARTY, player, 0), 1L);
                 }
             }
         }

@@ -25,6 +25,11 @@ import net.milkbowl.vault.economy.Economy;
 
 public class LobbySecret extends JavaPlugin {
 
+    public static LobbySecret getInstance() {
+        return instance;
+    }
+    private static LobbySecret instance;
+
     private Economy economy;
     private PartyService partyService;
     private FriendsService friendsService;
@@ -46,6 +51,7 @@ public class LobbySecret extends JavaPlugin {
 
     @Override
     public void onEnable(){
+        instance = this;
         economy = setupService(Economy.class);
         if (economy == null) {
             getLogger().severe("Vault economy service not found! Disabling plugin.");
@@ -79,11 +85,11 @@ public class LobbySecret extends JavaPlugin {
 
         secretManager = new SecretManager(fileManager, coinManager);
 
-        lobbyGuiListener = new LobbyGuiListener(this, secretManager, friendsService, partyService);
+        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
-        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, this, lobbyGuiListener), this);
+        getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbyGuiListener));
@@ -94,9 +100,9 @@ public class LobbySecret extends JavaPlugin {
         NpcHelper.summonArmorStandNpc(npcLocation);
         
         roadManager = new RoadManager(fileManager);
-        getServer().getPluginManager().registerEvents(new RoadListener(roadManager, this), this);
+        getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
         
-        floorManager = new FloorManager(this);
+        floorManager = new FloorManager();
         floorTimer = floorManager.getFloorTimer();
 
         for (FloorData floor : fileManager.loadDanceFloors()) {
@@ -111,7 +117,7 @@ public class LobbySecret extends JavaPlugin {
 
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
-        tabTimer = new TabTimer(this);
+        tabTimer = new TabTimer();
 
         String baseReportCategory = reportService.getBaseCategoryName();
         reportService.addReason(baseReportCategory, "chat");

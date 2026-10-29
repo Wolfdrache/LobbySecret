@@ -11,13 +11,11 @@ import com.wolfdrache.lobbysecret.LobbySecret;
 public class FloorTimer {
 
     private final FloorManager floorManager;
-    private final LobbySecret plugin;
 
     private final Map<FloorData, BukkitTask> floorTasks = new HashMap<>();
 
-    public FloorTimer(FloorManager floorManager, LobbySecret plugin) {
+    public FloorTimer(FloorManager floorManager) {
         this.floorManager = floorManager;
-        this.plugin = plugin;
     }
 
     public void startFloorDetection(FloorData floorData) {
@@ -32,7 +30,7 @@ public class FloorTimer {
         }
 
         BukkitTask task = Bukkit.getScheduler().runTaskTimer(
-            plugin,
+            LobbySecret.getInstance(),
             () -> detectPlayerOnFloor(floorData),
             0L,
             20L

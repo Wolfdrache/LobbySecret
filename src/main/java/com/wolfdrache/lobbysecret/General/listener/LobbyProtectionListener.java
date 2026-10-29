@@ -12,6 +12,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 
 public class LobbyProtectionListener implements Listener {
@@ -141,6 +142,10 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onPlayerWorldChangeLobby(PlayerChangedWorldEvent event) {
         Player player = event.getPlayer();
+        for (Player otherPlayer : player.getWorld().getPlayers()) {
+            if (otherPlayer == player) continue;
+            player.showPlayer(LobbySecret.getInstance(), otherPlayer);
+        }
         if (!lobbyManager.isInLobby(player.getLocation())) return;
         player.setGameMode(GameMode.ADVENTURE);
         lobbyManager.giveLobbyItems(player);

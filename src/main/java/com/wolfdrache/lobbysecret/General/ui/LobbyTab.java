@@ -7,11 +7,11 @@ import java.time.format.DateTimeFormatter;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
+import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
@@ -20,12 +20,12 @@ import org.bukkit.scoreboard.Scoreboard;
 
 
 public class LobbyTab {
-    public static void updateTab(World world, Plugin plugin) {
+    public static void updateTab(World world) {
         for (Player player : Bukkit.getOnlinePlayers()) {
             for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
                 if (otherPlayer == player) continue;
                 if (!player.getWorld().equals(otherPlayer.getWorld())) {
-                    player.hidePlayer(plugin, otherPlayer);
+                    player.hidePlayer(LobbySecret.getInstance(), otherPlayer);
                 }
             }
         }

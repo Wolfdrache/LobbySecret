@@ -16,12 +16,10 @@ import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 
 public class LobbySecretListener implements Listener {
     private final SecretManager secretManager;
-    private final LobbySecret plugin;
     private final LobbyGuiListener lobbyGuiListener;
 
-    public LobbySecretListener(SecretManager secretManager, LobbySecret plugin, LobbyGuiListener lobbyGuiListener) {
+    public LobbySecretListener(SecretManager secretManager, LobbyGuiListener lobbyGuiListener) {
         this.secretManager = secretManager;
-        this.plugin = plugin;
         this.lobbyGuiListener = lobbyGuiListener;
     }
 
@@ -56,6 +54,6 @@ public class LobbySecretListener implements Listener {
         if (!armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
         event.setCancelled(true);
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> lobbyGuiListener.openGui(LobbyInvHelper.LobbyInvType.SECRET, event.getPlayer(), 0), 1L);
+        Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> lobbyGuiListener.openGui(LobbyInvHelper.LobbyInvType.SECRET, event.getPlayer(), 0), 1L);
     }
 }

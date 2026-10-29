@@ -18,7 +18,6 @@ import com.wolfdrache.lobbysecret.LobbySecret;
 
 public class FloorManager {
 
-    private final LobbySecret plugin;
     private final FloorTimer floorTimer;
 
     public final Set<FloorData> floors = new HashSet<>();
@@ -28,9 +27,8 @@ public class FloorManager {
      */
     private final Set<FloorMode> floorModes = new HashSet<>();
 
-    public FloorManager(LobbySecret plugin) {
-        this.plugin = plugin;
-        this.floorTimer = new FloorTimer(this, plugin);
+    public FloorManager() {
+        this.floorTimer = new FloorTimer(this);
 
         /*
          * Add all available animations.
@@ -238,7 +236,7 @@ public class FloorManager {
              * Three ticks gives a short visual blackout.
              */
             Bukkit.getScheduler().runTaskLater(
-                plugin,
+                LobbySecret.getInstance(),
                 () -> startFloorAnimation(data, mode, onDone),
                 3L
             );
@@ -408,7 +406,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playRandomFrame(
                 data,
                 locations,
@@ -498,7 +496,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCheckerboardFrame(
                 data,
                 locations,
@@ -570,7 +568,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCenterOutFrame(
                 data,
                 step + 2,
@@ -637,7 +635,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCenterInFrame(
                 data,
                 step - 2,
@@ -738,7 +736,7 @@ public class FloorManager {
                 : step + 2;
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCenterPulseFrame(
                 data,
                 nextStep,
@@ -809,7 +807,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCrossFrame(
                 data,
                 step + 2,
@@ -878,7 +876,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playXFrame(
                 data,
                 step + 2,
@@ -950,7 +948,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playDiamondFrame(
                 data,
                 step + 2,
@@ -1036,7 +1034,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playBorderFrame(
                 data,
                 step + 2,
@@ -1114,7 +1112,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playCornersFrame(
                 data,
                 step + 1,
@@ -1196,7 +1194,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playWaveFrame(
                 data,
                 mode,
@@ -1341,7 +1339,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playSpiralFrame(
                 data,
                 step + 1,
@@ -1452,7 +1450,7 @@ public class FloorManager {
         setActiveLamps(data, lamps);
 
         Bukkit.getScheduler().runTaskLater(
-            plugin,
+            LobbySecret.getInstance(),
             () -> playRainFrame(
                 data,
                 minX,

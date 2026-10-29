@@ -16,11 +16,9 @@ import org.spigotmc.event.entity.EntityDismountEvent;
 
 public class RoadListener implements Listener {
     private final RoadManager roadManager;
-    private final LobbySecret plugin;
 
-    public RoadListener(RoadManager roadManager, LobbySecret plugin) {
+    public RoadListener(RoadManager roadManager) {
         this.roadManager = roadManager;
-        this.plugin = plugin;
     }
     
     @EventHandler 
@@ -65,6 +63,6 @@ public class RoadListener implements Listener {
         Player player = (Player) event.getEntity();
         roadManager.activeRides.remove(player);
         minecart.removePassenger(player);
-        Bukkit.getScheduler().runTaskLater(plugin, minecart::remove, 1L);
+        Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), minecart::remove, 1L);
     }
 }
