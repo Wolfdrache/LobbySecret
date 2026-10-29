@@ -21,13 +21,15 @@ public class LobbyTab {
         String date = now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 
-        Component footer = MessageHelper.createComponent("\n§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
+        Component header = MessageHelper.createComponent("§6§lPixelGames§7§l.§e§leu §0| §7§lSpieler §aonline§8: §f" + onlinePlayers + "§7/" +  maxPlayers + "\n");
+        Component footer = MessageHelper.createComponent("\n§7§lDatum: §e" + date + " §0| §7§lUhrzeit: §e" + time +
             "\n§d§lDiscord§7§l: §7nutze §6/discord"
         );
-        Component header = MessageHelper.createComponent("§7§lSpieler: §e" + onlinePlayers + " §8| §7§lMaximal: §e" + maxPlayers + "\n");
 
         for (Player player : world.getPlayers()) {
             player.sendPlayerListHeaderAndFooter(header, footer);
+            int playerPing = player.getPing();
+            player.playerListName(MessageHelper.createComponent(player.getName() + " §e" + playerPing));
         }
     }
 }
