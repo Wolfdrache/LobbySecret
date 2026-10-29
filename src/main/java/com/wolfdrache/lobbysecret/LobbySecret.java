@@ -9,6 +9,7 @@ import com.wolfdrache.lobbysecret.Dancefloor.*;
 import com.wolfdrache.lobbysecret.General.commands.LobbyCommand;
 import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
+import com.wolfdrache.lobbysecret.General.timer.TabTimer;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
@@ -38,6 +39,7 @@ public class LobbySecret extends JavaPlugin {
 
     private FloorManager floorManager;
     private FloorTimer floorTimer;
+    private TabTimer tabTimer;
 
     @Override
     public void onEnable(){
@@ -99,6 +101,8 @@ public class LobbySecret extends JavaPlugin {
 
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
+        tabTimer = new TabTimer(this);
+
         getLogger().info("LobbySecret has been enabled!");
     }
     
@@ -111,6 +115,11 @@ public class LobbySecret extends JavaPlugin {
         NpcHelper.removeLastSummonedNpc();
 
         floorTimer.stopTimers();
+
+        if (tabTimer != null) {
+            tabTimer.stop();
+            tabTimer = null;
+        }
         getLogger().info("LobbySecret has been disabled!");
     }
 
