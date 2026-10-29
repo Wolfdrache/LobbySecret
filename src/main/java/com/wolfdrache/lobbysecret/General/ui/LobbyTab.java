@@ -10,6 +10,7 @@ import org.bukkit.World;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Player;
 
 
 public class LobbyTab {
@@ -20,12 +21,13 @@ public class LobbyTab {
         String date = now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 
-        Component footer = MessageHelper.createComponent("§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
+        Component footer = MessageHelper.createComponent("\n§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
             "\n§d§lDiscord§7§l: §7nutze §6/discord"
         );
-        world.sendPlayerListFooter(footer);
+        Component header = MessageHelper.createComponent("§7§lSpieler: §e" + onlinePlayers + " §8| §7§lMaximal: §e" + maxPlayers + "\n");
 
-        Component header = MessageHelper.createComponent("§7§lSpieler: §e" + onlinePlayers + " §8| §7§lMaximal: §e" + maxPlayers);
-        world.sendPlayerListHeader(header);
+        for (Player player : world.getPlayers()) {
+            player.sendPlayerListHeaderAndFooter(header, footer);
+        }
     }
 }
