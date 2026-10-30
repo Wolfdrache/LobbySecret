@@ -5,6 +5,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.entity.*;
@@ -150,5 +151,16 @@ public class LobbyProtectionListener implements Listener {
         player.setGameMode(GameMode.ADVENTURE);
         lobbyManager.giveLobbyItems(player);
         player.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
+        player.setLevel(0);
+        player.setExp(1);
+    }
+
+    @EventHandler (priority = EventPriority.HIGHEST)
+    public void onPlayerChat(AsyncPlayerChatEvent event) {
+        Player sender = event.getPlayer();
+
+        event.getRecipients().removeIf(recipient ->
+                !recipient.getWorld().equals(sender.getWorld())
+        );
     }
 }

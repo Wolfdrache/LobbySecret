@@ -1,6 +1,12 @@
 lobbySpawn: "-27.5 76 270.5 90 0"
 worldName: "world"
 
+bossBars:
+  - text: "&bWelcome to the Lobby"
+    color: "BLUE"
+    style: "SOLID"
+    time: 20
+
 teleporterItems:
   0: 
     material: "SNOWBALL"

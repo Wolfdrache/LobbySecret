@@ -12,6 +12,9 @@ import org.bukkit.GameRule;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -21,6 +24,7 @@ import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData.FloorArea;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar.LobbyBarData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadModel;
@@ -238,5 +242,31 @@ public class FileManager {
             }
         }
         return items;
+    }
+
+    public List<LobbyBarData> loadBossBars() {
+        List<LobbyBarData> bossBars = new ArrayList<>();
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyFile);
+        List<Map<?,?>> section = config.getMapList("bossBars");
+        if (section != null) {
+            for (Map<?,?> barMap : section) {
+                if (barMap != null) {
+                    String text = (String) barMap.get("text");
+                    String colorName = (String) barMap.get("color");
+                    String styleName = (String) barMap.get("style");
+                    int time = (int) barMap.get("time");
+                    if (text == null || colorName == null || styleName == null) {
+                        plugin.getLogger().warning("Invalid boss bar configuration for entry " + barMap);
+                        continue;
+                    }
+                    text = text.replace("&", "§");
+                    BarColor color = BarColor.valueOf(colorName.toUpperCase());
+                    BarStyle style = BarStyle.valueOf(styleName.toUpperCase());
+                    BossBar bossBar = plugin.getServer().createBossBar(text, color, style);
+                    bossBars.add(new LobbyBarData(bossBar, time));
+                }
+            }
+        }
+        return bossBars;
     }
 }

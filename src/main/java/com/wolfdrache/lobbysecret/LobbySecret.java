@@ -9,7 +9,9 @@ import com.wolfdrache.lobbysecret.Dancefloor.*;
 import com.wolfdrache.lobbysecret.General.commands.LobbyCommand;
 import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
+import com.wolfdrache.lobbysecret.General.timer.BossBarTimer;
 import com.wolfdrache.lobbysecret.General.timer.TabTimer;
+import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
@@ -42,12 +44,14 @@ public class LobbySecret extends JavaPlugin {
 
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
+    private LobbyBossBar lobbyBossBar;
 
     private RoadManager roadManager;
 
     private FloorManager floorManager;
     private FloorTimer floorTimer;
     private TabTimer tabTimer;
+    private BossBarTimer bossBarTimer;
 
     @Override
     public void onEnable(){
@@ -118,6 +122,10 @@ public class LobbySecret extends JavaPlugin {
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         tabTimer = new TabTimer();
+
+        lobbyBossBar = new LobbyBossBar(fileManager);
+        bossBarTimer = new BossBarTimer(lobbyBossBar);
+        bossBarTimer.startBossBarTask();
 
         String baseReportCategory = reportService.getBaseCategoryName();
         reportService.addReason(baseReportCategory, "chat");
