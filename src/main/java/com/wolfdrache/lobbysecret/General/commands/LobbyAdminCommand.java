@@ -1,0 +1,158 @@
+package com.wolfdrache.lobbysecret.General.commands;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabExecutor;
+import org.bukkit.entity.Player;
+
+import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+
+public class LobbyAdminCommand implements TabExecutor {
+    private enum SecretItemMode {
+        item, player, custom
+    }
+
+    private final LobbyManager lobbyManager;
+    private final SecretManager secretManager;
+
+    private final List<String> subCommands = List.of("build", "newsecret");
+
+    public LobbyAdminCommand(LobbyManager lobbyManager, SecretManager secretManager) {
+        this.lobbyManager = lobbyManager;
+        this.secretManager = secretManager;
+    }
+
+    @Override 
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage("This command can only be used by players.");
+            return true;
+        }
+
+        if (!lobbyManager.isInLobby(player.getLocation())) {
+            player.sendMessage("You are not in the lobby.");
+            return true;
+        }
+
+        String subCommand = args.length > 0 ? args[0] : "";
+        if (subCommand.equalsIgnoreCase("build")) {
+            if (!player.hasPermission("lobby.admin.build")) {
+                player.sendMessage("You do not have permission to use this command.");
+                return true;
+            }
+            lobbyManager.toggleBuildMode(player);
+        } else if (subCommand.equalsIgnoreCase("newsecret")) {
+            if (!player.hasPermission("lobby.admin.newsecret")) {
+                player.sendMessage("You do not have permission to use this command.");
+                return true;
+            }
+            
+            if (args.length < 9) {
+                player.sendMessage("Du hast was vergessen.");
+                return true;
+            }
+            String type = args[1];
+            SecretItemMode mode;
+            try {
+                mode = SecretItemMode.valueOf(type.toLowerCase());
+            } catch (IllegalArgumentException e) {
+                player.sendMessage("Invalid secret item mode.");
+                return true;
+            }
+            Material material = Material.PLAYER_HEAD;
+            String playerName = null;
+            String customTexture = null;
+            switch (mode) {
+                case player -> playerName = args[2];
+                case custom -> customTexture = args[2].equalsIgnoreCase("none") ? null : args[2];
+                case item -> material = Material.valueOf(args[2].toUpperCase());
+            }
+            int reward = Integer.parseInt(args[3]);
+            int radius = Integer.parseInt(args[4]);
+            int signX = Integer.parseInt(args[5]);
+            int signY = Integer.parseInt(args[6]);
+            int signZ = Integer.parseInt(args[7]);
+            String name = String.join(" ", Arrays.copyOfRange(args, 8, args.length));
+            int id = secretManager.getNextSecretNumber();
+            Location location = new Location(null, signX, signY, signZ);
+            
+            LobbySecretData newSecret = new LobbySecretData(id, name, location, reward, material, customTexture, playerName, radius);
+            secretManager.addNewSecret(newSecret);
+        } 
+        else {
+            player.sendMessage("Unknown subcommand.");
+        }
+        return true;
+    }
+    
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            return subCommands.stream()
+                    .filter(sub -> sub.toLowerCase().startsWith(args[0].toLowerCase()))
+                    .toList();
+        }
+        
+        if (args.length > 1 && args[0].equalsIgnoreCase("newsecret")) {
+            return completeNewsecretArgs(args);
+        }
+        
+        return List.of();
+    }
+    
+    private List<String> completeNewsecretArgs(String[] args) {
+        switch (args.length) {
+            case 2: // SecretItemMode
+                return Arrays.stream(SecretItemMode.values())
+                        .map(Enum::name)
+                        .filter(mode -> mode.toLowerCase().startsWith(args[1].toLowerCase()))
+                        .toList();
+            
+            case 3: // Depends on mode
+                if (args[1].equalsIgnoreCase("item")) {
+                    return Arrays.stream(Material.values())
+                            .map(Material::name)
+                            .filter(mat -> mat.toLowerCase().startsWith(args[2].toLowerCase()))
+                            .limit(50) // Limit suggestions to avoid spam
+                            .toList();
+                } else if (args[1].equalsIgnoreCase("player")) {
+                    return Arrays.stream(Material.values())
+                            .map(Material::name)
+                            .filter(mat -> mat.toLowerCase().startsWith(args[2].toLowerCase()))
+                            .limit(50)
+                            .toList();
+                } else if (args[1].equalsIgnoreCase("custom")) {
+                    return List.of("none");
+                }
+                break;
+            
+            case 4: // Reward (numeric)
+                return List.of("<reward>");
+            
+            case 5: // Radius (numeric)
+                return List.of("<radius>");
+            
+            case 6: // signX (numeric)
+                return List.of("<signX>");
+            
+            case 7: // signY (numeric)
+                return List.of("<signY>");
+            
+            case 8: // signZ (numeric)
+                return List.of("<signZ>");
+            
+            case 9: // Name (text)
+                return List.of("<name>");
+        }
+        
+        return List.of();
+    }
+    
+}

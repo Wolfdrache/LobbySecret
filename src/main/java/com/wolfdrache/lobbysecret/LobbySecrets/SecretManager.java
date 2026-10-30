@@ -73,4 +73,15 @@ public class SecretManager {
             coinManager.rewardPlayer(player, secret);
         }
     }
+
+    public int getNextSecretNumber() {
+        return secrets.stream().mapToInt(LobbySecretData::number).max().orElse(0) + 1;
+    }
+
+    public void addNewSecret(LobbySecretData secret) {
+        secrets.add(secret);
+        secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
+        loadSign(secret);
+        fileManager.saveNewSecret(secret);
+    }
 }

@@ -6,6 +6,7 @@ import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import com.wolfdrache.lobbysecret.Dancefloor.*;
+import com.wolfdrache.lobbysecret.General.commands.LobbyAdminCommand;
 import com.wolfdrache.lobbysecret.General.commands.LobbyCommand;
 import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
@@ -117,7 +118,8 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
-
+        
+        getCommand("lobbyadmin").setExecutor(new LobbyAdminCommand(lobbyManager, secretManager));
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         tabTimer = new TabTimer();

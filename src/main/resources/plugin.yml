@@ -22,6 +22,10 @@ commands:
     description: Teleports the player to the lobby.
     usage: /lobby
     alias: [l]
+  lobbyadmin:
+    description: Admin commands for the lobby.
+    usage: /lobbyadmin <subcommand>
+    permission: lobby.admin
 
 permissions:
   lobbysecret.secrethead:
@@ -30,3 +34,17 @@ permissions:
   lobbysecret.npcreload:
     description: Allows the use of the /npcreload command.
     default: false
+  lobby.admin:
+    description: Allows the use of the /lobbyadmin command.
+    default: false
+  lobby.admin.build:
+    description: Allows the use of the /lobbyadmin build subcommand.
+    default: false
+    children:
+      lobby.admin: true
+  lobby.admin.newsecret:
+    description: Allows the use of the /lobbyadmin newsecret subcommand.
+    default: false
+    children:
+      lobby.admin: true
+      lobbysecret.secrethead: true

@@ -51,19 +51,30 @@ public class FileManager {
         List<LobbySecretData> secrets = new ArrayList<>();
 
         YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
-        List<Map<?, ?>> secretList = config.getMapList("secrets");
-        for (Map<?, ?> secretMap : secretList) {
-            int number = (int) secretMap.get("number");
-            String name = (String) secretMap.get("name");
-            Location location = readLocation((String) secretMap.get("location"));
-            location.setWorld(getSecretsWorld());
-            int reward = (int) secretMap.get("reward");
-            Material material = Material.valueOf((String) secretMap.get("material"));
-            String headTexture = secretMap.get("headTexture") == null ? null : (String) secretMap.get("headTexture");
-            String playerName = secretMap.get("playerName") == null ? null : (String) secretMap.get("playerName");
-            int radius = (int) secretMap.get("radius");
+        ConfigurationSection section = config.getConfigurationSection("secrets");
+        if (section != null) {
+            for (String key : section.getKeys(false)) {
+                int number = Integer.parseInt(key);
+                ConfigurationSection secretSection = section.getConfigurationSection(key);
+                if (secretSection != null) {
+                    String name = secretSection.getString("name");
+                    Location location = readLocation(secretSection.getString("location"));
+                    location.setWorld(getSecretsWorld());
+                    int reward = secretSection.getInt("reward");
+                    Material material = Material.valueOf(secretSection.getString("material"));
+                    String headTexture = secretSection.getString("headTexture");
+                    if (headTexture != null && headTexture.isEmpty()) {
+                        headTexture = null;
+                    }
+                    String playerName = secretSection.getString("playerName");
+                    if (playerName != null && playerName.isEmpty()) {
+                        playerName = null;
+                    }
+                    int radius = secretSection.getInt("radius");
 
-            secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, playerName, radius));
+                    secrets.add(new LobbySecretData(number, name, location, reward, material, headTexture, playerName, radius));
+                }
+            }
         }
         secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
         return secrets;
@@ -268,5 +279,33 @@ public class FileManager {
             }
         }
         return bossBars;
+    }
+
+    public int saveNewSecret(LobbySecretData secret) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
+        ConfigurationSection section = config.getConfigurationSection("secrets");
+        if (section == null) {
+            section = config.createSection("secrets");
+        }
+
+        int number = secret.number();
+        String locationString = secret.location().getX() + " " + secret.location().getY() + " " + secret.location().getZ();
+
+        ConfigurationSection secretSection = section.createSection(String.valueOf(number));
+        secretSection.set("name", secret.name());
+        secretSection.set("location", locationString);
+        secretSection.set("reward", secret.reward());
+        secretSection.set("material", secret.material() == null ? "" : secret.material().toString());
+        secretSection.set("headTexture", secret.headTexture() == null ? "" : secret.headTexture());
+        secretSection.set("playerName", secret.playerName() == null ? "" : secret.playerName());
+        secretSection.set("radius", secret.radius());
+
+        try {
+            config.save(secretsFile);
+            return number;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return -1;
+        }
     }
 }
