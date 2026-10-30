@@ -138,10 +138,10 @@ public class LobbyAdminCommand implements TabExecutor {
                 break;
             
             case 4: // Reward (numeric)
-                return List.of("<reward>");
+                return List.of("<reward>", "100", "75", "150");
             
             case 5: // Radius (numeric)
-                return List.of("<radius>");
+                return List.of("<radius>", "1", "2", "3");
             
             case 6: // signX (numeric)
                 if (player != null) {
@@ -165,7 +165,9 @@ public class LobbyAdminCommand implements TabExecutor {
                 return List.of("<signZ>");
             
             case 9: // Name (text)
-                return List.of("<name>");
+                if (args[8] == null || args[8].isEmpty()) {
+                    return List.of(args[8], "<name>");
+                }
         }
         
         return List.of();
