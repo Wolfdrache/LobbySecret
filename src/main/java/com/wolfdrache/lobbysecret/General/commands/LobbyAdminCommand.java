@@ -3,8 +3,10 @@ package com.wolfdrache.lobbysecret.General.commands;
 import java.util.Arrays;
 import java.util.List;
 
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -126,10 +128,9 @@ public class LobbyAdminCommand implements TabExecutor {
                             .limit(50) // Limit suggestions to avoid spam
                             .toList();
                 } else if (args[1].equalsIgnoreCase("player")) {
-                    return Arrays.stream(Material.values())
-                            .map(Material::name)
-                            .filter(mat -> mat.toLowerCase().startsWith(args[2].toLowerCase()))
-                            .limit(50)
+                    return List.of(Bukkit.getOfflinePlayers()).stream()
+                            .map(OfflinePlayer::getName)
+                            .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
                             .toList();
                 } else if (args[1].equalsIgnoreCase("custom")) {
                     return List.of("none");
