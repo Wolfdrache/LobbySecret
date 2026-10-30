@@ -30,7 +30,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
 import com.wolfdrache.lobbysecret.MinecartRoad.RoadModel;
 
 public class FileManager {
-    private LobbySecret plugin;
+    private final LobbySecret plugin;
 
     private final File secretsFile;
     private final File playerSecretsFile;
@@ -156,10 +156,10 @@ public class FileManager {
             Location end = readLocation((String) roadMap.get("end"));
             Location button = readLocation((String) roadMap.get("button"));
             Location wrongWay = readLocation((String) roadMap.get("wrongWay"));
-            if (start != null) start.setWorld(world);
-            if (end != null) end.setWorld(world);
-            if (button != null) button.setWorld(world);
-            if (wrongWay != null) wrongWay.setWorld(world);
+            start.setWorld(world);
+            end.setWorld(world);
+            button.setWorld(world);
+            wrongWay.setWorld(world);
             roads.add(new RoadModel(start.add(0, 0.0625, 0), end.add(0, 0.0625, 0), button, wrongWay.add(0, 0.0625, 0)));
         }
         return roads;
@@ -173,15 +173,15 @@ public class FileManager {
             String worldName = (String) floorMap.get("worldName");
             World world = plugin.getServer().getWorld(worldName);
             Location corner1 = readLocation((String) floorMap.get("corner1"));
-            if (corner1 != null) corner1.setWorld(world);
+            corner1.setWorld(world);
             Location corner2 = readLocation((String) floorMap.get("corner2"));
-            if (corner2 != null) corner2.setWorld(world);
+            corner2.setWorld(world);
             FloorArea floor = new FloorArea(corner1, corner2);
 
             Location detectioncorner1 = readLocation((String) floorMap.get("detectioncorner1"));
-            if (detectioncorner1 != null) detectioncorner1.setWorld(world);
+            detectioncorner1.setWorld(world);
             Location detectioncorner2 = readLocation((String) floorMap.get("detectioncorner2"));
-            if (detectioncorner2 != null) detectioncorner2.setWorld(world);
+            detectioncorner2.setWorld(world);
             FloorArea detection = new FloorArea(detectioncorner1, detectioncorner2);
             floors.add(new FloorData(floor, detection));
         }
@@ -212,7 +212,7 @@ public class FileManager {
         world.setGameRule(GameRule.NATURAL_REGENERATION, true);
         world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
-        if (location != null) location.setWorld(world);
+        location.setWorld(world);
         return location;
     }
 
@@ -259,29 +259,27 @@ public class FileManager {
         List<LobbyBarData> bossBars = new ArrayList<>();
         YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyFile);
         List<Map<?,?>> section = config.getMapList("bossBars");
-        if (section != null) {
-            for (Map<?,?> barMap : section) {
-                if (barMap != null) {
-                    String text = (String) barMap.get("text");
-                    String colorName = (String) barMap.get("color");
-                    String styleName = (String) barMap.get("style");
-                    int time = (int) barMap.get("time");
-                    if (text == null || colorName == null || styleName == null) {
-                        plugin.getLogger().warning("Invalid boss bar configuration for entry " + barMap);
-                        continue;
-                    }
-                    text = text.replace("&", "§");
-                    BarColor color = BarColor.valueOf(colorName.toUpperCase());
-                    BarStyle style = BarStyle.valueOf(styleName.toUpperCase());
-                    BossBar bossBar = plugin.getServer().createBossBar(text, color, style);
-                    bossBars.add(new LobbyBarData(bossBar, time));
+        for (Map<?, ?> barMap : section) {
+            if (barMap != null) {
+                String text = (String) barMap.get("text");
+                String colorName = (String) barMap.get("color");
+                String styleName = (String) barMap.get("style");
+                int time = (int) barMap.get("time");
+                if (text == null || colorName == null || styleName == null) {
+                    plugin.getLogger().warning("Invalid boss bar configuration for entry " + barMap);
+                    continue;
                 }
+                text = text.replace("&", "§");
+                BarColor color = BarColor.valueOf(colorName.toUpperCase());
+                BarStyle style = BarStyle.valueOf(styleName.toUpperCase());
+                BossBar bossBar = plugin.getServer().createBossBar(text, color, style);
+                bossBars.add(new LobbyBarData(bossBar, time));
             }
         }
         return bossBars;
     }
 
-    public int saveNewSecret(LobbySecretData secret) {
+    public void saveNewSecret(LobbySecretData secret) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(secretsFile);
         ConfigurationSection section = config.getConfigurationSection("secrets");
         if (section == null) {
@@ -302,10 +300,8 @@ public class FileManager {
 
         try {
             config.save(secretsFile);
-            return number;
         } catch (IOException e) {
             e.printStackTrace();
-            return -1;
         }
     }
 }

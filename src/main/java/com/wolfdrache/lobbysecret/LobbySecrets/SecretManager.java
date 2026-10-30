@@ -79,6 +79,7 @@ public class SecretManager {
     }
 
     public void addNewSecret(LobbySecretData secret) {
+        secret.location().setWorld(world);
         secrets.add(secret);
         secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
         loadSign(secret);
