@@ -62,6 +62,7 @@ public class LobbyProtectionListener implements Listener {
         Player player = event.getPlayer();
         lobbyManager.teleportToLobby(player);
         LobbyBossBar.showCurrentBossBar(player);
+        player.setMaximumAir(300);
         player.setRemainingAir(player.getMaximumAir());
     }
 
