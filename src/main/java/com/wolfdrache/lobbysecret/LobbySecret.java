@@ -44,7 +44,6 @@ public class LobbySecret extends JavaPlugin {
 
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
-    private LobbyBossBar lobbyBossBar;
 
     private RoadManager roadManager;
 
@@ -123,8 +122,8 @@ public class LobbySecret extends JavaPlugin {
 
         tabTimer = new TabTimer();
 
-        lobbyBossBar = new LobbyBossBar(fileManager);
-        bossBarTimer = new BossBarTimer(lobbyBossBar);
+        new LobbyBossBar(fileManager);
+        bossBarTimer = new BossBarTimer();
         bossBarTimer.startBossBarTask();
 
         String baseReportCategory = reportService.getBaseCategoryName();

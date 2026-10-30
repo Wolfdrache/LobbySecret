@@ -13,6 +13,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.*;
 
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 
@@ -59,6 +60,7 @@ public class LobbyProtectionListener implements Listener {
         event.joinMessage(null);
         Player player = event.getPlayer();
         lobbyManager.teleportToLobby(player);
+        LobbyBossBar.showCurrentBossBar(player);
     }
 
     @EventHandler 
@@ -68,6 +70,7 @@ public class LobbyProtectionListener implements Listener {
         if (lobbyManager.isInBuildMode(player)) {
             lobbyManager.toggleBuildMode(player);
         }
+        LobbyBossBar.hideCurrentBossBar(player);
     }
 
     @EventHandler 
@@ -147,12 +150,16 @@ public class LobbyProtectionListener implements Listener {
             if (otherPlayer == player) continue;
             player.showPlayer(LobbySecret.getInstance(), otherPlayer);
         }
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (!lobbyManager.isInLobby(player.getLocation())) {
+            LobbyBossBar.hideCurrentBossBar(player);
+            return;
+        }
         player.setGameMode(GameMode.ADVENTURE);
         lobbyManager.giveLobbyItems(player);
         player.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
         player.setLevel(0);
         player.setExp(1);
+        LobbyBossBar.showCurrentBossBar(player);
     }
 
     @EventHandler (priority = EventPriority.HIGHEST)

@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 
 public class LobbyManager {
     private final FileManager fileManager;
@@ -35,11 +36,13 @@ public class LobbyManager {
             player.setGameMode(GameMode.ADVENTURE);
             giveLobbyItems(player);
             MessageHelper.sendMessage(player, "§7Du bist nicht mehr im §cBaumodus§7."); 
+            LobbyBossBar.hideBuildModeBossBar(player);
         } else {
             buildModePlayers.add(player);
             player.setGameMode(GameMode.CREATIVE);
             player.getInventory().clear();
             MessageHelper.sendMessage(player, "§7Du bist nun im §aBaumodus§7."); 
+            LobbyBossBar.showBuildModeBossBar(player);
         }
     }
 

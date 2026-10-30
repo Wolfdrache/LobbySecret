@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
 
@@ -20,31 +22,53 @@ public class LobbyBossBar {
         }
     }
 
-    private final List<LobbyBarData> bossBars;
+    private static final BossBar buildModeBossBar = Bukkit.createBossBar("§4Build Mode", BarColor.RED, BarStyle.SOLID);
 
-    private int currentIndex = 0;
-    private final World world;
+    private static List<LobbyBarData> bossBars;
+
+    private static int currentIndex = 0;
+    private static World world;
+
+    private static LobbyBarData currentBar;
 
     public LobbyBossBar(FileManager fileManager) {
-        this.bossBars = fileManager.loadBossBars();
-        this.world = Bukkit.getWorld("world");
+        bossBars = fileManager.loadBossBars();
+        world = Bukkit.getWorld("world");
     }
 
-    public LobbyBarData setNextBossBar() {
+    public static LobbyBarData setNextBossBar() {
         if (bossBars.isEmpty()) return null;
-        LobbyBarData currentBar = bossBars.get(currentIndex);
-        currentIndex = (currentIndex + 1) % bossBars.size();
-        LobbyBarData nextBar = bossBars.get(currentIndex);
-        for (Player player : world.getPlayers()) {
-            currentBar.bossBar.removePlayer(player);
-            nextBar.bossBar.addPlayer(player);
+        if (currentBar != null) {
+            for (Player player : world.getPlayers()) {
+                currentBar.bossBar.removePlayer(player);
+            }
         }
-        return nextBar;
+        currentIndex = (currentIndex + 1) % bossBars.size();
+        currentBar = bossBars.get(currentIndex);
+        for (Player player : world.getPlayers()) {
+            currentBar.bossBar.addPlayer(player);
+        }
+        return currentBar;
     }
 
-    public void showCurrentBossBar(Player player) {
+    public static void showCurrentBossBar(Player player) {
         if (bossBars.isEmpty()) return;
-        LobbyBarData currentBar = bossBars.get(currentIndex);
+        if (currentBar == null) {
+            currentBar = bossBars.get(currentIndex);
+        }
         currentBar.bossBar.addPlayer(player);
+    }
+
+    public static void hideCurrentBossBar(Player player) {
+        if (bossBars.isEmpty() || currentBar == null) return;
+        currentBar.bossBar.removePlayer(player);
+    }
+
+    public static void showBuildModeBossBar(Player player) {
+        buildModeBossBar.addPlayer(player);
+    }
+    
+    public static void hideBuildModeBossBar(Player player) {
+        buildModeBossBar.removePlayer(player);
     }
 }
