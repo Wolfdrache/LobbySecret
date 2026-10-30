@@ -101,13 +101,16 @@ public class LobbyAdminCommand implements TabExecutor {
         }
         
         if (args.length > 1 && args[0].equalsIgnoreCase("newsecret")) {
-            return completeNewsecretArgs(args);
+            if (sender instanceof Player player) {
+                return completeNewsecretArgs(args, player);
+            }
+            return completeNewsecretArgs(args, null);
         }
         
         return List.of();
     }
     
-    private List<String> completeNewsecretArgs(String[] args) {
+    private List<String> completeNewsecretArgs(String[] args, Player player) {
         switch (args.length) {
             case 2: // SecretItemMode
                 return Arrays.stream(SecretItemMode.values())
@@ -140,12 +143,24 @@ public class LobbyAdminCommand implements TabExecutor {
                 return List.of("<radius>");
             
             case 6: // signX (numeric)
+                if (player != null) {
+                    Location targetBlock = getTargetBlockLocation(player);
+                    return List.of(String.valueOf(targetBlock.getBlockX()));
+                }
                 return List.of("<signX>");
             
             case 7: // signY (numeric)
+                if (player != null) {
+                    Location targetBlock = getTargetBlockLocation(player);
+                    return List.of(String.valueOf(targetBlock.getBlockY()));
+                }
                 return List.of("<signY>");
             
             case 8: // signZ (numeric)
+                if (player != null) {
+                    Location targetBlock = getTargetBlockLocation(player);
+                    return List.of(String.valueOf(targetBlock.getBlockZ()));
+                }
                 return List.of("<signZ>");
             
             case 9: // Name (text)
@@ -153,6 +168,14 @@ public class LobbyAdminCommand implements TabExecutor {
         }
         
         return List.of();
+    }
+    
+    private Location getTargetBlockLocation(Player player) {
+        var targetBlock = player.getTargetBlockExact(100);
+        if (targetBlock != null) {
+            return targetBlock.getLocation();
+        }
+        return player.getLocation();
     }
     
 }
