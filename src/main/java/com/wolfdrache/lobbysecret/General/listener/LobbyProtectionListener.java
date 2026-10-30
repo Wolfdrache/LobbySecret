@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.listener;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -61,6 +62,7 @@ public class LobbyProtectionListener implements Listener {
         Player player = event.getPlayer();
         lobbyManager.teleportToLobby(player);
         LobbyBossBar.showCurrentBossBar(player);
+        player.setRemainingAir(player.getMaximumAir());
     }
 
     @EventHandler 
@@ -85,8 +87,14 @@ public class LobbyProtectionListener implements Listener {
 
     @EventHandler 
     public void onAirLevelChange(EntityAirChangeEvent event) {
+        Entity entity = event.getEntity();
         if (!lobbyManager.isInLobby(event.getEntity().getLocation())) return;
-        event.setCancelled(true);
+
+        if (entity instanceof Player player) {
+            if (event.getAmount() < player.getRemainingAir()) {
+                event.setCancelled(true);
+            }
+        }
     }
 
     @EventHandler
