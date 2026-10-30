@@ -146,21 +146,21 @@ public class LobbyAdminCommand implements TabExecutor {
             case 6: // signX (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
-                    return List.of(String.valueOf(targetBlock.getBlockX()));
+                    return List.of(String.valueOf(targetBlock.getBlockX()), "<signX>");
                 }
                 return List.of("<signX>");
             
             case 7: // signY (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
-                    return List.of(String.valueOf(targetBlock.getBlockY()));
+                    return List.of(String.valueOf(targetBlock.getBlockY()), "<signY>");
                 }
                 return List.of("<signY>");
             
             case 8: // signZ (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
-                    return List.of(String.valueOf(targetBlock.getBlockZ()));
+                    return List.of(String.valueOf(targetBlock.getBlockZ()), "<signZ>");
                 }
                 return List.of("<signZ>");
             
