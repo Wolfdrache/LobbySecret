@@ -163,6 +163,8 @@ public class LobbyGuiListener implements Listener {
         if (guiData.type != LobbyInvHelper.LobbyInvType.FRIENDS && guiData.type != LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS) return;
         event.setCancelled(true);
         int slot = event.getSlot();
+        if (!event.getInventory().equals(guiData.inventory)) return;
+
         Map<Integer, OfflinePlayer> friendsPage = friendsGui.friendsPages.get(player);
         if (friendsPage == null) return;
         OfflinePlayer friend = friendsPage.get(slot);
@@ -217,6 +219,7 @@ public class LobbyGuiListener implements Listener {
         if (!partyService.isInParty(player)) return;
         if (!partyService.isPartyLeader(player)) return;
         int slot = event.getSlot();
+        if (!event.getInventory().equals(guiData.inventory)) return;
         Map<Integer, Player> partyPage = partyGui.partyPages.get(player);
         if (partyPage == null) return;
         Player partyMember = partyPage.get(slot);
