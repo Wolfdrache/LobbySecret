@@ -22,6 +22,8 @@ import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
+import com.wolfdrache.serverapi.gamemodes.GameCommandTypes;
+import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
 
 import net.milkbowl.vault.economy.Economy;
@@ -37,6 +39,7 @@ public class LobbySecret extends JavaPlugin {
     private PartyService partyService;
     private FriendsService friendsService;
     private ReportService reportService;
+    private GameService gameService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -84,6 +87,13 @@ public class LobbySecret extends JavaPlugin {
             return;
         }
 
+        gameService = setupService(GameService.class);
+        if (gameService == null) {
+            getLogger().severe("GameService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         fileManager = new FileManager(this);
         coinManager = new CoinManager(economy);
 
@@ -119,7 +129,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
         
-        getCommand("lobbyadmin").setExecutor(new LobbyAdminCommand(lobbyManager, secretManager));
+        gameService.registerCommand(this, GameCommandTypes.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager));
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         tabTimer = new TabTimer();
