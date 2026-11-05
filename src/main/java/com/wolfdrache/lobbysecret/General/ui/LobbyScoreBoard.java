@@ -53,7 +53,7 @@ public class LobbyScoreBoard {
             data = boards.get(player);
         }
 
-        data.rank.suffix(MessageHelper.createComponent(RankHelper.getRankPrefix(player)));
+        data.rank.suffix(MessageHelper.createComponent(RankHelper.getRank(player)));
         data.coins.suffix(MessageHelper.createComponent("§e" + coinManager.getCoins(player)));
         data.playTime.suffix(MessageHelper.createComponent("§d" + getPlayTime(player)));
         data.playerCount.suffix(MessageHelper.createComponent(getPlayerCount()));
@@ -64,15 +64,6 @@ public class LobbyScoreBoard {
         LocalDateTime now = LocalDateTime.now(ZoneId.of("Europe/Berlin"));
         return now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
     }
-
-    // private String getRank(Player player) {
-    //     User user = LobbySecret.getLuckPerms().getPlayerAdapter(Player.class).getUser(player);
-    //     String prefix = user.getCachedData().getMetaData().getPrefix();
-    //     return prefix != null ? prefix.replace("&", "§") : "";
-    //     // String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
-    //     // String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
-    //     // return rankName != null ? rankName.replace("&", "§") : playerGroup;
-    // }
 
     private String getPlayTime(Player player) {
         long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);

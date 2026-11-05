@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.General.items.NavItems;
+
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -125,11 +127,11 @@ public class LobbyGuiListener implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
-        if (clickedItem.equals(ProfileItems.PREVIOUS_ARROW)) {
+        if (clickedItem.equals(NavItems.PREVIOUS_ARROW)) {
             if (data instanceof GuiData guiData) {
                 openGui(guiData.type, player, guiData.page - 1);
             }
-        } else if (clickedItem.equals(ProfileItems.NEXT_ARROW)) {
+        } else if (clickedItem.equals(NavItems.NEXT_ARROW)) {
             if (data instanceof GuiData guiData) {
                 openGui(guiData.type, player, guiData.page + 1);
             }

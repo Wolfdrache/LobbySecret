@@ -44,4 +44,10 @@ public class RankHelper {
         }
         return "§7";
     }
+
+    public static String getRank(Player player) {
+        String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
+        String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
+        return rankName != null ? rankName.replace("&", "§") : playerGroup;
+    }
 }

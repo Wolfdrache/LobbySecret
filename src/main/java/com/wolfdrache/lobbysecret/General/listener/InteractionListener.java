@@ -25,13 +25,11 @@ public class InteractionListener implements Listener {
     private final LobbyManager lobbyManager;
     private final TeleporterGui teleporterGui;
     private final LobbyGuiListener lobbyGuiListener;
-    private final TeamMenuGui teamMenuGui;
 
-    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, TeamMenuGui teamMenuGui) {
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener) {
         this.lobbyManager = lobbyManager;
         this.teleporterGui = teleporterGui;
         this.lobbyGuiListener = lobbyGuiListener;
-        this.teamMenuGui = teamMenuGui;
     }
 
     @EventHandler 
@@ -47,7 +45,7 @@ public class InteractionListener implements Listener {
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
             lobbyGuiListener.openGui(LobbyInvType.SECRET, player, 0);
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.TEAM_MENU)) {
-            teamMenuGui.open(player);
+            TeamMenuGui.open(player);
         }
     }
 

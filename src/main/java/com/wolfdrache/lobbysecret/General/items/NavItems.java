@@ -17,6 +17,10 @@ public class NavItems {
             this.isEnchanted = isEnchanted;
         }
     }
+    
+    public static final ItemStack PREVIOUS_ARROW = ItemHelper.createNextArrow(false);
+    public static final ItemStack NEXT_ARROW = ItemHelper.createNextArrow(true);
+    public static final ItemStack returnItem = ItemHelper.createProfItem(Material.SPECTRAL_ARROW, "§cZurück");
 
     public static ItemStack PROFILE_ITEM (Player player) {
         return ItemHelper.createNavHead("§a§lMein Profil §7(Rechtsklick)", player, NavMode.PROFILE);

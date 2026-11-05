@@ -11,14 +11,26 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.General.helper.RankHelper;
+import com.wolfdrache.lobbysecret.General.items.TeamMenuItems;
 
 public class TeamMenuGui implements Listener {
+    private static TeamMenuGui instance;
     private final Map<Player, Inventory> teamInventories = new HashMap<>();
 
-    public void open(Player player) {
+    public TeamMenuGui() {
+        instance = this;
+    }
+
+    public static void open(Player player) {
+        instance.openPlayer(player);
+    }
+
+    private void openPlayer(Player player) {
         Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§6§lTeam§7§l-§e§lMenü"));
         gui.setItem(0, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
         gui.setItem(1, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
@@ -36,6 +48,13 @@ public class TeamMenuGui implements Listener {
         gui.setItem(14, ItemHelper.createTeamLeaderHead("4nd1x", "§eBuilder"));
         gui.setItem(15, ItemHelper.createTeamLeaderHead("Tino1132", "§2Mod§7/§aSup"));
         gui.setItem(5, ItemHelper.createTeamOnlineItem());
+
+        gui.setItem(17, (RankHelper.hasRank(player, RankHelper.Rank.ADMIN.name())) ? TeamMenuItems.AdminTools : TeamMenuItems.notAllowed);
+        gui.setItem(22, (RankHelper.hasRank(player, RankHelper.Rank.DEV.name())) ? TeamMenuItems.DevTools : TeamMenuItems.notAllowed);
+        gui.setItem(23, (RankHelper.hasRank(player, RankHelper.Rank.BUILDER.name())) ? TeamMenuItems.BuilderTools : TeamMenuItems.notAllowed);
+        gui.setItem(24, (RankHelper.hasRank(player, RankHelper.Rank.SUP.name()) || RankHelper.hasRank(player, RankHelper.Rank.MOD.name())) ? TeamMenuItems.SupModTools : TeamMenuItems.notAllowed);
+        gui.setItem(26, TeamMenuItems.notAllowed);
+
         teamInventories.put(player, gui);
         player.openInventory(gui);
     }
@@ -46,6 +65,17 @@ public class TeamMenuGui implements Listener {
         if (!teamInventories.containsKey(player)) return;
         if (!event.getView().getTopInventory().equals(teamInventories.get(player))) return;
         event.setCancelled(true);
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null) return;
+        if (clickedItem.equals(TeamMenuItems.BuilderTools)) {
+            BuilderToolsGui.open(player);
+        } else if (clickedItem.equals(TeamMenuItems.DevTools)) {
+            DevToolsGui.open(player);
+        } else if (clickedItem.equals(TeamMenuItems.SupModTools)) {
+            ModSupToolsGui.open(player);
+        } else if (clickedItem.equals(TeamMenuItems.AdminTools)) {
+            AdminToolsGui.open(player);
+        }
     }
 
     @EventHandler 

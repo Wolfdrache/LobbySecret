@@ -9,6 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.party.api.PartyService;
@@ -28,10 +29,10 @@ public class PartyGui {
 
         if (partyService.isInParty(player)) {
             if (page > 0) {
-                inventory.setItem(45, ProfileItems.PREVIOUS_ARROW);
+                inventory.setItem(45, NavItems.PREVIOUS_ARROW);
             }
             if (page < LobbyInvHelper.calculateMaxPages(partyService.getPartyMembers(player))) {
-                inventory.setItem(53, ProfileItems.NEXT_ARROW);
+                inventory.setItem(53, NavItems.NEXT_ARROW);
             }
 
             List<Player> partyMembers;
