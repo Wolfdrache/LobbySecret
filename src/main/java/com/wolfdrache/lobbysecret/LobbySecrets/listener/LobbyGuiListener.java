@@ -26,8 +26,10 @@ import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvTyp
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.FriendsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.ProfileGui;
 import com.wolfdrache.party.api.PartyService;
 import com.wolfdrache.party.api.PartyUpdateEvent;
+import com.wolfdrache.serverapi.gamemodes.GameService;
 
 public class LobbyGuiListener implements Listener {
     private interface Data {
@@ -93,16 +95,18 @@ public class LobbyGuiListener implements Listener {
     private final LobbySecretGui lobbySecretGui;
     private final FriendsGui friendsGui;
     private final PartyGui partyGui;
+    private final ProfileGui profileGui;
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService) {
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
         this.lobbySecretGui = new LobbySecretGui(secretManager);
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
+        this.profileGui = new ProfileGui(gameService);
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {
@@ -111,6 +115,7 @@ public class LobbyGuiListener implements Listener {
             case FRIENDS -> friendsGui.open(player, page);
             case PARTY -> partyGui.open(player, page);
             case FRIEND_REQUESTS -> friendsGui.openFriendRequests(player, page);
+            case PROFILE -> profileGui.open(player, page);
         };
         playerDataMap.put(player, new GuiData(page, inventory, type));
     }
@@ -143,6 +148,8 @@ public class LobbyGuiListener implements Listener {
             openGui(LobbyInvHelper.LobbyInvType.PARTY, player, 0);
         } else if (clickedItem.equals(ProfileItems.Friend_REQUEST_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS, player, 0);
+        } else if (clickedItem.equals(ProfileItems.PROFILE_ITEM(player))) {
+            openGui(LobbyInvHelper.LobbyInvType.PROFILE, player, 0);
         }
     }
     

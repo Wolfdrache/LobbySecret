@@ -18,7 +18,8 @@ public class LobbyInvHelper {
         FRIENDS ("§2Freunde", 10, Material.GREEN_STAINED_GLASS_PANE),
         FRIEND_REQUESTS ("§eFreundschaftsanfragen", 9, Material.YELLOW_STAINED_GLASS_PANE),
         PARTY ("§9Party", 11, Material.BLUE_STAINED_GLASS_PANE),
-        SECRET ("§6Lobby-Secrets", 15, Material.ORANGE_STAINED_GLASS_PANE);
+        SECRET ("§6Lobby-Secrets", 15, Material.ORANGE_STAINED_GLASS_PANE),
+        PROFILE ("§5Dein Profil", 13, Material.PURPLE_STAINED_GLASS_PANE);
 
         public final String title;
         public final int slot;
@@ -57,7 +58,7 @@ public class LobbyInvHelper {
         inventory.setItem(1, ProfileItems.FRIENDS_ITEM);
         inventory.setItem(2, ProfileItems.PARTY_ITEM);
         inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
-        inventory.setItem(4, ItemHelper.createPlayerHead(player, false));
+        inventory.setItem(4, ProfileItems.PROFILE_ITEM(player));
         inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
         inventory.setItem(6, ProfileItems.SECRET_ITEM);
         inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));

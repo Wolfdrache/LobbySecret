@@ -43,7 +43,7 @@ public class InteractionListener implements Listener {
         if (item.equals(NavItems.TELEPORTER_ITEM)) {
             teleporterGui.open(player);
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
-            lobbyGuiListener.openGui(LobbyInvType.SECRET, player, 0);
+            lobbyGuiListener.openGui(LobbyInvType.PROFILE, player, 0);
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.TEAM_MENU)) {
             TeamMenuGui.open(player);
         }

@@ -67,7 +67,7 @@
         <dependency>
             <groupId>com.github.Wolfdrache.Party</groupId>
             <artifactId>party-api</artifactId>
-            <version>CommandHandler-bb3d43f9fe-1</version>
+            <version>CommandHandler-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
 
