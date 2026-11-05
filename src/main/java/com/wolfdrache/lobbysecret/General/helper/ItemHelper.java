@@ -12,7 +12,9 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
@@ -170,6 +172,10 @@ public class ItemHelper {
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent(displayName));
             meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
+            if (navMode.isEnchanted) {
+                meta.addEnchant(Enchantment.DURABILITY, 1, true);
+                meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            }
             item.setItemMeta(meta);
         }
         return item;
@@ -209,11 +215,9 @@ public class ItemHelper {
     }
 
     public static ItemStack createNavHead(String name, Player player, NavMode navMode) {
-        ItemStack head = createPlayerHead(player, false);
-        ItemMeta meta = head.getItemMeta();
-        if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(name));
-            meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
+        ItemStack head = createNavItem(Material.PLAYER_HEAD, name, navMode);
+        if (head.getItemMeta() instanceof SkullMeta meta) {
+            meta.setOwningPlayer(player);
             head.setItemMeta(meta);
         }
         return head;
@@ -243,5 +247,35 @@ public class ItemHelper {
         String teleportValue = meta.getPersistentDataContainer().get(teleportKey, PersistentDataType.STRING);
         if (teleportValue == null) return null;
         return FileManager.readLocation(teleportValue);
+    }
+
+    public static ItemStack createTeamLeaderHead(String playerName, String role) {
+        OfflinePlayer player = Bukkit.getOfflinePlayer(playerName);
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        if (head.getItemMeta() instanceof SkullMeta meta) {
+            meta.setOwningPlayer(player);
+            meta.displayName(MessageHelper.createComponent(role + "§7-Leitung"));
+            List<Component> lore = new ArrayList<>();
+            lore.add(MessageHelper.createComponent("§4" + player.getName()));
+            meta.lore(lore);
+            head.setItemMeta(meta);
+        }
+        return head;
+    }
+
+    public static ItemStack createTeamOnlineItem() {
+        ItemStack item = new ItemStack(Material.LIME_DYE);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent("§7Teammitglieder online:"));
+            List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> RankHelper.hasRank(p, "team")).toList());
+            List<Component> lore = new ArrayList<>();
+            for (Player onlinePlayer : onlinePlayers) {
+                lore.add(MessageHelper.createComponent(RankHelper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
+            }
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 }

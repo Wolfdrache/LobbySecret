@@ -16,9 +16,8 @@ import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
-
-import net.luckperms.api.LuckPerms;
 
 public class LobbyScoreBoard {
     public static class ScoreboardData {
@@ -29,13 +28,11 @@ public class LobbyScoreBoard {
         public Team date;
         public Objective pingObjective;
     }
-    private final LuckPerms luckPerms;
     private final Map<Player, ScoreboardData> boards = new HashMap<>();
     private final CoinManager coinManager;
 
-    public LobbyScoreBoard(CoinManager coinManager, LuckPerms luckPerms) {
+    public LobbyScoreBoard(CoinManager coinManager) {
         this.coinManager = coinManager;
-        this.luckPerms = luckPerms;
     }
 
     public void updateScoreBoard(World world) {
@@ -56,7 +53,7 @@ public class LobbyScoreBoard {
             data = boards.get(player);
         }
 
-        data.rank.suffix(MessageHelper.createComponent(getRank(player)));
+        data.rank.suffix(MessageHelper.createComponent(RankHelper.getRankPrefix(player)));
         data.coins.suffix(MessageHelper.createComponent("§e" + coinManager.getCoins(player)));
         data.playTime.suffix(MessageHelper.createComponent("§d" + getPlayTime(player)));
         data.playerCount.suffix(MessageHelper.createComponent(getPlayerCount()));
@@ -68,21 +65,21 @@ public class LobbyScoreBoard {
         return now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
     }
 
-    private String getRank(Player player) {
-        String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
-        String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
-        return rankName != null ? rankName.replace("&", "§") : playerGroup;
-    }
+    // private String getRank(Player player) {
+    //     User user = LobbySecret.getLuckPerms().getPlayerAdapter(Player.class).getUser(player);
+    //     String prefix = user.getCachedData().getMetaData().getPrefix();
+    //     return prefix != null ? prefix.replace("&", "§") : "";
+    //     // String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
+    //     // String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
+    //     // return rankName != null ? rankName.replace("&", "§") : playerGroup;
+    // }
 
     private String getPlayTime(Player player) {
         long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
         long seconds = playTime / 20;  // Convert ticks to seconds
         long minutes = seconds / 60;
         long hours = minutes / 60;
-        long days = hours / 24;
-        long remainingHours = hours % 24;
-        long remainingMinutes = minutes % 60;
-        return days + String.format(":%02d:%02d", remainingHours, remainingMinutes);
+        return hours + " §7Std.";
     }
 
     private String getPlayerCount() {
@@ -101,7 +98,7 @@ public class LobbyScoreBoard {
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         int score = 15;
-        objective.getScore("§7§m               ").setScore(score--);
+        objective.getScore("§7§m                         ").setScore(score--);
         objective.getScore("§7Dein Rang§8:").setScore(score--);
         data.rank = registerLine(board, objective, "rank", "§1", "§7§l➜ ", score--);
         objective.getScore(" ").setScore(score--);
@@ -115,7 +112,7 @@ public class LobbyScoreBoard {
         data.playerCount = registerLine(board, objective, "playerCount", "§4", "§7§l➜ ", score--);
         objective.getScore("    ").setScore(score--);
         data.date = registerLine(board, objective, "date", "§5", "§7§l➜ ", score--);
-        objective.getScore("§7§m               §r").setScore(score--);
+        objective.getScore("§7§m                         §r").setScore(score--);
 
         // Add ping objective for player list display
         Objective pingObj = board.registerNewObjective(

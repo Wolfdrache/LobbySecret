@@ -1,0 +1,58 @@
+package com.wolfdrache.lobbysecret.General.ui.teamui;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.inventory.Inventory;
+
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+
+public class TeamMenuGui implements Listener {
+    private final Map<Player, Inventory> teamInventories = new HashMap<>();
+
+    public void open(Player player) {
+        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§6§lTeam§7§l-§e§lMenü"));
+        gui.setItem(0, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
+        gui.setItem(1, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
+        gui.setItem(2, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
+        gui.setItem(3, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(12, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(21, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(7, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(16, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(25, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));
+        gui.setItem(4, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        gui.setItem(6, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
+        gui.setItem(8, ItemHelper.createFillerItem(Material.YELLOW_STAINED_GLASS_PANE));
+        gui.setItem(13, ItemHelper.createTeamLeaderHead("321Productions", "§9Dev"));
+        gui.setItem(14, ItemHelper.createTeamLeaderHead("4nd1x", "§eBuilder"));
+        gui.setItem(15, ItemHelper.createTeamLeaderHead("Tino1132", "§2Mod§7/§aSup"));
+        gui.setItem(5, ItemHelper.createTeamOnlineItem());
+        teamInventories.put(player, gui);
+        player.openInventory(gui);
+    }
+
+    @EventHandler 
+    public void onInventoryClick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        if (!teamInventories.containsKey(player)) return;
+        if (!event.getView().getTopInventory().equals(teamInventories.get(player))) return;
+        event.setCancelled(true);
+    }
+
+    @EventHandler 
+    public void onInventoryClose(InventoryCloseEvent event) {
+        if (!(event.getPlayer() instanceof Player player)) return;
+        if (!teamInventories.containsKey(player)) return;
+        if (!event.getView().getTopInventory().equals(teamInventories.get(player))) return;
+        teamInventories.remove(player);
+    }
+}

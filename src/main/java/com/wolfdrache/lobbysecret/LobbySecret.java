@@ -8,6 +8,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import com.wolfdrache.lobbysecret.Dancefloor.*;
 import com.wolfdrache.lobbysecret.General.commands.LobbyAdminCommand;
 import com.wolfdrache.lobbysecret.General.commands.LobbyCommand;
+import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
 import com.wolfdrache.lobbysecret.General.timer.BossBarTimer;
@@ -15,6 +16,7 @@ import com.wolfdrache.lobbysecret.General.timer.TabTimer;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 import com.wolfdrache.lobbysecret.General.ui.LobbyScoreBoard;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
+import com.wolfdrache.lobbysecret.General.ui.teamui.TeamMenuGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
@@ -52,6 +54,7 @@ public class LobbySecret extends JavaPlugin {
 
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
+    private TeamMenuGui teamMenuGui;
     private LobbyScoreBoard lobbyScoreBoard;
 
     private RoadManager roadManager;
@@ -99,17 +102,20 @@ public class LobbySecret extends JavaPlugin {
             return;
         }
         luckPerms = LuckPermsProvider.get();
+        RankHelper.setLuckPerms(luckPerms);
 
         fileManager = new FileManager(this);
         coinManager = new CoinManager(economy);
-        lobbyScoreBoard = new LobbyScoreBoard(coinManager, luckPerms);
+        lobbyScoreBoard = new LobbyScoreBoard(coinManager);
 
         secretManager = new SecretManager(fileManager, coinManager);
 
         lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
+        teamMenuGui = new TeamMenuGui();
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
+        getServer().getPluginManager().registerEvents(teamMenuGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
 
@@ -132,7 +138,7 @@ public class LobbySecret extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard), this);
-        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
+        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, teamMenuGui), this);
         
         gameService.registerCommand(this, GameCommandTypes.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
         gameService.registerPluginAlias(this, "Lobby");
