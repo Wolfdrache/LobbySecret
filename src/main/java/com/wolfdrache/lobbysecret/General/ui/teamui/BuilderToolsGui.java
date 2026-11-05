@@ -28,7 +28,7 @@ public class BuilderToolsGui implements Listener {
     private final Map<Player, Inventory> builderInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§eBuilder §7Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§eBuilder §8Tools"));
         gui.setItem(22, NavItems.returnItem);
         builderInventories.put(player, gui);
         player.openInventory(gui);

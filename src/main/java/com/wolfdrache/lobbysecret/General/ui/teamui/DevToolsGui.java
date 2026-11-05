@@ -28,7 +28,7 @@ public class DevToolsGui implements Listener {
     private final Map<Player, Inventory> devInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = org.bukkit.Bukkit.createInventory(null, 27, MessageHelper.createComponent("§9Dev §7Tools"));
+        Inventory gui = org.bukkit.Bukkit.createInventory(null, 27, MessageHelper.createComponent("§9Dev §8Tools"));
         gui.setItem(22, NavItems.returnItem);
         devInventories.put(player, gui);
         player.openInventory(gui);
