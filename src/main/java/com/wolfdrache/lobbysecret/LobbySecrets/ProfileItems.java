@@ -11,7 +11,7 @@ public class ProfileItems {
     public static final ItemStack PARTY_ITEM = ItemHelper.createProfItem(Material.CAKE, "§9Party");
     public static final ItemStack FRIENDS_ITEM = ItemHelper.createProfNavHead("§aFreunde", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0=");
     public static ItemStack PROFILE_ITEM(OfflinePlayer player) {
-        return ItemHelper.createProfNavHead("§aProfil", player.getPlayerProfile().getTextures().getSkin().toString());
+        return ItemHelper.createProfNavHead("§5Dein Profil", player.getPlayerProfile().getTextures().getSkin().toString());
     }
 
     public static final ItemStack PARTY_INVITE_ITEM = ItemHelper.createProfItem(Material.CAKE, "§9In Party einladen");
