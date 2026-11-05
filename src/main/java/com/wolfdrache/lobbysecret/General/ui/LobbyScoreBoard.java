@@ -70,7 +70,8 @@ public class LobbyScoreBoard {
 
     private String getRank(Player player) {
         String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
-        return luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName().replace("&", "§");
+        String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
+        return rankName != null ? rankName.replace("&", "§") : playerGroup;
     }
 
     private String getPlayTime(Player player) {
@@ -81,7 +82,7 @@ public class LobbyScoreBoard {
         long days = hours / 24;
         long remainingHours = hours % 24;
         long remainingMinutes = minutes % 60;
-        return String.format("%03d:%02d:%02d", days, remainingHours, remainingMinutes);
+        return days + String.format(":%02d:%02d", remainingHours, remainingMinutes);
     }
 
     private String getPlayerCount() {
