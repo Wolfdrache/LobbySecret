@@ -44,6 +44,7 @@ public class LobbySecretListener implements Listener {
             double distance = player.getLocation().distance(secret.location());
             if (distance <= secret.radius()) {
                 secretManager.playerFoundSecret(player, secret);
+                secretManager.savePlayerSecrets(player);
             }
         }
     }

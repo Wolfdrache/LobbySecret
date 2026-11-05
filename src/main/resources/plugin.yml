@@ -10,33 +10,25 @@ commands:
   lobbysecretui:
     description: Opens the LobbySecret UI
     usage: /lobbysecretui
-  secrethead:
-    description: Gives the player the secret head
-    usage: /secrethead
-    permission: lobbysecret.secrethead
-  npcreload:
-    description: Reloads the NPC.
-    usage: /npcreload
-    permission: lobbysecret.npcreload
   lobby:
     description: Teleports the player to the lobby.
     usage: /lobby
     alias: [l]
-  lobbyadmin:
-    description: Admin commands for the lobby.
-    usage: /lobbyadmin <subcommand>
-    permission: lobby.admin
 
 permissions:
-  lobbysecret.secrethead:
-    description: Allows the use of the /secrethead command.
-    default: false
-  lobbysecret.npcreload:
-    description: Allows the use of the /npcreload command.
-    default: false
   lobby.admin:
     description: Allows the use of the /lobbyadmin command.
     default: false
+  lobby.admin.secrethead:
+    description: Allows the use of the /secrethead command.
+    default: false
+    children:
+      lobby.admin: true
+  lobby.admin.npcreload:
+    description: Allows the use of the /lobbyadmin npcreload command.
+    default: false
+    children:
+      lobby.admin: true
   lobby.admin.build:
     description: Allows the use of the /lobbyadmin build subcommand.
     default: false

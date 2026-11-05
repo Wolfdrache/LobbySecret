@@ -107,8 +107,6 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
 
         getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbyGuiListener));
-        getCommand("secrethead").setExecutor(new SecretHeadCommand());
-        getCommand("npcreload").setExecutor(new NpcReloadCommand(fileManager));
 
         Location npcLocation = fileManager.getNpcLocation();
         NpcHelper.summonArmorStandNpc(npcLocation);
@@ -129,7 +127,8 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
         
-        gameService.registerCommand(this, GameCommandTypes.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager));
+        gameService.registerCommand(this, GameCommandTypes.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
+        gameService.registerPluginAlias(this, "Lobby");
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 
         tabTimer = new TabTimer();

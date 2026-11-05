@@ -12,8 +12,12 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 public class LobbyAdminCommand implements TabExecutor {
@@ -23,12 +27,14 @@ public class LobbyAdminCommand implements TabExecutor {
 
     private final LobbyManager lobbyManager;
     private final SecretManager secretManager;
+    private final FileManager fileManager;
 
-    private final List<String> subCommands = List.of("build", "newsecret");
+    private final List<String> subCommands = List.of("build", "newsecret", "npcreload", "secrethead");
 
-    public LobbyAdminCommand(LobbyManager lobbyManager, SecretManager secretManager) {
+    public LobbyAdminCommand(LobbyManager lobbyManager, SecretManager secretManager, FileManager fileManager) {
         this.lobbyManager = lobbyManager;
         this.secretManager = secretManager;
+        this.fileManager = fileManager;
     }
 
     @Override 
@@ -87,7 +93,24 @@ public class LobbyAdminCommand implements TabExecutor {
             
             LobbySecretData newSecret = new LobbySecretData(id, name, location, reward, material, customTexture, playerName, radius);
             secretManager.addNewSecret(newSecret);
-        } 
+        } else if (subCommand.equalsIgnoreCase("npcreload")) {
+            if (!player.hasPermission("lobby.admin.npcreload")) {
+                player.sendMessage("You do not have permission to use this command.");
+                return true;
+            }
+            
+            Location npcLocation = fileManager.getNpcLocation();
+            NpcHelper.removeAllSummonedNpcs();
+            NpcHelper.summonArmorStandNpc(npcLocation);
+            MessageHelper.sendMessage(player, "NPC reloaded successfully.");
+        } else if (subCommand.equalsIgnoreCase("secrethead")) {
+            if (!player.hasPermission("lobby.admin.secrethead")) {
+                player.sendMessage("You do not have permission to use this command.");
+                return true;
+            }
+            player.getInventory().addItem(ItemHelper.getSecretPresent());
+            MessageHelper.sendMessage(player, "You have received the lobbysecret head.");
+        }
         else {
             player.sendMessage("Unknown subcommand.");
         }
@@ -108,6 +131,8 @@ public class LobbyAdminCommand implements TabExecutor {
             }
             return completeNewsecretArgs(args, null);
         }
+        
+        // npcreload has no additional arguments
         
         return List.of();
     }
