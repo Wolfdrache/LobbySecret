@@ -27,6 +27,7 @@ public class LobbyScoreBoard {
         public Team playTime;
         public Team playerCount;
         public Team date;
+        public Objective pingObjective;
     }
     private final LuckPerms luckPerms;
     private final Map<Player, ScoreboardData> boards = new HashMap<>();
@@ -56,10 +57,10 @@ public class LobbyScoreBoard {
         }
 
         data.rank.suffix(MessageHelper.createComponent(getRank(player)));
-        data.coins.suffix(MessageHelper.createComponent("" + coinManager.getCoins(player)));
-        data.playTime.suffix(MessageHelper.createComponent(getPlayTime(player)));
+        data.coins.suffix(MessageHelper.createComponent("§e" + coinManager.getCoins(player)));
+        data.playTime.suffix(MessageHelper.createComponent("§d" + getPlayTime(player)));
         data.playerCount.suffix(MessageHelper.createComponent(getPlayerCount()));
-        data.date.suffix(MessageHelper.createComponent(getDate()));
+        data.date.suffix(MessageHelper.createComponent("§b" + getDate()));
     }
 
     private String getDate() {
@@ -68,19 +69,23 @@ public class LobbyScoreBoard {
     }
 
     private String getRank(Player player) {
-        return luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
+        String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
+        return luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName().replace("&", "§");
     }
 
     private String getPlayTime(Player player) {
         long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
-        long days = playTime / (60 * 24);
-        long hours = (playTime / 60) % 24;
-        long minutes = (playTime % 60);
-        return String.format("%03d:%02d:%02d", days, hours, minutes);
+        long seconds = playTime / 20;  // Convert ticks to seconds
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+        long remainingHours = hours % 24;
+        long remainingMinutes = minutes % 60;
+        return String.format("%03d:%02d:%02d", days, remainingHours, remainingMinutes);
     }
 
     private String getPlayerCount() {
-        return Bukkit.getOnlinePlayers().size() + "§8/§7" + Bukkit.getMaxPlayers();
+        return "§a" + Bukkit.getOnlinePlayers().size() + "§8/§7" + Bukkit.getMaxPlayers();
     }
 
     private void createScoreboard(Player player) {
@@ -100,16 +105,26 @@ public class LobbyScoreBoard {
         data.rank = registerLine(board, objective, "rank", "§1", "§7§l➜ ", score--);
         objective.getScore(" ").setScore(score--);
         objective.getScore("§7Deine Coins§8:").setScore(score--);
-        data.coins = registerLine(board, objective, "coins", "§2", "§7§l➜ §e", score--);
+        data.coins = registerLine(board, objective, "coins", "§2", "§7§l➜ ", score--);
         objective.getScore("  ").setScore(score--);
         objective.getScore("§7Spielzeit§8:").setScore(score--);
-        data.playTime = registerLine(board, objective, "playTime", "§3", "§7§l➜ §d", score--);
+        data.playTime = registerLine(board, objective, "playTime", "§3", "§7§l➜ ", score--);
         objective.getScore("   ").setScore(score--);
         objective.getScore("§7Spieler§8:").setScore(score--);
-        data.playerCount = registerLine(board, objective, "playerCount", "§4", "§7§l➜ §a", score--);
+        data.playerCount = registerLine(board, objective, "playerCount", "§4", "§7§l➜ ", score--);
         objective.getScore("    ").setScore(score--);
-        data.date = registerLine(board, objective, "date", "§5", "§7§l➜ §b", score--);
+        data.date = registerLine(board, objective, "date", "§5", "§7§l➜ ", score--);
         objective.getScore("§7§m               §r").setScore(score--);
+
+        // Add ping objective for player list display
+        Objective pingObj = board.registerNewObjective(
+                "ping",
+                Criteria.DUMMY,
+                MessageHelper.createComponent("Ping"),
+                org.bukkit.scoreboard.RenderType.INTEGER
+        );
+        pingObj.setDisplaySlot(DisplaySlot.PLAYER_LIST);
+        data.pingObjective = pingObj;
 
         player.setScoreboard(board);
         boards.put(player, data);

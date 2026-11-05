@@ -12,10 +12,7 @@ import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.Criteria;
-import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
-import org.bukkit.scoreboard.RenderType;
 import org.bukkit.scoreboard.Scoreboard;
 
 
@@ -29,18 +26,6 @@ public class LobbyTab {
                 }
             }
         }
-        Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
-        Objective objective = scoreboard.getObjective("ping");
-        if (objective == null) {
-            objective = scoreboard.registerNewObjective(
-                    "ping", 
-                    Criteria.DUMMY,
-                    Component.text("Ping"),
-                    RenderType.INTEGER
-            );
-        }
-
-        objective.setDisplaySlot(DisplaySlot.PLAYER_LIST);
 
         int onlinePlayers = Bukkit.getOnlinePlayers().size();
         int maxPlayers = Bukkit.getMaxPlayers();
@@ -55,9 +40,15 @@ public class LobbyTab {
 
         for (Player player : world.getPlayers()) {
             player.sendPlayerListHeaderAndFooter(header, footer);
-            int playerPing = player.getPing();
             player.playerListName(MessageHelper.createComponent("§7" + player.getName()));
-            objective.getScore(player.getName()).setScore(playerPing);
+            
+            // Update ping on player's individual scoreboard
+            Scoreboard playerScoreboard = player.getScoreboard();
+            Objective pingObj = playerScoreboard.getObjective("ping");
+            if (pingObj != null) {
+                int playerPing = player.getPing();
+                pingObj.getScore(player.getName()).setScore(playerPing);
+            }
         }
     }
 }
