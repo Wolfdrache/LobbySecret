@@ -278,4 +278,14 @@ public class ItemHelper {
         }
         return item;
     }
+
+    public static ItemStack createProfNavHead(String name, OfflinePlayer player) {
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+        if (head.getItemMeta() instanceof SkullMeta meta) {
+            meta.setOwningPlayer(player);
+            meta.displayName(MessageHelper.createComponent(name));
+            head.setItemMeta(meta);
+        }
+        return head;
+    }
 }
