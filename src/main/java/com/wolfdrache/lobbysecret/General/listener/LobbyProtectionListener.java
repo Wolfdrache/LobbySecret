@@ -15,16 +15,19 @@ import org.bukkit.event.player.*;
 
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
+import com.wolfdrache.lobbysecret.General.ui.LobbyScoreBoard;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 
 public class LobbyProtectionListener implements Listener {
     private final LobbyManager lobbyManager;
     private final FileManager fileManager;
+    private final LobbyScoreBoard lobbyScoreBoard;
 
-    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager) {
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard) {
         this.lobbyManager = lobbyManager;
         this.fileManager = fileManager;
+        this.lobbyScoreBoard = lobbyScoreBoard;
     }
 
     @EventHandler 
@@ -161,6 +164,7 @@ public class LobbyProtectionListener implements Listener {
         }
         if (!lobbyManager.isInLobby(player.getLocation())) {
             LobbyBossBar.hideCurrentBossBar(player);
+            lobbyScoreBoard.removeScoreBoard(player);
             return;
         }
         player.setGameMode(GameMode.ADVENTURE);

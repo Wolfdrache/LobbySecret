@@ -22,4 +22,11 @@ public class CoinManager {
             MessageHelper.sendMessage(player, "§eBelohnung: §3" + secret.reward() + " Coins §eerhalten.");
         }
     }
+
+    public int getCoins(Player player) {
+        if (economy != null) {
+            return (int) economy.getBalance(player);
+        }
+        return 0;
+    }
 }
