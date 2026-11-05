@@ -89,7 +89,7 @@ public class LobbyScoreBoard {
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         int score = 15;
-        objective.getScore("§7§m                         ").setScore(score--);
+        objective.getScore("§7§m                  ").setScore(score--);
         objective.getScore("§7Dein Rang§8:").setScore(score--);
         data.rank = registerLine(board, objective, "rank", "§1", "§7§l➜ ", score--);
         objective.getScore(" ").setScore(score--);
@@ -103,7 +103,7 @@ public class LobbyScoreBoard {
         data.playerCount = registerLine(board, objective, "playerCount", "§4", "§7§l➜ ", score--);
         objective.getScore("    ").setScore(score--);
         data.date = registerLine(board, objective, "date", "§5", "§7§l➜ ", score--);
-        objective.getScore("§7§m                         §r").setScore(score--);
+        objective.getScore("§7§m                  §r").setScore(score--);
 
         // Add ping objective for player list display
         Objective pingObj = board.registerNewObjective(
