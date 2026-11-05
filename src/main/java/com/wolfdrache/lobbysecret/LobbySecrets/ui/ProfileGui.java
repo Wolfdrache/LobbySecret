@@ -21,7 +21,7 @@ public class ProfileGui {
     }
 
     public Inventory open(Player player, int page) {
-        Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PARTY, player);
+        Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PROFILE, player);
         List<ItemStack> items = gameService.getStatsItems(player);
         if (page > 0) {
             inventory.setItem(45, NavItems.PREVIOUS_ARROW);
