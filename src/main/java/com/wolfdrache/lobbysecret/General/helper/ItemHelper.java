@@ -32,6 +32,8 @@ import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import net.kyori.adventure.text.Component;
 
 public class ItemHelper {
+    private static final NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
+
     private static final NamespacedKey navKey = new NamespacedKey("lobbysecret", "nav");
     private static final NamespacedKey teleportKey = new NamespacedKey("lobbysecret", "teleport");
 
@@ -292,7 +294,6 @@ public class ItemHelper {
     }
 
     public static ItemStack createCoinItem(Player player, int coins) {
-        NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
         ItemStack item = new ItemStack(Material.SUNFLOWER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -312,7 +313,6 @@ public class ItemHelper {
         if (meta != null) {
             meta.displayName(MessageHelper.createComponent("§7Deine Spielzeit§8:"));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent(""));
             long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
             long seconds = playTime / 20;  // Convert ticks to seconds
             long minutes = seconds / 60;
@@ -323,6 +323,9 @@ public class ItemHelper {
             lore.add(MessageHelper.createComponent("§d" + days + " §7Tage"));
             lore.add(MessageHelper.createComponent("§d" + remainingHours + " §7Std."));
             lore.add(MessageHelper.createComponent("§d" + remainingMinutes + " §7Min."));
+            lore.add(MessageHelper.createComponent(""));
+            lore.add(MessageHelper.createComponent("§7Spielzeit insgesamt§8:"));
+            lore.add(MessageHelper.createComponent("§d" + format.format(minutes) + " §7Min."));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
