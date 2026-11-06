@@ -33,11 +33,13 @@ public class ProfileGui {
     public Inventory open(Player player, int page) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PROFILE, player);
         List<ItemStack> items = gameService.getStatsItems(player);
+
         int coins = coinManager.getCoins(player);
         inventory.setItem(21, ItemHelper.createCoinItem(player, coins));
         inventory.setItem(23, ItemHelper.createPlayTimeItem(player));
         inventory.setItem(45, NavItems.PREVIOUS_ARROW);
         inventory.setItem(53, NavItems.NEXT_ARROW);
+
         inventory.setItem(28, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         inventory.setItem(29, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         inventory.setItem(30, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
@@ -45,12 +47,15 @@ public class ProfileGui {
         inventory.setItem(32, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         inventory.setItem(33, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         inventory.setItem(34, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
-        for (int i = 0; i < statsSlots.size(); i++) {
-            int statsIndex = (i + page) % items.size();
-            ItemStack item = items.get(statsIndex);
-            int slot = statsSlots.get(i);
-            inventory.setItem(slot, item);
+
+        if (!items.isEmpty()) {
+            int normalizedPage = Math.floorMod(page, items.size());
+            for (int i = 0; i < statsSlots.size(); i++) {
+                int statsIndex = Math.floorMod(i + normalizedPage, items.size());
+                inventory.setItem(statsSlots.get(i), items.get(statsIndex));
+            }
         }
+
         player.openInventory(inventory);
         return inventory;
     }
