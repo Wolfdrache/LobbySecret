@@ -1,12 +1,15 @@
 package com.wolfdrache.lobbysecret.General.ui;
 
+import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
@@ -30,6 +33,7 @@ public class LobbyScoreBoard {
     }
     private final Map<Player, ScoreboardData> boards = new HashMap<>();
     private final CoinManager coinManager;
+    private final NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
 
     public LobbyScoreBoard(CoinManager coinManager) {
         this.coinManager = coinManager;
@@ -54,7 +58,7 @@ public class LobbyScoreBoard {
         }
 
         data.rank.suffix(MessageHelper.createComponent(RankHelper.getRank(player)));
-        data.coins.suffix(MessageHelper.createComponent("§e" + coinManager.getCoins(player)));
+        data.coins.suffix(MessageHelper.createComponent("§e" + format.format(coinManager.getCoins(player))));
         data.playTime.suffix(MessageHelper.createComponent("§d" + getPlayTime(player)));
         data.playerCount.suffix(MessageHelper.createComponent(getPlayerCount()));
         data.date.suffix(MessageHelper.createComponent("§b" + getDate()));
@@ -66,11 +70,11 @@ public class LobbyScoreBoard {
     }
 
     private String getPlayTime(Player player) {
-        long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
+        long playTime = player.getStatistic(Statistic.PLAY_ONE_MINUTE);
         long seconds = playTime / 20;  // Convert ticks to seconds
         long minutes = seconds / 60;
         long hours = minutes / 60;
-        return hours + " §7Std.";
+        return format.format(hours) + " §7Std.";
     }
 
     private String getPlayerCount() {

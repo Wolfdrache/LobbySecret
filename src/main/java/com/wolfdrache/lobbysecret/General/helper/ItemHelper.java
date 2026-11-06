@@ -320,7 +320,9 @@ public class ItemHelper {
             long days = hours / 24;
             long remainingHours = hours % 24;
             long remainingMinutes = minutes % 60;
-            lore.add(MessageHelper.createComponent("§d" + days + "§7:§d" + String.format("%02d", remainingHours) + "§7:§d" + String.format("%02d", remainingMinutes)));
+            lore.add(MessageHelper.createComponent("§d" + days + " §7Tage"));
+            lore.add(MessageHelper.createComponent("§d" + remainingHours + " §7Std."));
+            lore.add(MessageHelper.createComponent("§d" + remainingMinutes + " §7Min."));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
