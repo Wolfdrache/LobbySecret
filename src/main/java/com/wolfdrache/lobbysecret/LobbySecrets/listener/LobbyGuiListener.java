@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -99,14 +100,14 @@ public class LobbyGuiListener implements Listener {
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService) {
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, CoinManager coinManager) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
         this.lobbySecretGui = new LobbySecretGui(secretManager);
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
-        this.profileGui = new ProfileGui(gameService);
+        this.profileGui = new ProfileGui(gameService, coinManager);
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {

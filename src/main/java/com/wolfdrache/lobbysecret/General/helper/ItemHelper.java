@@ -1,7 +1,9 @@
 package com.wolfdrache.lobbysecret.General.helper;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -287,5 +289,41 @@ public class ItemHelper {
             head.setItemMeta(meta);
         }
         return head;
+    }
+
+    public static ItemStack createCoinItem(Player player, int coins) {
+        NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
+        ItemStack item = new ItemStack(Material.SUNFLOWER);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent("§7Deine Coins§8:"));
+            List<Component> lore = new ArrayList<>();
+            lore.add(MessageHelper.createComponent(""));
+            lore.add(MessageHelper.createComponent("§e" + format.format(coins)));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createPlayTimeItem(Player player) {
+        ItemStack item = new ItemStack(Material.CLOCK);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(MessageHelper.createComponent("§7Deine Spielzeit§8:"));
+            List<Component> lore = new ArrayList<>();
+            lore.add(MessageHelper.createComponent(""));
+            long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
+            long seconds = playTime / 20;  // Convert ticks to seconds
+            long minutes = seconds / 60;
+            long hours = minutes / 60;
+            long days = hours / 24;
+            long remainingHours = hours % 24;
+            long remainingMinutes = minutes % 60;
+            lore.add(MessageHelper.createComponent("§d" + days + "§7:§d" + String.format("%02d", remainingHours) + "§7:§d" + String.format("%02d", remainingMinutes)));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 }
