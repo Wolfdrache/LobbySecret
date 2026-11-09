@@ -13,6 +13,7 @@ public class ProfileItems {
     public static ItemStack PROFILE_ITEM(OfflinePlayer player) {
         return ItemHelper.createProfNavHead("§5Dein Profil", player);
     }
+    public static final ItemStack CONFIGURATION_ITEM = ItemHelper.createProfItem(Material.COMPARATOR, "§3Einstellungen");
 
     public static final ItemStack PARTY_INVITE_ITEM = ItemHelper.createProfItem(Material.CAKE, "§9In Party einladen");
     public static final ItemStack PARTY_INVITE_ITEM_Disabled = ItemHelper.createProfItem(Material.BARRIER, "§cIn Party einladen");

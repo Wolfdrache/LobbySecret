@@ -25,6 +25,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvType;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.ConfigurationGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.FriendsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
@@ -98,6 +99,7 @@ public class LobbyGuiListener implements Listener {
     private final FriendsGui friendsGui;
     private final PartyGui partyGui;
     private final ProfileGui profileGui;
+    private final ConfigurationGui configurationGui;
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
@@ -109,6 +111,7 @@ public class LobbyGuiListener implements Listener {
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
         this.profileGui = new ProfileGui(gameService, coinManager);
+        this.configurationGui = new ConfigurationGui();
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {
@@ -118,6 +121,7 @@ public class LobbyGuiListener implements Listener {
             case PARTY -> partyGui.open(player, page);
             case FRIEND_REQUESTS -> friendsGui.openFriendRequests(player, page);
             case PROFILE -> profileGui.open(player, page);
+            case CONFIGURATION -> configurationGui.open(player);
         };
         playerDataMap.put(player, new GuiData(page, inventory, type));
     }
@@ -152,6 +156,8 @@ public class LobbyGuiListener implements Listener {
             openGui(LobbyInvHelper.LobbyInvType.FRIEND_REQUESTS, player, 0);
         } else if (clickedItem.equals(ProfileItems.PROFILE_ITEM(player))) {
             openGui(LobbyInvHelper.LobbyInvType.PROFILE, player, 0);
+        } else if (clickedItem.equals(ProfileItems.CONFIGURATION_ITEM)) {
+            openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
         }
     }
     
