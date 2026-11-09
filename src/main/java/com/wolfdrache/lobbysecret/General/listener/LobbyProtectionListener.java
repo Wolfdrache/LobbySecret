@@ -161,6 +161,7 @@ public class LobbyProtectionListener implements Listener {
         for (Player otherPlayer : player.getWorld().getPlayers()) {
             if (otherPlayer == player) continue;
             player.showPlayer(LobbySecret.getInstance(), otherPlayer);
+            otherPlayer.showPlayer(LobbySecret.getInstance(), player);
         }
         if (!lobbyManager.isInLobby(player.getLocation())) {
             LobbyBossBar.hideCurrentBossBar(player);

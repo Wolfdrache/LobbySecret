@@ -13,7 +13,7 @@ commands:
   lobby:
     description: Teleports the player to the lobby.
     usage: /lobby
-    alias: [l]
+    aliases: [l]
 
 permissions:
   lobby.admin:
