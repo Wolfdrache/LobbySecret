@@ -21,7 +21,6 @@ import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
-import com.wolfdrache.serverapi.gamemodes.GameCommandTypes;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
 
@@ -148,7 +147,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
         
-        gameService.registerCommand(this, GameCommandTypes.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
+        gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
         gameService.registerPluginAlias(this, "Lobby");
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
 

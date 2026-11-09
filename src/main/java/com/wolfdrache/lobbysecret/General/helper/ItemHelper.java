@@ -25,6 +25,8 @@ import org.bukkit.persistence.PersistentDataType;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
 import com.destroystokyo.paper.profile.ProfileProperty;
+import com.wolfdrache.friends.FriendData;
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
@@ -41,7 +43,7 @@ public class ItemHelper {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(" "));
+            meta.displayName(Helper.createComponent(" "));
             item.setItemMeta(meta);
         }
         return item;
@@ -52,9 +54,9 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             if (next) {
-                meta.displayName(MessageHelper.createComponent("§aNexte Seite"));
+                meta.displayName(Helper.createComponent("§aNexte Seite"));
             } else {
-                meta.displayName(MessageHelper.createComponent("§aVorherige Seite"));
+                meta.displayName(Helper.createComponent("§aVorherige Seite"));
             }
             item.setItemMeta(meta);
         }
@@ -65,10 +67,10 @@ public class ItemHelper {
         ItemStack item = new ItemStack(Material.GRAY_DYE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent("§7???"));
+            meta.displayName(Helper.createComponent("§7???"));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
-            lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
+            lore.add(Helper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
+            lore.add(Helper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
@@ -84,17 +86,17 @@ public class ItemHelper {
                 item = createTexturedHead(secret.headTexture());
             } else {
                 OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(secret.playerName());
-                item = createPlayerHead(offlinePlayer, false);
+                item = createPlayerHead(offlinePlayer);
             }
         } else {
             item = new ItemStack(secret.material());
         }
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent("§e#" + MessageHelper.formatNumber(secret.number()) + " §3" + secret.name()));
+            meta.displayName(Helper.createComponent("§e#" + MessageHelper.formatNumber(secret.number()) + " §3" + secret.name()));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
-            lore.add(MessageHelper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
+            lore.add(Helper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
+            lore.add(Helper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
@@ -113,26 +115,27 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createPlayerHead(OfflinePlayer offlinePlayer, boolean showOnline) {
+    public static ItemStack createFriendHead(FriendData friendData) {
+        ItemStack item = createPlayerHead(friendData.friend);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            List<Component> lore = new ArrayList<>();
+            lore.add(Helper.createComponent(friendData.friend.isOnline() ? "§aOnline" : ("§cZuletzt online§8: §7" + MessageHelper.getLastOnline(friendData.friend))));
+            lore.add(Helper.createComponent("§7Befreundet seit: " + friendData.timeStamp));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createPlayerHead(OfflinePlayer offlinePlayer) {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         SkullMeta meta = (SkullMeta) head.getItemMeta();
         if (meta != null) {
             meta.setOwningPlayer(offlinePlayer);
-            if (showOnline) {
-                meta.displayName(MessageHelper.createComponent((offlinePlayer.isOnline() ? "§a" : "§c") + offlinePlayer.getName()));
-                List<Component> lore = new ArrayList<>();
-                if (offlinePlayer.isOnline()) {
-                    lore.add(MessageHelper.createComponent("§7Spieler ist online"));
-                } else {
-                    lore.add(MessageHelper.createComponent("§cOffline"));
-                    lore.add(MessageHelper.createComponent("§7Zuletzt Online: " + MessageHelper.getLastOnline(offlinePlayer)));
-                }
-                meta.lore(lore);
-            } else {
-                meta.displayName(MessageHelper.createComponent(offlinePlayer.getName()));
+                meta.displayName(Helper.createComponent(Helper.getPlayerRankName(offlinePlayer)));
             }
-            head.setItemMeta(meta);
-        }
+        head.setItemMeta(meta);
         return head;
     }
 
@@ -154,7 +157,7 @@ public class ItemHelper {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.displayName(Helper.createComponent(displayName));
             item.setItemMeta(meta);
         }
         return item;
@@ -164,7 +167,7 @@ public class ItemHelper {
         ItemStack item = createTexturedHead(texture);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(name));
+            meta.displayName(Helper.createComponent(name));
             item.setItemMeta(meta);
         }
         return item;
@@ -174,7 +177,7 @@ public class ItemHelper {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.displayName(Helper.createComponent(displayName));
             meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
             if (navMode.isEnchanted) {
                 meta.addEnchant(Enchantment.DURABILITY, 1, true);
@@ -189,7 +192,7 @@ public class ItemHelper {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent(displayName));
+            meta.displayName(Helper.createComponent(displayName));
             List<String> loreList = new ArrayList<>(lore);
             if (!developer.isEmpty()) {
                 loreList.add("§r§8(§7Plugin by " + developer + "§8)");
@@ -208,11 +211,11 @@ public class ItemHelper {
         if (meta != null) {
             List<Component> loreList = new ArrayList<>();
             if (lore != null) {
-                loreList.add(MessageHelper.createComponent(""));
-                loreList.addAll(lore.stream().map(MessageHelper::createComponent).toList());
+                loreList.add(Helper.createComponent(""));
+                loreList.addAll(lore.stream().map(Helper::createComponent).toList());
             }
-            loreList.add(MessageHelper.createComponent(""));
-            loreList.add(MessageHelper.createComponent("§7Klicke zum Teleportieren..."));
+            loreList.add(Helper.createComponent(""));
+            loreList.add(Helper.createComponent("§7Klicke zum Teleportieren..."));
             meta.lore(loreList);
         }
         return meta;
@@ -258,9 +261,9 @@ public class ItemHelper {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         if (head.getItemMeta() instanceof SkullMeta meta) {
             meta.setOwningPlayer(player);
-            meta.displayName(MessageHelper.createComponent(role + "§7-Leitung"));
+            meta.displayName(Helper.createComponent(role + "§7-Leitung"));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent("§4" + player.getName()));
+            lore.add(Helper.createComponent("§4" + player.getName()));
             meta.lore(lore);
             head.setItemMeta(meta);
         }
@@ -271,11 +274,11 @@ public class ItemHelper {
         ItemStack item = new ItemStack(Material.LIME_DYE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent("§7Teammitglieder online:"));
+            meta.displayName(Helper.createComponent("§7Teammitglieder online:"));
             List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> RankHelper.hasRank(p, "team")).toList());
             List<Component> lore = new ArrayList<>();
             for (Player onlinePlayer : onlinePlayers) {
-                lore.add(MessageHelper.createComponent(RankHelper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
+                lore.add(Helper.createComponent(RankHelper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
             }
             meta.lore(lore);
             item.setItemMeta(meta);
@@ -287,7 +290,7 @@ public class ItemHelper {
         ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         if (head.getItemMeta() instanceof SkullMeta meta) {
             meta.setOwningPlayer(player);
-            meta.displayName(MessageHelper.createComponent(name));
+            meta.displayName(Helper.createComponent(name));
             head.setItemMeta(meta);
         }
         return head;
@@ -297,10 +300,10 @@ public class ItemHelper {
         ItemStack item = new ItemStack(Material.SUNFLOWER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent("§7Deine Coins§8:"));
+            meta.displayName(Helper.createComponent("§7Deine Coins§8:"));
             List<Component> lore = new ArrayList<>();
-            lore.add(MessageHelper.createComponent(""));
-            lore.add(MessageHelper.createComponent("§e" + format.format(coins)));
+            lore.add(Helper.createComponent(""));
+            lore.add(Helper.createComponent("§e" + format.format(coins)));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
@@ -311,7 +314,7 @@ public class ItemHelper {
         ItemStack item = new ItemStack(Material.CLOCK);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.displayName(MessageHelper.createComponent("§7Deine Spielzeit§8:"));
+            meta.displayName(Helper.createComponent("§7Deine Spielzeit§8:"));
             List<Component> lore = new ArrayList<>();
             long playTime = player.getStatistic(org.bukkit.Statistic.PLAY_ONE_MINUTE);
             long seconds = playTime / 20;  // Convert ticks to seconds
@@ -320,12 +323,12 @@ public class ItemHelper {
             long days = hours / 24;
             long remainingHours = hours % 24;
             long remainingMinutes = minutes % 60;
-            lore.add(MessageHelper.createComponent("§d" + days + " §7Tage"));
-            lore.add(MessageHelper.createComponent("§d" + remainingHours + " §7Std."));
-            lore.add(MessageHelper.createComponent("§d" + remainingMinutes + " §7Min."));
-            lore.add(MessageHelper.createComponent(""));
-            lore.add(MessageHelper.createComponent("§7Spielzeit insgesamt§8:"));
-            lore.add(MessageHelper.createComponent("§d" + format.format(minutes) + " §7Min."));
+            lore.add(Helper.createComponent("§d" + days + " §7Tage"));
+            lore.add(Helper.createComponent("§d" + remainingHours + " §7Std."));
+            lore.add(Helper.createComponent("§d" + remainingMinutes + " §7Min."));
+            lore.add(Helper.createComponent(""));
+            lore.add(Helper.createComponent("§7Spielzeit insgesamt§8:"));
+            lore.add(Helper.createComponent("§d" + format.format(minutes) + " §7Min."));
             meta.lore(lore);
             item.setItemMeta(meta);
         }

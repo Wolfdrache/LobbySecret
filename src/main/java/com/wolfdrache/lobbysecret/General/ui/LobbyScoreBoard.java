@@ -18,8 +18,7 @@ import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.General.helper.RankHelper;
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 
 public class LobbyScoreBoard {
@@ -57,11 +56,11 @@ public class LobbyScoreBoard {
             data = boards.get(player);
         }
 
-        data.rank.suffix(MessageHelper.createComponent(RankHelper.getRank(player)));
-        data.coins.suffix(MessageHelper.createComponent("§e" + format.format(coinManager.getCoins(player))));
-        data.playTime.suffix(MessageHelper.createComponent("§d" + getPlayTime(player)));
-        data.playerCount.suffix(MessageHelper.createComponent(getPlayerCount()));
-        data.date.suffix(MessageHelper.createComponent("§b" + getDate()));
+        data.rank.suffix(Helper.createComponent(Helper.getRankDisplayName(player)));
+        data.coins.suffix(Helper.createComponent("§e" + format.format(coinManager.getCoins(player))));
+        data.playTime.suffix(Helper.createComponent("§d" + getPlayTime(player)));
+        data.playerCount.suffix(Helper.createComponent(getPlayerCount()));
+        data.date.suffix(Helper.createComponent("§b" + getDate()));
     }
 
     private String getDate() {
@@ -89,7 +88,7 @@ public class LobbyScoreBoard {
 
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
 
-        Objective objective = board.registerNewObjective("lobby", Criteria.DUMMY, MessageHelper.createComponent("§6§lPixelGames§7§l.§e§leu"));
+        Objective objective = board.registerNewObjective("lobby", Criteria.DUMMY, Helper.createComponent("§6§lPixelGames§7§l.§e§leu"));
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         int score = 15;
@@ -113,7 +112,7 @@ public class LobbyScoreBoard {
         Objective pingObj = board.registerNewObjective(
                 "ping",
                 Criteria.DUMMY,
-                MessageHelper.createComponent("Ping"),
+                Helper.createComponent("Ping"),
                 org.bukkit.scoreboard.RenderType.INTEGER
         );
         pingObj.setDisplaySlot(DisplaySlot.PLAYER_LIST);
@@ -127,8 +126,8 @@ public class LobbyScoreBoard {
                 String teamName, String entry, String prefix, int score) {
 
         Team team = board.registerNewTeam(teamName);
-        team.prefix(MessageHelper.createComponent(prefix));
-        team.suffix(MessageHelper.createComponent(""));
+        team.prefix(Helper.createComponent(prefix));
+        team.suffix(Helper.createComponent(""));
         team.addEntry(entry);
 
         objective.getScore(entry).setScore(score);

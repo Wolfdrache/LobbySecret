@@ -9,8 +9,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 
 public class LobbyInvHelper {
@@ -47,7 +47,7 @@ public class LobbyInvHelper {
     }
 
     public static Inventory createBaseInventory(LobbyInvType type, Player player) {
-        Inventory inventory = Bukkit.createInventory(null, 54, MessageHelper.createComponent(type.title));
+        Inventory inventory = Bukkit.createInventory(null, 54, Helper.createComponent(type.title));
         for (int i = 0; i < inventory.getSize(); i++) {
             if (!freeSlots.contains(i)) {
                 inventory.setItem(i, ItemHelper.createFillerItem(Material.BLACK_STAINED_GLASS_PANE));

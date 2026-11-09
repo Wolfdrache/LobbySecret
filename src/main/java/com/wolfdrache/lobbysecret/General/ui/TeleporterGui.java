@@ -15,8 +15,8 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 
 public class TeleporterGui implements Listener {
@@ -29,7 +29,7 @@ public class TeleporterGui implements Listener {
     }
     
     public void open(Player player) {
-        Inventory inventory = Bukkit.createInventory(null, 45, MessageHelper.createComponent("§6Teleporter"));
+        Inventory inventory = Bukkit.createInventory(null, 45, Helper.createComponent("§6Teleporter"));
         for (int i = 0; i < inventory.getSize(); i++) {
             inventory.setItem(i, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         }

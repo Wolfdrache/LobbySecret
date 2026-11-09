@@ -9,8 +9,8 @@ import org.bukkit.entity.Entity;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.util.EulerAngle;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 public class NpcHelper {
     public static final String npcTag = "LobbySecretNPC";
@@ -26,7 +26,7 @@ public class NpcHelper {
         }
 
         ArmorStand armorStand = location.getWorld().spawn(location, ArmorStand.class);
-        armorStand.customName(MessageHelper.createComponent("§aLobby Secret NPC"));
+        armorStand.customName(Helper.createComponent("§aLobby Secret NPC"));
         armorStand.setCustomNameVisible(true);
         armorStand.setArms(true);
         armorStand.setBasePlate(false);

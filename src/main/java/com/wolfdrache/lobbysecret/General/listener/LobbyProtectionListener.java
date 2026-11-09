@@ -180,7 +180,7 @@ public class LobbyProtectionListener implements Listener {
         Player sender = event.getPlayer();
 
         event.getRecipients().removeIf(recipient ->
-                !recipient.getWorld().equals(sender.getWorld())
+            !recipient.getWorld().equals(sender.getWorld())
         );
     }
 }

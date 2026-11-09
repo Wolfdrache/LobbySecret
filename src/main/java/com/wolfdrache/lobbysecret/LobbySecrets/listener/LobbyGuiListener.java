@@ -18,6 +18,7 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import com.wolfdrache.friends.FriendData;
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.friends.FriendsUpdateEvent;
 import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
@@ -52,11 +53,11 @@ public class LobbyGuiListener implements Listener {
         }
     }
     private static class FriendsMenuData implements Data {
-        public OfflinePlayer friend;
+        public FriendData friend;
         private Inventory inventory;
         public boolean isFriend;
 
-        public FriendsMenuData(OfflinePlayer friend, Inventory inventory, boolean isFriend) {
+        public FriendsMenuData(FriendData friend, Inventory inventory, boolean isFriend) {
             this.friend = friend;
             this.inventory = inventory;
             this.isFriend = isFriend;
@@ -175,11 +176,11 @@ public class LobbyGuiListener implements Listener {
         int slot = event.getSlot();
         if (!event.getInventory().equals(guiData.inventory)) return;
 
-        Map<Integer, OfflinePlayer> friendsPage = friendsGui.friendsPages.get(player);
+        Map<Integer, FriendData> friendsPage = friendsGui.friendsPages.get(player);
         if (friendsPage == null) return;
-        OfflinePlayer friend = friendsPage.get(slot);
+        FriendData friend = friendsPage.get(slot);
         if (friend == null) return;
-        boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
+        boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
         Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS);
         playerDataMap.put(player, new FriendsMenuData(friend, inventory, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS));
     }
@@ -195,24 +196,24 @@ public class LobbyGuiListener implements Listener {
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
         if (clickedItem.equals(ProfileItems.REMOVE_FRIEND_ITEM)) {
-            OfflinePlayer friend = friendsMenuData.friend;
-            friendsService.removeFriend(player, friend);
+            FriendData friend = friendsMenuData.friend;
+            friendsService.removeFriend(player, friend.friend);
             openGui(LobbyInvType.FRIENDS, player, 0);
         } else if (clickedItem.equals(ProfileItems.PARTY_INVITE_ITEM)) {
-            OfflinePlayer friend = friendsMenuData.friend;
-            Player onlineFriend = friend.getPlayer();
+            FriendData friend = friendsMenuData.friend;
+            Player onlineFriend = friend.friend.getPlayer();
             if (onlineFriend != null) {
                 partyService.invitePlayer(player, onlineFriend);
             }
             player.closeInventory();
             playerDataMap.remove(player);
         } else if (clickedItem.equals(ProfileItems.DENY_FRIEND_REQUEST_ITEM)) {
-            OfflinePlayer friend = friendsMenuData.friend;
-            friendsService.replyFriendRequest(player, friend, false);
+            FriendData friend = friendsMenuData.friend;
+            friendsService.replyFriendRequest(player, friend.friend, false);
             openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
         } else if (clickedItem.equals(ProfileItems.ACCEPT_FRIEND_REQUEST_ITEM)) {
-            OfflinePlayer friend = friendsMenuData.friend;
-            friendsService.replyFriendRequest(player, friend, true);
+            FriendData friend = friendsMenuData.friend;
+            friendsService.replyFriendRequest(player, friend.friend, true);
             openGui(LobbyInvType.FRIEND_REQUESTS, player, 0);
         }
     }
@@ -270,14 +271,14 @@ public class LobbyGuiListener implements Listener {
                 }
             }
         } else if (data instanceof FriendsMenuData friendsMenuData) {
-            if (friendsMenuData.friend.equals(event.getTarget())) {
+            if (friendsMenuData.friend.friend.equals(event.getTarget())) {
                 if (friendMenuUpdateTypes.contains(event.getUpdateType())) {
                     if (friendsMenuData.isFriend) {
                         if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_ONLINE ||
                             event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE) {
-                                OfflinePlayer friend = friendsMenuData.friend;
+                                FriendData friend = friendsMenuData.friend;
                                 Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> {
-                                    boolean canInvite = friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
+                                    boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
                                     Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, true);
                                     playerDataMap.put(player, new FriendsMenuData(friend, inventory, true));
                                 }, 1L);

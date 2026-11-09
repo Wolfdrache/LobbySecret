@@ -43,7 +43,7 @@ public class PartyGui {
             for (int i = 0; i < partyMembers.size(); i++) {
                 Player partyMember = partyMembers.get(i);
                 int slot = LobbyInvHelper.freeSlots.get(i);
-                inventory.setItem(slot, ItemHelper.createPlayerHead(partyMember, false));
+                inventory.setItem(slot, ItemHelper.createPlayerHead(partyMember));
                 pageMap.put(slot, partyMember);
             }
             partyPages.put(player, pageMap);
@@ -56,7 +56,7 @@ public class PartyGui {
 
     public Inventory openPartyMemberMenu(Player player, Player partyMember) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PARTY, player);
-        inventory.setItem(22, ItemHelper.createPlayerHead(partyMember, false));
+        inventory.setItem(22, ItemHelper.createPlayerHead(partyMember));
         inventory.setItem(29, ProfileItems.KICK_PARTY_MEMBER_ITEM);
         player.openInventory(inventory);
         return inventory;

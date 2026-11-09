@@ -9,7 +9,7 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.items.TeamMenuItems;
 import com.wolfdrache.serverapi.reports.ReportService;
@@ -33,7 +33,7 @@ public class ModSupToolsGui implements Listener {
     private final Map<Player, Inventory> modSupInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§2Mod §aSupport §8Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§2Mod §aSupport §8Tools"));
         gui.setItem(11, TeamMenuItems.reportsItem);
         gui.setItem(22, NavItems.returnItem);
         modSupInventories.put(player, gui);

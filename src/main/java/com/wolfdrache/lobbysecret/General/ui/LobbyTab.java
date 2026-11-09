@@ -7,8 +7,8 @@ import java.time.format.DateTimeFormatter;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.LobbySecret;
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -33,14 +33,13 @@ public class LobbyTab {
         String date = now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 
-        Component header = MessageHelper.createComponent("§6§lPixelGames§7§l.§e§leu §8| §7§lSpieler §aonline§8: §f" + onlinePlayers + "§7/" +  maxPlayers + "\n");
-        Component footer = MessageHelper.createComponent("\n§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
+        Component header = Helper.createComponent("§6§lPixelGames§7§l.§e§leu §8| §7§lSpieler §aonline§8: §f" + onlinePlayers + "§7/" +  maxPlayers + "\n");
+        Component footer = Helper.createComponent("\n§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
             "\n§d§lDiscord§7§l: §7nutze §6/discord"
         );
 
         for (Player player : world.getPlayers()) {
             player.sendPlayerListHeaderAndFooter(header, footer);
-            player.playerListName(MessageHelper.createComponent("§7" + player.getName()));
             
             // Update ping on player's individual scoreboard
             Scoreboard playerScoreboard = player.getScoreboard();

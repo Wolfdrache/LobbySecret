@@ -25,11 +25,6 @@ public class RankHelper {
         RankHelper.luckPerms = luckPerms;
     }
 
-    public static String getRankPrefix(Player player) {
-        return luckPerms.getPlayerAdapter(Player.class).getUser(player)
-                .getCachedData().getMetaData().getPrefix().replace("&", "§");
-    }
-
     public static boolean hasRank(Player p, String rank) {
         User user = luckPerms.getPlayerAdapter(Player.class).getUser(p);
         return user.getInheritedGroups(luckPerms.getContextManager().getQueryOptions(p))
@@ -43,11 +38,5 @@ public class RankHelper {
             }
         }
         return "§7";
-    }
-
-    public static String getRank(Player player) {
-        String playerGroup = luckPerms.getUserManager().getUser(player.getUniqueId()).getPrimaryGroup();
-        String rankName = luckPerms.getGroupManager().getGroup(playerGroup).getDisplayName();
-        return rankName != null ? rankName.replace("&", "§") : playerGroup;
     }
 }

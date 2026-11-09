@@ -13,8 +13,8 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.items.TeamMenuItems;
 
@@ -31,7 +31,7 @@ public class TeamMenuGui implements Listener {
     }
 
     private void openPlayer(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§6§lTeam§8§l-§e§lMenü"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§6§lTeam§8§l-§e§lMenü"));
         gui.setItem(0, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
         gui.setItem(1, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));
         gui.setItem(2, ItemHelper.createFillerItem(Material.CYAN_STAINED_GLASS_PANE));

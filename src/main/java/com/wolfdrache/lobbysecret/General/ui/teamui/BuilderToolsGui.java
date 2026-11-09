@@ -11,7 +11,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 
-import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 
 public class BuilderToolsGui implements Listener {
@@ -28,7 +28,7 @@ public class BuilderToolsGui implements Listener {
     private final Map<Player, Inventory> builderInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, MessageHelper.createComponent("§eBuilder §8Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§eBuilder §8Tools"));
         gui.setItem(22, NavItems.returnItem);
         builderInventories.put(player, gui);
         player.openInventory(gui);
