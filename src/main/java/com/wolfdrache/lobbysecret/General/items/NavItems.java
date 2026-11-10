@@ -29,5 +29,5 @@ public class NavItems {
 
     public static final ItemStack TELEPORTER_ITEM = ItemHelper.createNavItem(Material.COMPASS, "§e§lTeleporter §7(Rechtsklick)", NavMode.TELEPORTER);
     public static final ItemStack TEAM_MENU_ITEM = ItemHelper.createNavItem(Material.TNT, "§6§lTeam§7§l-§e§lMenü §7(Rechtsklick)", NavMode.TEAM_MENU);
-    public static final ItemStack DISCORD_ITEM = ItemHelper.createNavHead("§5§lDiscord §7(Rechtsklick)", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTJjYTI3Y2FiODc3MjI4OTZkYzY2OGM3YjliNzZlNmZjM2UyZGNlNzcwNTgzYWRmYmUxNjJhZGM5NGU5ZDgyZCJ9fX0=", NavMode.DISCORD);
+    public static final ItemStack DISCORD_ITEM = ItemHelper.createNavHead("§5§lDiscord §7(Rechtsklick)", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzYyYTFiNDczYmEzYzI1ZTZlYjE0NThkZmM5NTM5MjFmNWQ5MTQ3OGFmOWQ2ZGRhMDdjMDMyZjkyOGMifX19", NavMode.DISCORD);
 }
