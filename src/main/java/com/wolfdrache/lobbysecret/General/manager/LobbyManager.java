@@ -54,6 +54,7 @@ public class LobbyManager {
     public void giveLobbyItems(Player player) {
         player.getInventory().clear();
         player.getInventory().setItem(0, NavItems.TELEPORTER_ITEM);
+        player.getInventory().setItem(2, NavItems.DISCORD_ITEM);
         player.getInventory().setItem(4, NavItems.PROFILE_ITEM(player));
         if (RankHelper.hasRank(player, "team")) {
             player.getInventory().setItem(8, NavItems.TEAM_MENU_ITEM);

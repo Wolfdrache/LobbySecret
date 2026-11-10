@@ -14,7 +14,9 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
 import com.wolfdrache.lobbysecret.General.ui.teamui.TeamMenuGui;
@@ -25,11 +27,13 @@ public class InteractionListener implements Listener {
     private final LobbyManager lobbyManager;
     private final TeleporterGui teleporterGui;
     private final LobbyGuiListener lobbyGuiListener;
+    private final FileManager fileManager;
 
-    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener) {
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, FileManager fileManager) {
         this.lobbyManager = lobbyManager;
         this.teleporterGui = teleporterGui;
         this.lobbyGuiListener = lobbyGuiListener;
+        this.fileManager = fileManager;
     }
 
     @EventHandler 
@@ -44,8 +48,11 @@ public class InteractionListener implements Listener {
             teleporterGui.open(player);
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
             lobbyGuiListener.openGui(LobbyInvType.PROFILE, player, 0);
-        } else if (ItemHelper.isNavItem(item, NavItems.NavMode.TEAM_MENU)) {
+        } else if (item.equals(NavItems.TEAM_MENU_ITEM)) {
             TeamMenuGui.open(player);
+        } else if (item.equals(NavItems.DISCORD_ITEM)) {
+            String discordLink = fileManager.getDiscordLink();
+            MessageHelper.sendDiscordLink(player, discordLink);
         }
     }
 

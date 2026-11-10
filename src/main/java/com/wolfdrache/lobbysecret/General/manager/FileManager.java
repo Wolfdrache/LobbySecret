@@ -304,4 +304,8 @@ public class FileManager {
             e.printStackTrace();
         }
     }
+
+    public String getDiscordLink() {
+        return YamlConfiguration.loadConfiguration(lobbyFile).getString("discord", "https://discord.gg/aQwCaXYTRQ");
+    }
 }

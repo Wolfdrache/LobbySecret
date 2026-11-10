@@ -1,6 +1,8 @@
 lobbySpawn: "-27.5 76 270.5 90 0"
 worldName: "world"
 
+discord: "https://discord.gg/aQwCaXYTRQ"
+
 bossBars:
   - text: "&bWelcome to the Lobby"
     color: "BLUE"

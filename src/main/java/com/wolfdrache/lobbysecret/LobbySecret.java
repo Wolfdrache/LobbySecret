@@ -154,11 +154,12 @@ public class LobbySecret extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard), this);
-        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener), this);
+        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, fileManager), this);
         
         gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
         gameService.registerPluginAlias(this, "Lobby");
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
+        getCommand("discord").setExecutor(new DiscordCommand(fileManager));
 
         tabTimer = new TabTimer(lobbyScoreBoard);
 

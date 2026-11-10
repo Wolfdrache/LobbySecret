@@ -243,6 +243,16 @@ public class ItemHelper {
         if (navMode == null) return true;
         return navValue.equals(navMode.name());
     }
+    
+    public static ItemStack createNavHead(String name, String texture, NavMode mode) {
+        ItemStack head = createTexturedHead(texture);
+        if (head.getItemMeta() instanceof SkullMeta meta) {
+            meta.displayName(Helper.createComponent(name));
+            meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, mode.name());
+            head.setItemMeta(meta);
+        }
+        return head;
+    }
 
     public static boolean isTeleporterItem(ItemStack clickedItem) {
         if (clickedItem == null || !clickedItem.hasItemMeta()) return false;

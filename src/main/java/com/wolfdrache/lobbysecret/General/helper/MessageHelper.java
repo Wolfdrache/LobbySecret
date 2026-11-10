@@ -8,8 +8,14 @@ import java.time.format.DateTimeFormatter;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
+import com.wolfdrache.helper.Helper;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+
 public class MessageHelper {
-    private static final String prefix = "§3§lLobby §7 >> §e";
+    private static final String prefix = "§3§lLobby §7» §e";
+    private static final String discordPrefix = "§5§lDiscord §7» §r";
 
     public static void sendMessage(Player player, String message) {
         player.sendMessage(prefix + message);
@@ -30,5 +36,13 @@ public class MessageHelper {
         );
         String formattedDate = loginDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
         return formattedDate;
+    }
+
+    public static void sendDiscordLink(Player player, String discordLink) {
+        player.sendMessage("§7Wir haben auch einen §eDiscord Server§7!");
+        Component message = Helper.createComponent(discordPrefix + "§7Klicke ")
+            .append(Helper.createComponent("§5§l§nhier").clickEvent(ClickEvent.openUrl(discordLink)))
+          .append(Helper.createComponent("§7, um dich zu verbinden!"));
+        player.sendMessage(message);
     }
 }

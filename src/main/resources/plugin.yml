@@ -14,6 +14,10 @@ commands:
     description: Teleports the player to the lobby.
     usage: /lobby
     aliases: [l]
+  discord:
+    description: Opens the Discord link.
+    usage: /discord
+    aliases: [dc]
 
 permissions:
   lobby.admin:
