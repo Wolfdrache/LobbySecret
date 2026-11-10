@@ -39,7 +39,7 @@ public class MessageHelper {
     }
 
     public static void sendDiscordLink(Player player, String discordLink) {
-        player.sendMessage("§7Wir haben auch einen §eDiscord Server§7!");
+        player.sendMessage(discordPrefix + "§7Wir haben auch einen §eDiscord Server§7!");
         Component message = Helper.createComponent(discordPrefix + "§7Klicke ")
             .append(Helper.createComponent("§5§l§nhier").clickEvent(ClickEvent.openUrl(discordLink)))
           .append(Helper.createComponent("§7, um dich zu verbinden!"));
