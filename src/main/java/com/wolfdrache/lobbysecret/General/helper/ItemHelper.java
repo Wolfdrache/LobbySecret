@@ -345,6 +345,7 @@ public class ItemHelper {
         if (meta != null) {
             meta.displayName(Helper.createComponent(mode.getDisplayName()));
             meta.getPersistentDataContainer().set(configurationKey, PersistentDataType.STRING, mode.getConfigurationKey().name());
+            item.setItemMeta(meta);
         }
         return item;
     }
