@@ -7,16 +7,7 @@ import net.luckperms.api.model.user.User;
 
 public class RankHelper {
     public static enum Rank {
-        ADMIN ("§4"),
-        MOD ("§2"),
-        SUP ("§a"),
-        DEV ("§9"),
-        BUILDER ("§e");
-
-        public final String rankColor;
-        Rank(String rankColor) {
-            this.rankColor = rankColor;
-        }
+        ADMIN, MOD, SUP, DEV, BUILDER
     }
 
     private static LuckPerms luckPerms;
@@ -29,14 +20,5 @@ public class RankHelper {
         User user = luckPerms.getPlayerAdapter(Player.class).getUser(p);
         return user.getInheritedGroups(luckPerms.getContextManager().getQueryOptions(p))
             .stream().anyMatch(group ->group.getName().equalsIgnoreCase(rank));
-    }
-
-    public static String getRankColor(Player p) {
-        for (Rank r : Rank.values()) {
-            if (hasRank(p, r.name())) {
-                return r.rankColor;
-            }
-        }
-        return "§7";
     }
 }

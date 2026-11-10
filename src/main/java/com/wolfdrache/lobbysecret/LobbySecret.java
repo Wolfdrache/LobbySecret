@@ -21,6 +21,7 @@ import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
+import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
 
@@ -40,6 +41,7 @@ public class LobbySecret extends JavaPlugin {
     private FriendsService friendsService;
     private ReportService reportService;
     private GameService gameService;
+    private ConfigurationService configurationService;
     private LuckPerms luckPerms;
 
     private FileManager fileManager;
@@ -100,6 +102,13 @@ public class LobbySecret extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+
+        configurationService = setupService(ConfigurationService.class);
+        if (configurationService == null) {
+            getLogger().severe("ConfigurationService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         luckPerms = LuckPermsProvider.get();
         RankHelper.setLuckPerms(luckPerms);
 
@@ -109,7 +118,7 @@ public class LobbySecret extends JavaPlugin {
 
         secretManager = new SecretManager(fileManager, coinManager);
 
-        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, coinManager);
+        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         teamMenuGui = new TeamMenuGui();

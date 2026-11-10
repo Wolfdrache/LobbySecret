@@ -5,6 +5,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 public class ProfileItems {
     public static final ItemStack SECRET_ITEM = ItemHelper.createProfItem(Material.TOTEM_OF_UNDYING, "§6Lobby Secrets");
@@ -22,4 +23,8 @@ public class ProfileItems {
     public static final ItemStack DENY_FRIEND_REQUEST_ITEM = ItemHelper.createProfItem(Material.RED_WOOL, "§cFreundschaftsanfrage ablehnen");
     public static final ItemStack ACCEPT_FRIEND_REQUEST_ITEM = ItemHelper.createProfItem(Material.GREEN_WOOL, "§aFreundschaftsanfrage annehmen");
     public static final ItemStack KICK_PARTY_MEMBER_ITEM = ItemHelper.createProfItem(Material.MAGMA_BLOCK, "§cParty-Mitglied kicken");
+
+    public static final ItemStack FRIEND_REQUEST_CONFIGURATION_ITEM = ItemHelper.createConfigurationIcon(Material.WRITABLE_BOOK, "§eFreundschaftsanfragen §7erhalten", ConfigurationKey.FRIEND);
+    public static final ItemStack MSG_CONFIGURATION_ITEM = ItemHelper.createConfigurationIcon(Material.NAME_TAG, "§3MSG§7-§bNachrichten §7erhalten", ConfigurationKey.MSG);
+    public static final ItemStack PARTY_CONFIGURATION_ITEM = ItemHelper.createConfigurationIcon(Material.CAKE, "§9Party§7-§9Einladungen §7erhalten", ConfigurationKey.PARTY);
 }

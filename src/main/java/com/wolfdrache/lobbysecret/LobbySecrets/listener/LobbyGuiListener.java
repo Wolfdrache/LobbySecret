@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 
@@ -32,6 +33,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.ProfileGui;
 import com.wolfdrache.party.api.PartyService;
 import com.wolfdrache.party.api.PartyUpdateEvent;
+import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 
 public class LobbyGuiListener implements Listener {
@@ -103,7 +105,7 @@ public class LobbyGuiListener implements Listener {
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, CoinManager coinManager) {
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, CoinManager coinManager) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
@@ -111,7 +113,7 @@ public class LobbyGuiListener implements Listener {
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
         this.profileGui = new ProfileGui(gameService, coinManager);
-        this.configurationGui = new ConfigurationGui();
+        this.configurationGui = new ConfigurationGui(configurationService);
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {
@@ -157,6 +159,9 @@ public class LobbyGuiListener implements Listener {
         } else if (clickedItem.equals(ProfileItems.PROFILE_ITEM(player))) {
             openGui(LobbyInvHelper.LobbyInvType.PROFILE, player, 0);
         } else if (clickedItem.equals(ProfileItems.CONFIGURATION_ITEM)) {
+            openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
+        } else if (ItemHelper.isConfigurationItem(clickedItem)) {
+            configurationGui.handleConfigurationClick(player, clickedItem);
             openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
         }
     }

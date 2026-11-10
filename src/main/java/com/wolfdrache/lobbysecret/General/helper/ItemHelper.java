@@ -21,6 +21,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
 import com.destroystokyo.paper.profile.PlayerProfile;
@@ -30,6 +31,8 @@ import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.serverapi.configuration.ConfigurationService;
+import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 import net.kyori.adventure.text.Component;
 
@@ -38,6 +41,7 @@ public class ItemHelper {
 
     private static final NamespacedKey navKey = new NamespacedKey("lobbysecret", "nav");
     private static final NamespacedKey teleportKey = new NamespacedKey("lobbysecret", "teleport");
+    private static final NamespacedKey configurationKey = new NamespacedKey("lobbysecret", "configuration");
 
     public static ItemStack createFillerItem(Material material) {
         ItemStack item = new ItemStack(material);
@@ -278,7 +282,7 @@ public class ItemHelper {
             List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> RankHelper.hasRank(p, "team")).toList());
             List<Component> lore = new ArrayList<>();
             for (Player onlinePlayer : onlinePlayers) {
-                lore.add(Helper.createComponent(RankHelper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
+                lore.add(Helper.createComponent(Helper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
             }
             meta.lore(lore);
             item.setItemMeta(meta);
@@ -333,5 +337,44 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public static ItemStack createConfigurationItem(ConfigurationService.Status mode) {
+        ItemStack item = new ItemStack(mode.getMaterial());
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(mode.getDisplayName()));
+            meta.getPersistentDataContainer().set(configurationKey, PersistentDataType.STRING, mode.getConfigurationKey().name());
+        }
+        return item;
+    }
+
+    public static ItemStack createConfigurationIcon(Material material, String displayName, ConfigurationKey configurationKey) {
+        ItemStack item = new ItemStack(material);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(displayName));
+            meta.getPersistentDataContainer().set(ItemHelper.configurationKey, PersistentDataType.STRING, configurationKey.name());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ConfigurationKey getConfigurationKey(ItemStack item) {
+        if (item.getItemMeta() != null) {
+            PersistentDataContainer container = item.getItemMeta().getPersistentDataContainer();
+            if (container.has(configurationKey, PersistentDataType.STRING)) {
+                return ConfigurationKey.valueOf(container.get(configurationKey, PersistentDataType.STRING));
+            }
+        }
+        return null;
+    }
+
+    public static boolean isConfigurationItem(ItemStack clickedItem) {
+        if (clickedItem == null || clickedItem.getItemMeta() == null) {
+            return false;
+        }
+        PersistentDataContainer container = clickedItem.getItemMeta().getPersistentDataContainer();
+        return container.has(configurationKey, PersistentDataType.STRING);
     }
 }
