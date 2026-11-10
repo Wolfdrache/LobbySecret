@@ -32,7 +32,7 @@ public class AdminToolsGui implements Listener {
     private final Map<Player, Inventory> adminInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§2Admin §8Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§4Admin §8Tools"));
         gui.setItem(11, TeamMenuItems.lobbyBuildItem);
         gui.setItem(22, NavItems.returnItem);
         adminInventories.put(player, gui);
