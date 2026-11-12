@@ -44,3 +44,37 @@ permissions:
     children:
       lobby.admin: true
       lobbysecret.secrethead: true
+  
+  team.team:
+    description: marks the player as part of a team.
+    default: false
+  team.mod:
+    description: marks the player as a team moderator.
+    default: false
+    children:
+      team.team: true
+  team.sup:
+    description: marks the player as a team supporter.
+    default: false
+    children:
+      team.team: true
+  team.dev:
+    description: marks the player as a team developer.
+    default: false
+    children:
+      team.team: true
+  team.builder:
+    description: marks the player as a team builder.
+    default: false
+    children:
+      team.team: true
+  team.admin:
+    description: marks the player as a team admin.
+    default: false
+    children:
+      team.mod: true
+      team.sup: true
+      team.dev: true
+      team.builder: true
+      team.team: true
+  
