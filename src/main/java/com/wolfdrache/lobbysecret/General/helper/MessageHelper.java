@@ -4,7 +4,9 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
+import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
@@ -17,6 +19,7 @@ import net.kyori.adventure.text.event.HoverEvent;
 public class MessageHelper {
     private static final String prefix = "§3§lLobby §7» §e";
     private static final String discordPrefix = "§5§lDiscord §7» §r";
+    private static final String teamPrefix = "§6§lTEAM §7» §r";
 
     public static void sendMessage(Player player, String message) {
         player.sendMessage(prefix + message);
@@ -47,5 +50,12 @@ public class MessageHelper {
                 .hoverEvent(HoverEvent.showText(Helper.createComponent("§fKlicke, um weitergeleitet\nzu werden!"))))
             .append(Helper.createComponent("§7, um dich zu verbinden!"));
         player.sendMessage(message);
+    }
+
+    public static void sendTeamMessage(Player player, String message) {
+        String fullMessage = teamPrefix + Helper.getPlayerRankName(player) + "§8: §r" + message;
+        for (Player teamMember : new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission("team.team")).toList())) {
+            teamMember.sendMessage(fullMessage);
+        }
     }
 }

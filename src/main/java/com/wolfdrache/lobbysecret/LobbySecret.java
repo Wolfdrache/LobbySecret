@@ -155,6 +155,9 @@ public class LobbySecret extends JavaPlugin {
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
         getCommand("discord").setExecutor(new DiscordCommand(fileManager));
 
+        getCommand("teamtool").setExecutor(new TeamToolCommand());
+        getCommand("teamchat").setExecutor(new TeamChatCommand());
+
         tabTimer = new TabTimer(lobbyScoreBoard);
 
         new LobbyBossBar(fileManager);

@@ -18,6 +18,15 @@ commands:
     description: Opens the Discord link.
     usage: /discord
     aliases: [dc]
+  teamtool:
+    description: Opens the team tool UI.
+    usage: /teamtool
+    permission: team.team
+  teamchat:
+    description: Opens the team chat UI.
+    usage: /teamchat
+    aliases: [tc]
+    permission: team.team
 
 permissions:
   lobby.admin:
