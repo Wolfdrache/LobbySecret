@@ -43,7 +43,7 @@ public class FriendsGui {
             Map<Integer, FriendData> friendsPage = new HashMap<>();
             for (int i = 0; i < friends.size(); i++) {
                 FriendData friendData = friends.get(i);
-                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createFriendHead(friendData));
+                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createFriendHead(friendData, true));
                 friendsPage.put(LobbyInvHelper.freeSlots.get(i), friendData);
             }
             friendsPages.put(player, friendsPage);
@@ -56,7 +56,7 @@ public class FriendsGui {
 
     public Inventory openFriendsMenu(Player player, FriendData friend, boolean canInvite, boolean areFriends) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.FRIENDS, player);
-        inventory.setItem(22, ItemHelper.createFriendHead(friend));
+        inventory.setItem(22, ItemHelper.createFriendHead(friend, areFriends));
         inventory.setItem(29, areFriends ? ProfileItems.REMOVE_FRIEND_ITEM : ProfileItems.DENY_FRIEND_REQUEST_ITEM);
         inventory.setItem(33, areFriends ? (canInvite ? ProfileItems.PARTY_INVITE_ITEM : ProfileItems.PARTY_INVITE_ITEM_Disabled) : ProfileItems.ACCEPT_FRIEND_REQUEST_ITEM);
         player.openInventory(inventory);
@@ -81,7 +81,7 @@ public class FriendsGui {
             Map<Integer, FriendData> friendsPage = new HashMap<>();
             for (int i = 0; i < friends.size(); i++) {
                 FriendData friendData = friends.get(i);
-                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createFriendHead(friendData));
+                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createFriendHead(friendData, false));
                 friendsPage.put(LobbyInvHelper.freeSlots.get(i), friendData);
             }
             friendsPages.put(player, friendsPage);

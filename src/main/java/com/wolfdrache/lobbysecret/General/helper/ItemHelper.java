@@ -119,13 +119,13 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createFriendHead(FriendData friendData) {
+    public static ItemStack createFriendHead(FriendData friendData, boolean areFriends) {
         ItemStack item = createPlayerHead(friendData.friend);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent(friendData.friend.isOnline() ? "§aOnline" : ("§cZuletzt online§8: §7" + MessageHelper.getLastOnline(friendData.friend))));
-            lore.add(Helper.createComponent("§7Befreundet seit: " + friendData.timeStamp));
+            lore.add(Helper.createComponent(areFriends ? "§7Befreundet seit: " + friendData.timeStamp : "§7Anfrage erhalten: " + friendData.timeStamp));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
