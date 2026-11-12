@@ -7,7 +7,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
@@ -20,7 +19,8 @@ public class LobbyInvHelper {
         PARTY ("§9Party", 11, Material.BLUE_STAINED_GLASS_PANE),
         SECRET ("§6Lobby-Secrets", 15, Material.ORANGE_STAINED_GLASS_PANE),
         PROFILE ("§5Dein Profil", 13, Material.PURPLE_STAINED_GLASS_PANE),
-        CONFIGURATION ("§3Einstellungen", 17, Material.CYAN_STAINED_GLASS_PANE);
+        CONFIGURATION ("§3Einstellungen", 17, Material.CYAN_STAINED_GLASS_PANE),
+        ACHIEVEMENTS ("§dErfolge", 14, Material.MAGENTA_STAINED_GLASS_PANE);
 
         public final String title;
         public final int slot;
@@ -40,8 +40,11 @@ public class LobbyInvHelper {
     );
 
     public static int calculateMaxPages(List<?> list) {
-        int maxPages = list.size() / freeSlots.size();
-        if (list.size() % freeSlots.size() == 0) {
+        return calculateMaxPages(list, freeSlots);
+    }
+    public static int calculateMaxPages(List<?> list, List<?> freeSlotsList) {
+        int maxPages = list.size() / freeSlotsList.size();
+        if (list.size() % freeSlotsList.size() == 0) {
             maxPages--;
         }
         return maxPages;
@@ -60,7 +63,7 @@ public class LobbyInvHelper {
         inventory.setItem(2, ProfileItems.PARTY_ITEM);
         inventory.setItem(3, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(4, ProfileItems.PROFILE_ITEM(player));
-        inventory.setItem(5, new ItemStack(Material.NETHER_STAR));
+        inventory.setItem(5, ProfileItems.ACHIEVEMENTS_ITEM);
         inventory.setItem(6, ProfileItems.SECRET_ITEM);
         inventory.setItem(7, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         inventory.setItem(8, ProfileItems.CONFIGURATION_ITEM);

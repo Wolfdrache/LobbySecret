@@ -15,6 +15,7 @@ public class ProfileItems {
         return ItemHelper.createProfItem(ItemHelper.createPlayerHead(player), "§5Dein Profil");
     }
     public static final ItemStack CONFIGURATION_ITEM = ItemHelper.createProfItem(Material.COMPARATOR, "§3Einstellungen");
+    public static final ItemStack ACHIEVEMENTS_ITEM = ItemHelper.createProfItem(Material.ENCHANTED_BOOK, "§dErfolge");
 
     public static final ItemStack PARTY_INVITE_ITEM = ItemHelper.createProfItem(Material.CAKE, "§9In Party einladen");
     public static final ItemStack PARTY_INVITE_ITEM_Disabled = ItemHelper.createProfItem(Material.BARRIER, "§cIn Party einladen");

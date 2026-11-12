@@ -31,6 +31,7 @@ import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.serverapi.achievements.AchievementCategory;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 import net.kyori.adventure.text.Component;
@@ -340,5 +341,20 @@ public class ItemHelper {
             }
         }
         return head;
+    }
+
+    public static ItemStack createAchievementCategoryItem(AchievementCategory category,
+            int amountDone, int size) {
+        ItemStack item = new ItemStack(category.getMaterial());
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(category.getDisplayName()));
+            List<Component> lore = new ArrayList<>();
+            lore.add(Helper.createComponent("§7Fortschritt§8:"));
+            lore.add(Helper.createComponent("§d" + amountDone + " §7von §d" + size));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 }

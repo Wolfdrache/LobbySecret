@@ -13,13 +13,13 @@ import com.wolfdrache.lobbysecret.General.timer.*;
 import com.wolfdrache.lobbysecret.General.ui.*;
 import com.wolfdrache.lobbysecret.General.ui.teamui.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
-import com.wolfdrache.lobbysecret.LobbySecrets.commands.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.listener.*;
 import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.party.api.PartyService;
+import com.wolfdrache.serverapi.achievements.AchievementService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
@@ -39,6 +39,7 @@ public class LobbySecret extends JavaPlugin {
     private ReportService reportService;
     private GameService gameService;
     private ConfigurationService configurationService;
+    private AchievementService achievementService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -106,13 +107,20 @@ public class LobbySecret extends JavaPlugin {
             return;
         }
 
+        achievementService = setupService(AchievementService.class);
+        if (achievementService == null) {
+            getLogger().severe("AchievementService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         fileManager = new FileManager(this);
         coinManager = new CoinManager(economy);
         lobbyScoreBoard = new LobbyScoreBoard(coinManager);
 
         secretManager = new SecretManager(fileManager, coinManager);
 
-        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager);
+        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager, achievementService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         teamMenuGui = new TeamMenuGui();
@@ -128,8 +136,6 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(devToolsGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
-
-        getCommand("lobbysecretui").setExecutor(new LobbySecretCommand(lobbyGuiListener));
 
         Location npcLocation = fileManager.getNpcLocation();
         NpcHelper.summonArmorStandNpc(npcLocation);

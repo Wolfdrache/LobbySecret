@@ -26,6 +26,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ProfileItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvType;
+import com.wolfdrache.lobbysecret.LobbySecrets.ui.AchievementsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.ConfigurationGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.FriendsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.LobbySecretGui;
@@ -33,6 +34,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.ProfileGui;
 import com.wolfdrache.party.api.PartyService;
 import com.wolfdrache.party.api.PartyUpdateEvent;
+import com.wolfdrache.serverapi.achievements.AchievementService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 
@@ -102,10 +104,11 @@ public class LobbyGuiListener implements Listener {
     private final PartyGui partyGui;
     private final ProfileGui profileGui;
     private final ConfigurationGui configurationGui;
+    private final AchievementsGui achievementsGui;
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, CoinManager coinManager) {
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, CoinManager coinManager, AchievementService achievementService) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
@@ -114,6 +117,7 @@ public class LobbyGuiListener implements Listener {
         this.partyGui = new PartyGui(partyService);
         this.profileGui = new ProfileGui(gameService, coinManager);
         this.configurationGui = new ConfigurationGui(configurationService);
+        this.achievementsGui = new AchievementsGui(achievementService);
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {
@@ -124,6 +128,7 @@ public class LobbyGuiListener implements Listener {
             case FRIEND_REQUESTS -> friendsGui.openFriendRequests(player, page);
             case PROFILE -> profileGui.open(player, page);
             case CONFIGURATION -> configurationGui.open(player);
+            case ACHIEVEMENTS -> achievementsGui.open(player, page);
         };
         playerDataMap.put(player, new GuiData(page, inventory, type));
     }
@@ -163,6 +168,8 @@ public class LobbyGuiListener implements Listener {
         } else if (ItemHelper.isConfigurationItem(clickedItem)) {
             configurationGui.handleConfigurationClick(player, clickedItem);
             openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
+        } else if (clickedItem.equals(ProfileItems.ACHIEVEMENTS_ITEM)) {
+            openGui(LobbyInvHelper.LobbyInvType.ACHIEVEMENTS, player, 0);
         }
     }
     
