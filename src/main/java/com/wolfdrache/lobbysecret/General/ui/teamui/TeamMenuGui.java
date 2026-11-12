@@ -15,7 +15,6 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.items.TeamMenuItems;
 
 public class TeamMenuGui implements Listener {
@@ -49,10 +48,10 @@ public class TeamMenuGui implements Listener {
         gui.setItem(15, ItemHelper.createTeamLeaderHead("Tino1132", "§2Mod§7/§aSup"));
         gui.setItem(5, ItemHelper.createTeamOnlineItem());
 
-        gui.setItem(17, (RankHelper.hasRank(player, RankHelper.Rank.ADMIN.name())) ? TeamMenuItems.AdminTools : TeamMenuItems.notAllowed);
-        gui.setItem(22, (RankHelper.hasRank(player, RankHelper.Rank.DEV.name())) ? TeamMenuItems.DevTools : TeamMenuItems.notAllowed);
-        gui.setItem(23, (RankHelper.hasRank(player, RankHelper.Rank.BUILDER.name())) ? TeamMenuItems.BuilderTools : TeamMenuItems.notAllowed);
-        gui.setItem(24, (RankHelper.hasRank(player, RankHelper.Rank.SUP.name()) || RankHelper.hasRank(player, RankHelper.Rank.MOD.name())) ? TeamMenuItems.SupModTools : TeamMenuItems.notAllowed);
+        gui.setItem(17, (player.hasPermission("team.admin")) ? TeamMenuItems.AdminTools : TeamMenuItems.notAllowed);
+        gui.setItem(22, (player.hasPermission("team.dev")) ? TeamMenuItems.DevTools : TeamMenuItems.notAllowed);
+        gui.setItem(23, (player.hasPermission("team.builder")) ? TeamMenuItems.BuilderTools : TeamMenuItems.notAllowed);
+        gui.setItem(24, (player.hasPermission("team.sup") || player.hasPermission("team.mod")) ? TeamMenuItems.SupModTools : TeamMenuItems.notAllowed);
         gui.setItem(26, TeamMenuItems.notAllowed);
 
         teamInventories.put(player, gui);

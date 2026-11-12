@@ -11,7 +11,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
-import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 
@@ -56,7 +55,7 @@ public class LobbyManager {
         player.getInventory().setItem(0, NavItems.TELEPORTER_ITEM);
         player.getInventory().setItem(2, NavItems.DISCORD_ITEM);
         player.getInventory().setItem(4, NavItems.PROFILE_ITEM(player));
-        if (RankHelper.hasRank(player, "team")) {
+        if (player.hasPermission("team.team")) {
             player.getInventory().setItem(8, NavItems.TEAM_MENU_ITEM);
         }
     }

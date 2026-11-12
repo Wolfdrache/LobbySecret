@@ -48,12 +48,10 @@ public class TeleporterGui implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
-        if (ItemHelper.isTeleporterItem(clickedItem)) {
-            Location teleport = ItemHelper.getTeleport(clickedItem);
-            if (teleport != null) {
-                player.teleport(teleport);
-                player.playSound(player.getLocation(), Sound.ENTITY_SHULKER_TELEPORT, 1.0f, 0.5f);
-            }
+        Location teleport = ItemHelper.getTeleport(clickedItem);
+        if (teleport != null) {
+            player.teleport(teleport);
+            player.playSound(player.getLocation(), Sound.ENTITY_SHULKER_TELEPORT, 1.0f, 0.5f);
         }
     }
 

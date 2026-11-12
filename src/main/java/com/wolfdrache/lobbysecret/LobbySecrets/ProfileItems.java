@@ -10,9 +10,9 @@ import com.wolfdrache.serverapi.configuration.ConfigurationService.Configuration
 public class ProfileItems {
     public static final ItemStack SECRET_ITEM = ItemHelper.createProfItem(Material.TOTEM_OF_UNDYING, "§6Lobby Secrets");
     public static final ItemStack PARTY_ITEM = ItemHelper.createProfItem(Material.CAKE, "§9Party");
-    public static final ItemStack FRIENDS_ITEM = ItemHelper.createProfNavHead("§aFreunde", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0=");
+    public static final ItemStack FRIENDS_ITEM = ItemHelper.createProfItem(ItemHelper.createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzZjYmFlNzI0NmNjMmM2ZTg4ODU4NzE5OGM3OTU5OTc5NjY2YjRmNWE0MDg4ZjI0ZTI2ZTA3NWYxNDBhZTZjMyJ9fX0="), "§aFreunde");
     public static ItemStack PROFILE_ITEM(OfflinePlayer player) {
-        return ItemHelper.createProfNavHead("§5Dein Profil", player);
+        return ItemHelper.createProfItem(ItemHelper.createPlayerHead(player), "§5Dein Profil");
     }
     public static final ItemStack CONFIGURATION_ITEM = ItemHelper.createProfItem(Material.COMPARATOR, "§3Einstellungen");
 

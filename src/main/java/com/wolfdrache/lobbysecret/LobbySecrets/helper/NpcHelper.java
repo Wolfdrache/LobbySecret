@@ -7,12 +7,15 @@ import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 
 public class NpcHelper {
+    public static final ItemStack SecretHead = ItemHelper.createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxNWY1MzdmZTdhZjZmNWFhNmViOThhZDY5MDJjMTNkMDVmYjM2YzE2YjMxMWVkODMyYjA5YjU5ODgyOCJ9fX0=");
+
     public static final String npcTag = "LobbySecretNPC";
 
     private static ArmorStand lastSummonedNpc;
@@ -76,12 +79,12 @@ public class NpcHelper {
         ));
 
         EntityEquipment equipment = armorStand.getEquipment();
-        equipment.setHelmet(ItemHelper.getSecretPresent());
+        equipment.setHelmet(SecretHead);
         equipment.setChestplate(ItemHelper.createLeatherArmor(Material.LEATHER_CHESTPLATE, Color.LIME));
         equipment.setLeggings(ItemHelper.createLeatherArmor(Material.LEATHER_LEGGINGS, Color.LIME));
         equipment.setBoots(ItemHelper.createLeatherArmor(Material.LEATHER_BOOTS, Color.LIME));
-        equipment.setItemInMainHand(ItemHelper.getSecretPresent());
-        equipment.setItemInOffHand(ItemHelper.getSecretPresent());
+        equipment.setItemInMainHand(SecretHead);
+        equipment.setItemInOffHand(SecretHead);
 
         armorStand.addScoreboardTag(npcTag);
         lastSummonedNpc = armorStand;

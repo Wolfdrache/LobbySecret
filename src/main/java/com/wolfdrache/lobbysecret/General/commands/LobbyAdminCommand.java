@@ -12,7 +12,6 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
@@ -110,7 +109,7 @@ public class LobbyAdminCommand implements TabExecutor {
                 player.sendMessage("You do not have permission to use this command.");
                 return true;
             }
-            player.getInventory().addItem(ItemHelper.getSecretPresent());
+            player.getInventory().addItem(NpcHelper.SecretHead);
             MessageHelper.sendMessage(player, "You have received the lobbysecret head.");
         }
         else {
@@ -123,8 +122,8 @@ public class LobbyAdminCommand implements TabExecutor {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
             return subCommands.stream()
-                    .filter(sub -> sub.toLowerCase().startsWith(args[0].toLowerCase()))
-                    .toList();
+                .filter(sub -> sub.toLowerCase().startsWith(args[0].toLowerCase()))
+                .toList();
         }
         
         if (args.length > 1 && args[0].equalsIgnoreCase("newsecret")) {
@@ -133,9 +132,6 @@ public class LobbyAdminCommand implements TabExecutor {
             }
             return completeNewsecretArgs(args, null);
         }
-        
-        // npcreload has no additional arguments
-        
         return List.of();
     }
     
@@ -143,60 +139,52 @@ public class LobbyAdminCommand implements TabExecutor {
         switch (args.length) {
             case 2: // SecretItemMode
                 return Arrays.stream(SecretItemMode.values())
-                        .map(Enum::name)
-                        .filter(mode -> mode.toLowerCase().startsWith(args[1].toLowerCase()))
-                        .toList();
-            
+                    .map(Enum::name)
+                    .filter(mode -> mode.toLowerCase().startsWith(args[1].toLowerCase()))
+                    .toList();
             case 3: // Depends on mode
                 if (args[1].equalsIgnoreCase("item")) {
                     return Arrays.stream(Material.values())
-                            .map(Material::name)
-                            .filter(mat -> mat.toLowerCase().startsWith(args[2].toLowerCase()))
-                            .limit(50) // Limit suggestions to avoid spam
-                            .toList();
+                        .map(Material::name)
+                        .filter(mat -> mat.toLowerCase().startsWith(args[2].toLowerCase()))
+                        .limit(50) // Limit suggestions to avoid spam
+                        .toList();
                 } else if (args[1].equalsIgnoreCase("player")) {
                     return List.of(Bukkit.getOfflinePlayers()).stream()
-                            .map(OfflinePlayer::getName)
-                            .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
-                            .toList();
+                        .map(OfflinePlayer::getName)
+                        .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
+                        .toList();
                 } else if (args[1].equalsIgnoreCase("custom")) {
                     return List.of("none");
                 }
                 break;
-            
             case 4: // Reward (numeric)
                 return List.of("<reward>", "100", "75", "150");
-            
             case 5: // Radius (numeric)
                 return List.of("<radius>", "1", "2", "3");
-            
             case 6: // signX (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
                     return List.of(String.valueOf(targetBlock.getBlockX()), "<signX>");
                 }
                 return List.of("<signX>");
-            
             case 7: // signY (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
                     return List.of(String.valueOf(targetBlock.getBlockY()), "<signY>");
                 }
                 return List.of("<signY>");
-            
             case 8: // signZ (numeric)
                 if (player != null) {
                     Location targetBlock = getTargetBlockLocation(player);
                     return List.of(String.valueOf(targetBlock.getBlockZ()), "<signZ>");
                 }
                 return List.of("<signZ>");
-            
             case 9: // Name (text)
                 if (args[8] == null || args[8].isEmpty()) {
                     return List.of(args[8], "<name>");
                 }
         }
-        
         return List.of();
     }
     
@@ -207,5 +195,4 @@ public class LobbyAdminCommand implements TabExecutor {
         }
         return player.getLocation();
     }
-    
 }

@@ -24,10 +24,10 @@ public class NavItems {
     public static final ItemStack returnItem = ItemHelper.createProfItem(Material.SPECTRAL_ARROW, "§cZurück");
 
     public static ItemStack PROFILE_ITEM (Player player) {
-        return ItemHelper.createNavHead("§a§lMein Profil §7(Rechtsklick)", player, NavMode.PROFILE);
+        return ItemHelper.createNavItem(ItemHelper.createPlayerHead(player),"§a§lMein Profil §7(Rechtsklick)", NavMode.PROFILE);
     }
 
-    public static final ItemStack TELEPORTER_ITEM = ItemHelper.createNavItem(Material.COMPASS, "§e§lTeleporter §7(Rechtsklick)", NavMode.TELEPORTER);
-    public static final ItemStack TEAM_MENU_ITEM = ItemHelper.createNavItem(Material.TNT, "§6§lTeam§7§l-§e§lMenü §7(Rechtsklick)", NavMode.TEAM_MENU);
-    public static final ItemStack DISCORD_ITEM = ItemHelper.createNavHead("§5§lDiscord §7(Rechtsklick)", "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzYyYTFiNDczYmEzYzI1ZTZlYjE0NThkZmM5NTM5MjFmNWQ5MTQ3OGFmOWQ2ZGRhMDdjMDMyZjkyOGMifX19", NavMode.DISCORD);
+    public static final ItemStack TELEPORTER_ITEM = ItemHelper.createNavItem(new ItemStack(Material.COMPASS), "§e§lTeleporter §7(Rechtsklick)", NavMode.TELEPORTER);
+    public static final ItemStack TEAM_MENU_ITEM = ItemHelper.createNavItem(new ItemStack(Material.TNT), "§6§lTeam§7§l-§e§lMenü §7(Rechtsklick)", NavMode.TEAM_MENU);
+    public static final ItemStack DISCORD_ITEM = ItemHelper.createNavItem(ItemHelper.createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzYyYTFiNDczYmEzYzI1ZTZlYjE0NThkZmM5NTM5MjFmNWQ5MTQ3OGFmOWQ2ZGRhMDdjMDMyZjkyOGMifX19"), "§5§lDiscord §7(Rechtsklick)", NavMode.DISCORD);
 }

@@ -39,11 +39,12 @@ public class PartyGui {
             int firstMember = page * LobbyInvHelper.freeSlots.size();
             int lastMember = Math.min(firstMember + LobbyInvHelper.freeSlots.size(), partyService.getPartyMembers(player).size());
             partyMembers = partyService.getPartyMembers(player).subList(firstMember, lastMember);
+            Player partyLeader = partyService.getPartyLeader(player);
             Map<Integer, Player> pageMap = new HashMap<>();
             for (int i = 0; i < partyMembers.size(); i++) {
                 Player partyMember = partyMembers.get(i);
                 int slot = LobbyInvHelper.freeSlots.get(i);
-                inventory.setItem(slot, ItemHelper.createPlayerHead(partyMember));
+                inventory.setItem(slot, ItemHelper.createPartyMemberHead(partyMember, partyMember.equals(partyLeader)));
                 pageMap.put(slot, partyMember);
             }
             partyPages.put(player, pageMap);

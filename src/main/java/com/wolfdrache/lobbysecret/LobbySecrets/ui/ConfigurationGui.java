@@ -22,11 +22,11 @@ public class ConfigurationGui {
         Status partyMode = configurationService.getPartyInviteStatus(player);
         Inventory gui = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.CONFIGURATION, player);
         gui.setItem(20, ProfileItems.MSG_CONFIGURATION_ITEM);
-        gui.setItem(29, ItemHelper.createConfigurationItem(msgMode));
+        gui.setItem(29, ItemHelper.createConfigurationIcon(msgMode.getMaterial(), msgMode.getDisplayName(), ConfigurationService.ConfigurationKey.MSG));
         gui.setItem(22, ProfileItems.FRIEND_REQUEST_CONFIGURATION_ITEM);
-        gui.setItem(31, ItemHelper.createConfigurationItem(friendRequestMode));
+        gui.setItem(31, ItemHelper.createConfigurationIcon(friendRequestMode.getMaterial(), friendRequestMode.getDisplayName(), ConfigurationService.ConfigurationKey.FRIEND));
         gui.setItem(24, ProfileItems.PARTY_CONFIGURATION_ITEM);
-        gui.setItem(33, ItemHelper.createConfigurationItem(partyMode));
+        gui.setItem(33, ItemHelper.createConfigurationIcon(partyMode.getMaterial(), partyMode.getDisplayName(), ConfigurationService.ConfigurationKey.PARTY));
         player.openInventory(gui);
         return gui;
     }

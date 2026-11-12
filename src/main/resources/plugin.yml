@@ -4,7 +4,7 @@ main: com.wolfdrache.lobbysecret.LobbySecret
 api-version: 1.19
 description: A LobbySecret plugin for Minecraft 1.19.3
 author: Wolfdrache
-depend: [Vault, Party, LuckPerms]
+depend: [Vault, Party]
 
 commands:
   lobbysecretui:

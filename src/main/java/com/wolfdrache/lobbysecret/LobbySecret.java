@@ -7,7 +7,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import com.wolfdrache.lobbysecret.Dancefloor.*;
 import com.wolfdrache.lobbysecret.General.commands.*;
-import com.wolfdrache.lobbysecret.General.helper.RankHelper;
 import com.wolfdrache.lobbysecret.General.listener.*;
 import com.wolfdrache.lobbysecret.General.manager.*;
 import com.wolfdrache.lobbysecret.General.timer.*;
@@ -25,8 +24,6 @@ import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
 
-import net.luckperms.api.LuckPerms;
-import net.luckperms.api.LuckPermsProvider;
 import net.milkbowl.vault.economy.Economy;
 
 public class LobbySecret extends JavaPlugin {
@@ -42,7 +39,6 @@ public class LobbySecret extends JavaPlugin {
     private ReportService reportService;
     private GameService gameService;
     private ConfigurationService configurationService;
-    private LuckPerms luckPerms;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -109,8 +105,6 @@ public class LobbySecret extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
-        luckPerms = LuckPermsProvider.get();
-        RankHelper.setLuckPerms(luckPerms);
 
         fileManager = new FileManager(this);
         coinManager = new CoinManager(economy);

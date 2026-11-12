@@ -31,7 +31,6 @@ import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
-import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 import net.kyori.adventure.text.Component;
@@ -153,12 +152,7 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack getSecretPresent() {
-        return createTexturedHead("eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTcxNWY1MzdmZTdhZjZmNWFhNmViOThhZDY5MDJjMTNkMDVmYjM2YzE2YjMxMWVkODMyYjA5YjU5ODgyOCJ9fX0=");
-    }
-
-    public static ItemStack createProfItem(Material material, String displayName) {
-        ItemStack item = new ItemStack(material);
+    public static ItemStack createProfItem(ItemStack item, String displayName) {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(Helper.createComponent(displayName));
@@ -167,18 +161,11 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createProfNavHead(String name, String texture) {
-        ItemStack item = createTexturedHead(texture);
-        ItemMeta meta = item.getItemMeta();
-        if (meta != null) {
-            meta.displayName(Helper.createComponent(name));
-            item.setItemMeta(meta);
-        }
-        return item;
+    public static ItemStack createProfItem(Material material, String displayName) {
+        return createProfItem(new ItemStack(material), displayName);
     }
 
-    public static ItemStack createNavItem(Material material, String displayName, NavMode navMode) {
-        ItemStack item = new ItemStack(material);
+    public static ItemStack createNavItem(ItemStack item, String displayName, NavMode navMode) {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(Helper.createComponent(displayName));
@@ -225,15 +212,6 @@ public class ItemHelper {
         return meta;
     }
 
-    public static ItemStack createNavHead(String name, Player player, NavMode navMode) {
-        ItemStack head = createNavItem(Material.PLAYER_HEAD, name, navMode);
-        if (head.getItemMeta() instanceof SkullMeta meta) {
-            meta.setOwningPlayer(player);
-            head.setItemMeta(meta);
-        }
-        return head;
-    }
-
     public static boolean isNavItem(ItemStack item, @Nullable NavMode navMode) {
         if (item == null || !item.hasItemMeta()) return false;
         ItemMeta meta = item.getItemMeta();
@@ -243,26 +221,8 @@ public class ItemHelper {
         if (navMode == null) return true;
         return navValue.equals(navMode.name());
     }
-    
-    public static ItemStack createNavHead(String name, String texture, NavMode mode) {
-        ItemStack head = createTexturedHead(texture);
-        if (head.getItemMeta() instanceof SkullMeta meta) {
-            meta.displayName(Helper.createComponent(name));
-            meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, mode.name());
-            head.setItemMeta(meta);
-        }
-        return head;
-    }
-
-    public static boolean isTeleporterItem(ItemStack clickedItem) {
-        if (clickedItem == null || !clickedItem.hasItemMeta()) return false;
-        ItemMeta meta = clickedItem.getItemMeta();
-        if (meta == null) return false;
-        return meta.getPersistentDataContainer().has(teleportKey, PersistentDataType.STRING);
-    }
 
     public static Location getTeleport(ItemStack clickedItem) {
-        if (!isTeleporterItem(clickedItem)) return null;
         ItemMeta meta = clickedItem.getItemMeta();
         if (meta == null) return null;
         String teleportValue = meta.getPersistentDataContainer().get(teleportKey, PersistentDataType.STRING);
@@ -289,7 +249,7 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(Helper.createComponent("§7Teammitglieder online:"));
-            List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> RankHelper.hasRank(p, "team")).toList());
+            List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission("team.team")).toList());
             List<Component> lore = new ArrayList<>();
             for (Player onlinePlayer : onlinePlayers) {
                 lore.add(Helper.createComponent(Helper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
@@ -298,16 +258,6 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
-    }
-
-    public static ItemStack createProfNavHead(String name, OfflinePlayer player) {
-        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
-        if (head.getItemMeta() instanceof SkullMeta meta) {
-            meta.setOwningPlayer(player);
-            meta.displayName(Helper.createComponent(name));
-            head.setItemMeta(meta);
-        }
-        return head;
     }
 
     public static ItemStack createCoinItem(Player player, int coins) {
@@ -349,17 +299,6 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createConfigurationItem(ConfigurationService.Status mode) {
-        ItemStack item = new ItemStack(mode.getMaterial());
-        ItemMeta meta = item.getItemMeta();
-        if (meta != null) {
-            meta.displayName(Helper.createComponent(mode.getDisplayName()));
-            meta.getPersistentDataContainer().set(configurationKey, PersistentDataType.STRING, mode.getConfigurationKey().name());
-            item.setItemMeta(meta);
-        }
-        return item;
-    }
-
     public static ItemStack createConfigurationIcon(Material material, String displayName, ConfigurationKey configurationKey) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
@@ -387,5 +326,19 @@ public class ItemHelper {
         }
         PersistentDataContainer container = clickedItem.getItemMeta().getPersistentDataContainer();
         return container.has(configurationKey, PersistentDataType.STRING);
+    }
+
+    public static ItemStack createPartyMemberHead(Player partyMember, boolean isLeader) {
+        ItemStack head = createPlayerHead(partyMember);
+        if (isLeader) {
+            ItemMeta meta = head.getItemMeta();
+            if (meta != null) {
+                List<Component> lore = new ArrayList<>();
+                lore.add(Helper.createComponent("§aParty Leader"));
+                meta.lore(lore);
+                head.setItemMeta(meta);
+            }
+        }
+        return head;
     }
 }
