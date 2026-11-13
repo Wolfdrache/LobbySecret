@@ -372,6 +372,7 @@ public class ItemHelper {
             lore.add(Helper.createComponent("§7Status§8:"));
             if (completed) {
                 lore.add(Helper.createComponent("§aAbgeschlossen"));
+                lore.add(Helper.createComponent("§7Belohnung§8: §6" + achievement.getReward() + " Coins"));
             } else {
                 AchievementProgress progress = category.getProgress(player);
                 int allNeeded = 0;
@@ -388,9 +389,10 @@ public class ItemHelper {
                     progressBar += MessageHelper.percentageBar(percentage, 10);
                     lore.add(Helper.createComponent(progressBar));
                 }
+                lore.add(Helper.createComponent(""));
                 lore.add(Helper.createComponent("§7Gesamtfortschritt§8:"));
                 int percentage = MessageHelper.getPercentage(allProgress, allNeeded);
-                String overallProgressBar = MessageHelper.percentageBar(percentage, 10);
+                String overallProgressBar = MessageHelper.percentageBar(percentage, 20);
                 lore.add(Helper.createComponent(overallProgressBar));
                 lore.add(Helper.createComponent("§d" + percentage + "%"));
             }
