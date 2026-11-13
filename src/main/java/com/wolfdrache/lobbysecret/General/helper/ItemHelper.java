@@ -4,7 +4,6 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -33,6 +32,7 @@ import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.serverapi.achievements.*;
+import com.wolfdrache.serverapi.achievements.Achievement.IAchievementType;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 import net.kyori.adventure.text.Component;
@@ -359,8 +359,8 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createAchievementItem(Achievement achievement, Player player) {
-        boolean completed = achievement.isCompleted(player);
+    public static ItemStack createAchievementItem(AchievementCategory category,Achievement achievement, Player player) {
+        boolean completed = category.isCompleted(player, achievement);
         ItemStack item = new ItemStack(completed? achievement.getMaterial() : Material.GRAY_DYE);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -373,15 +373,10 @@ public class ItemHelper {
             if (completed) {
                 lore.add(Helper.createComponent("§aAbgeschlossen"));
             } else {
-                Map<OfflinePlayer, Map<Achievement.IAchievementType, AchievementProgress>> progress = achievement.getProgress();
-                Map<Achievement.IAchievementType, AchievementProgress> playerProgress = progress.get(player);
-                if (playerProgress != null) {
-                    for (Map.Entry<Achievement.IAchievementType, AchievementProgress> entry : playerProgress.entrySet()) {
-                        Achievement.IAchievementType type = entry.getKey();
-                        AchievementProgress achievementProgress = entry.getValue();
-                        boolean achieved = achievementProgress.isCompleted();
-                        lore.add(Helper.createComponent((achieved? "§a" : "§c") + achievementProgress.getProgress() + "§8/§7" + achievement.getMaxProgress(type)));
-                    }
+                AchievementProgress progress = category.getProgress(player);
+                for (IAchievementType type : achievement.getTypes()) {
+                    boolean achieved = achievement.getMaxProgress(type) <= progress.getProgress(type);
+                    lore.add(Helper.createComponent((achieved ? "§a" : "§c") + progress.getProgress(type) + "§8/§7" + achievement.getMaxProgress(type)));
                 }
             }
             meta.lore(lore);

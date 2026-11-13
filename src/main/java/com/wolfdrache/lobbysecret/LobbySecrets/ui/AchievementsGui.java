@@ -70,7 +70,7 @@ public class AchievementsGui {
             achievements = achievementsService.getAchievements(category).subList(firstAchievement, lastAchievement);
             for (int i = 0; i < achievements.size(); i++) {
                 Achievement achievement = achievements.get(i);
-                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createAchievementItem(achievement, player));
+                inventory.setItem(LobbyInvHelper.freeSlots.get(i), ItemHelper.createAchievementItem(category, achievement, player));
             }
         } else {
             inventory.setItem(31, ItemHelper.createProfItem(Material.BARRIER, "§cEs gibt keine Erfolge"));
