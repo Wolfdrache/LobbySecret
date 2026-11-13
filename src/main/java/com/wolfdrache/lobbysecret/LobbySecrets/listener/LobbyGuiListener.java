@@ -34,6 +34,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ui.PartyGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.ui.ProfileGui;
 import com.wolfdrache.party.api.PartyService;
 import com.wolfdrache.party.api.PartyUpdateEvent;
+import com.wolfdrache.serverapi.achievements.AchievementCategory;
 import com.wolfdrache.serverapi.achievements.AchievementService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
@@ -45,12 +46,12 @@ public class LobbyGuiListener implements Listener {
     private static class GuiData implements Data {
         public int page;
         private Inventory inventory;
+        public LobbyInvHelper.LobbyInvType type;
 
         @Override
         public Inventory getInventory() {
             return inventory;
         }
-        public LobbyInvHelper.LobbyInvType type;
         public GuiData(int page, Inventory inventory, LobbyInvHelper.LobbyInvType type) {
             this.page = page;
             this.inventory = inventory;
@@ -79,6 +80,22 @@ public class LobbyGuiListener implements Listener {
         public PartyMenuData(OfflinePlayer partyMember, Inventory inventory) {
             this.partyMember = partyMember;
             this.inventory = inventory;
+        }
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
+    }
+    private static class AchievementsMenuData implements Data {
+        public AchievementCategory category;
+        private Inventory inventory;
+        public int page;
+
+        public AchievementsMenuData(AchievementCategory category, Inventory inventory, int page) {
+            this.category = category;
+            this.inventory = inventory;
+            this.page = page;
         }
 
         @Override
@@ -183,6 +200,49 @@ public class LobbyGuiListener implements Listener {
     }
 
     @EventHandler 
+    public void onAchievementCategoryClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        if (!playerDataMap.containsKey(player)) return;
+        Data data = playerDataMap.get(player);
+        if (!(data instanceof GuiData guiData)) return;
+        if (!event.getView().getTopInventory().equals(guiData.inventory)) return;
+        if (guiData.type != LobbyInvHelper.LobbyInvType.ACHIEVEMENTS) return;
+        event.setCancelled(true);
+        int slot = event.getSlot();
+        if (!event.getInventory().equals(guiData.inventory)) return;
+
+        Map<Integer, AchievementCategory> categoryPage = achievementsGui.playerCategoryMap.get(player);
+        if (categoryPage == null) return;
+        AchievementCategory category = categoryPage.get(slot);
+        if (category == null) return;
+        Inventory inventory = achievementsGui.openCategoryMenu(player, category, 0);
+        playerDataMap.put(player, new AchievementsMenuData(category, inventory, 0));
+        achievementsGui.playerCategoryMap.remove(player);
+    }
+    @EventHandler 
+    public void onAchievementsMenuClick(InventoryClickEvent event) {
+        Player player = (Player) event.getWhoClicked();
+        if (!playerDataMap.containsKey(player)) return;
+        Data data = playerDataMap.get(player);
+        if (!(data instanceof AchievementsMenuData achievementsMenuData)) return;
+        if (!event.getView().getTopInventory().equals(achievementsMenuData.getInventory())) return;
+        event.setCancelled(true);
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null) return;
+        if (clickedItem.equals(NavItems.PREVIOUS_ARROW)) {
+            int currentPage = achievementsMenuData.page;
+            if (currentPage > 0) {
+                Inventory inventory = achievementsGui.openCategoryMenu(player, achievementsMenuData.category, currentPage - 1);
+                playerDataMap.put(player, new AchievementsMenuData(achievementsMenuData.category, inventory, currentPage - 1));
+            }
+        } else if (clickedItem.equals(NavItems.NEXT_ARROW)) {
+            int currentPage = achievementsMenuData.page;
+            Inventory inventory = achievementsGui.openCategoryMenu(player, achievementsMenuData.category, currentPage + 1);
+            playerDataMap.put(player, new AchievementsMenuData(achievementsMenuData.category, inventory, currentPage + 1));
+        }
+    }
+
+    @EventHandler 
     public void onFriendClick(InventoryClickEvent event) {
         Player player = (Player) event.getWhoClicked();
         if (!playerDataMap.containsKey(player)) return;
@@ -201,6 +261,7 @@ public class LobbyGuiListener implements Listener {
         boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
         Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS);
         playerDataMap.put(player, new FriendsMenuData(friend, inventory, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS));
+        friendsGui.friendsPages.remove(player);
     }
 
     @EventHandler 
@@ -255,6 +316,7 @@ public class LobbyGuiListener implements Listener {
         if (partyMember == null) return;
         Inventory inventory = partyGui.openPartyMemberMenu(player, partyMember);
         playerDataMap.put(player, new PartyMenuData(partyMember, inventory));
+        partyGui.partyPages.remove(player);
     }
 
     @EventHandler 

@@ -31,6 +31,7 @@ import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
+import com.wolfdrache.serverapi.achievements.Achievement;
 import com.wolfdrache.serverapi.achievements.AchievementCategory;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
@@ -352,6 +353,23 @@ public class ItemHelper {
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent("§7Fortschritt§8:"));
             lore.add(Helper.createComponent("§d" + amountDone + " §7von §d" + size));
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static ItemStack createAchievementItem(Achievement achievement, Player player) {
+        boolean completed = achievement.isCompleted(player);
+        ItemStack item = new ItemStack(completed? achievement.getMaterial() : Material.GRAY_DYE);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(achievement.getName()));
+            List<Component> lore = new ArrayList<>();
+            lore.add(Helper.createComponent("§7Beschreibung§8:"));
+            lore.add(Helper.createComponent("§d" + achievement.getDescription()));
+            lore.add(Helper.createComponent("§7Status§8:"));
+            lore.add(Helper.createComponent(completed ? "§aAbgeschlossen" : ("§c" + achievement.getCurrentProgress(player) + "§8/§7" + achievement.getMaxProgress())));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
