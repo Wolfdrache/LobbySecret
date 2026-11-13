@@ -374,10 +374,25 @@ public class ItemHelper {
                 lore.add(Helper.createComponent("§aAbgeschlossen"));
             } else {
                 AchievementProgress progress = category.getProgress(player);
+                int allNeeded = 0;
+                int allProgress = 0;
                 for (IAchievementType type : achievement.getTypes()) {
                     boolean achieved = achievement.getMaxProgress(type) <= progress.getProgress(type);
-                    lore.add(Helper.createComponent((achieved ? "§a" : "§c") + progress.getProgress(type) + "§8/§7" + achievement.getMaxProgress(type)));
+                    int needed = achievement.getMaxProgress(type);
+                    int progressValue = Math.min(progress.getProgress(type), needed);
+                    allNeeded += needed;
+                    allProgress += progressValue;
+                    String progressBar = achieved ? "§a" : "§c";
+                    progressBar += progressValue + "§8/§7" + needed + " ";
+                    int percentage = MessageHelper.getPercentage(progressValue, needed);
+                    progressBar += MessageHelper.percentageBar(percentage, 10);
+                    lore.add(Helper.createComponent(progressBar));
                 }
+                lore.add(Helper.createComponent("§7Gesamtfortschritt§8:"));
+                int percentage = MessageHelper.getPercentage(allProgress, allNeeded);
+                String overallProgressBar = MessageHelper.percentageBar(percentage, 10);
+                lore.add(Helper.createComponent(overallProgressBar));
+                lore.add(Helper.createComponent("§d" + percentage + "%"));
             }
             meta.lore(lore);
             item.setItemMeta(meta);

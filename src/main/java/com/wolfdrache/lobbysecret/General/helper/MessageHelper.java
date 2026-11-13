@@ -58,4 +58,23 @@ public class MessageHelper {
             teamMember.sendMessage(fullMessage);
         }
     }
+
+    public static String percentageBar(int percentage, int sections) {
+        StringBuilder bar = new StringBuilder();
+        for (int i = 0; i < sections; i++) {
+            if (i < percentage/(100/sections)) {
+                bar.append("§a■");
+            } else {
+                bar.append("§7■");
+            }
+        }
+        return bar.toString();
+    }
+
+    public static int getPercentage(int allProgress, int allNeeded) {
+        if (allNeeded == 0) {
+            return 0;
+        }
+        return (int) Math.round((double) allProgress / allNeeded * 100);
+    }
 }
