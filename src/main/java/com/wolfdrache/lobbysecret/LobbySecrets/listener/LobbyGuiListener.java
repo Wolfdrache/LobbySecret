@@ -258,7 +258,7 @@ public class LobbyGuiListener implements Listener {
         if (friendsPage == null) return;
         FriendData friend = friendsPage.get(slot);
         if (friend == null) return;
-        boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
+        boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player)) && !partyService.areSameParty(player, friend.friend.getPlayer());
         Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS);
         playerDataMap.put(player, new FriendsMenuData(friend, inventory, guiData.type == LobbyInvHelper.LobbyInvType.FRIENDS));
         friendsGui.friendsPages.remove(player);
@@ -358,7 +358,7 @@ public class LobbyGuiListener implements Listener {
                             event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_OFFLINE) {
                                 FriendData friend = friendsMenuData.friend;
                                 Bukkit.getScheduler().runTaskLater(LobbySecret.getInstance(), () -> {
-                                    boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player));
+                                    boolean canInvite = friend.friend.isOnline() && (partyService.isInParty(player) == partyService.isPartyLeader(player)) && !partyService.areSameParty(player, friend.friend.getPlayer());
                                     Inventory inventory = friendsGui.openFriendsMenu(player, friend, canInvite, true);
                                     playerDataMap.put(player, new FriendsMenuData(friend, inventory, true));
                                 }, 1L);
