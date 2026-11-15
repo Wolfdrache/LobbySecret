@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.LobbySecrets;
 
+import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
@@ -49,11 +50,10 @@ public class LobbySecretListener implements Listener {
     }
     
     @EventHandler 
-    public void onArmorStandInteract(PlayerArmorStandManipulateEvent event) {
-        ArmorStand armorStand = event.getRightClicked();
+    public void onArmorStandInteract(PlayerInteractAtEntityEvent event) {
+        if (!(event.getRightClicked() instanceof ArmorStand armorStand)) return;
         if (!armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
         event.setCancelled(true);
-
         Bukkit.getScheduler().runTaskLater(plugin, () -> lobbySecretGui.open(event.getPlayer(), 0), 1L);
     }
 }
