@@ -5,6 +5,7 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Statistic;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -176,7 +177,7 @@ public class LobbyProtectionListener implements Listener {
         lobbyManager.giveLobbyItems(player);
         player.setScoreboard(Bukkit.getScoreboardManager().getMainScoreboard());
         player.setLevel(0);
-        player.setExp(1);
+        player.setExp(1.0f);
         LobbyBossBar.showCurrentBossBar(player);
     }
 
@@ -191,6 +192,8 @@ public class LobbyProtectionListener implements Listener {
 
     @EventHandler
     public void onMobSpawn(CreatureSpawnEvent event) {
+        if (event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.CUSTOM) return;
+        if (event.getEntityType() == EntityType.ARMOR_STAND) return;
         event.setCancelled(true);
     }
 }
