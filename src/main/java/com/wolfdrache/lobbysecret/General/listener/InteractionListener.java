@@ -53,6 +53,15 @@ public class InteractionListener implements Listener {
         } else if (item.equals(NavItems.DISCORD_ITEM)) {
             String discordLink = fileManager.getDiscordLink();
             MessageHelper.sendDiscordLink(player, discordLink);
+        } else if (item.equals(NavItems.LOBBY_SETTINGS_ITEM)) {
+            MessageHelper.sendMessage(player, "§cLobby Einstellungen noch nicht implementiert.");
+            lobbyGuiListener.openGui(LobbyInvType.CONFIGURATION, player, 0);
+        } else if (item.equals(NavItems.GADGETS_ITEM)) {
+            MessageHelper.sendMessage(player, "§cGadgets noch nicht implementiert.");
+        } else if (item.equals(NavItems.NICK_ITEM(player))) {
+            MessageHelper.sendMessage(player, "§cNick noch nicht implementiert.");
+        } else if (item.equals(NavItems.MUSIC_ITEM)) {
+            MessageHelper.sendMessage(player, "§cMusik noch nicht implementiert.");
         }
     }
 

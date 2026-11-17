@@ -12,6 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import java.util.function.Function;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 
 public class LobbyManager {
@@ -19,6 +20,33 @@ public class LobbyManager {
 
     private final Set<Player> buildModePlayers = new HashSet<>();
     private final Map<Integer, ItemStack> teleporterItems = new HashMap<>();
+
+    private final Map<Integer, Function<Player, ItemStack>> teamHotbar = Map.of(
+        0, player -> NavItems.TELEPORTER_ITEM,
+        1, player -> NavItems.MUSIC_ITEM,
+        3, player -> NavItems.NICK_ITEM(player),
+        4, player -> NavItems.TEAM_MENU_ITEM,
+        5, player -> NavItems.GADGETS_ITEM,
+        7, player -> NavItems.PROFILE_ITEM(player),
+        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+    );
+    private final Map<Integer, Function<Player, ItemStack>> defaultHotbar = Map.of(
+        0, player -> NavItems.TELEPORTER_ITEM,
+        1, player -> NavItems.DISCORD_ITEM,
+        3, player -> NavItems.MUSIC_ITEM,
+        5, player -> NavItems.GADGETS_ITEM,
+        7, player -> NavItems.PROFILE_ITEM(player),
+        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+    );
+    private final Map<Integer, Function<Player, ItemStack>> vipHotbar = Map.of(
+        0, player -> NavItems.TELEPORTER_ITEM,
+        1, player -> NavItems.DISCORD_ITEM,
+        3, player -> NavItems.NICK_ITEM(player),
+        4, player -> NavItems.MUSIC_ITEM,
+        5, player -> NavItems.GADGETS_ITEM,
+        7, player -> NavItems.PROFILE_ITEM(player),
+        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+    );
 
     public LobbyManager(FileManager fileManager) {
         this.fileManager = fileManager;
@@ -52,11 +80,18 @@ public class LobbyManager {
 
     public void giveLobbyItems(Player player) {
         player.getInventory().clear();
-        player.getInventory().setItem(0, NavItems.TELEPORTER_ITEM);
-        player.getInventory().setItem(2, NavItems.DISCORD_ITEM);
-        player.getInventory().setItem(4, NavItems.PROFILE_ITEM(player));
         if (player.hasPermission("team.team")) {
-            player.getInventory().setItem(8, NavItems.TEAM_MENU_ITEM);
+            for (Map.Entry<Integer, Function<Player, ItemStack>> entry : teamHotbar.entrySet()) {
+                player.getInventory().setItem(entry.getKey(), entry.getValue().apply(player));
+            }
+        } else if (player.hasPermission("team.vip")) {
+            for (Map.Entry<Integer, Function<Player, ItemStack>> entry : vipHotbar.entrySet()) {
+                player.getInventory().setItem(entry.getKey(), entry.getValue().apply(player));
+            }
+        } else {
+            for (Map.Entry<Integer, Function<Player, ItemStack>> entry : defaultHotbar.entrySet()) {
+                player.getInventory().setItem(entry.getKey(), entry.getValue().apply(player));
+            }
         }
     }
 
