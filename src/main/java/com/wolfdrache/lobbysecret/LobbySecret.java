@@ -165,6 +165,7 @@ public class LobbySecret extends JavaPlugin {
         tabTimer = new TabTimer(lobbyTab, lobbyScoreBoard);
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
+        getServer().getPluginManager().registerEvents(lobbyConfigGui, this);
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, fileManager), this);
         
