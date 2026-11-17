@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.General.helper;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -253,6 +254,16 @@ public class ItemHelper {
             meta.displayName(Helper.createComponent("§7Teammitglieder online:"));
             List<Player> onlinePlayers = new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission("team.team")).toList());
             List<Component> lore = new ArrayList<>();
+            onlinePlayers.sort(
+                Comparator.comparingInt((Player player) -> {
+                    if (player.hasPermission("team.admin")) return 0;
+                    else if (player.hasPermission("team.mod")) return 1;
+                    else if (player.hasPermission("team.sup")) return 2;
+                    else if (player.hasPermission("team.dev")) return 3;
+                    else if (player.hasPermission("team.builder")) return 4;
+                    return 5;
+                }).thenComparing(Player::getName)
+            );
             for (Player onlinePlayer : onlinePlayers) {
                 lore.add(Helper.createComponent(Helper.getRankColor(onlinePlayer) + onlinePlayer.getName()));
             }
