@@ -106,7 +106,7 @@ public class LobbyManager {
         player.setGameMode(GameMode.ADVENTURE);
         giveLobbyItems(player);
         player.setLevel(0);
-        player.setExp(1);
+        player.setExp(1.0f);
     }
 
     public Map<Integer, ItemStack> getTeleporterItems() {
