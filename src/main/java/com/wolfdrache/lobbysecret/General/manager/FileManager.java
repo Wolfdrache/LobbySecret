@@ -6,11 +6,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Statistic;
 import org.bukkit.World;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -37,6 +40,7 @@ public class FileManager {
     private final File minecartRoadsFile;
     private final File danceFloorsFile;
     private final File lobbyFile;
+    private final File playerTimesFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
@@ -45,6 +49,7 @@ public class FileManager {
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
         this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
+        this.playerTimesFile = new File(plugin.getDataFolder(), "playerTimes.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -307,5 +312,22 @@ public class FileManager {
 
     public String getDiscordLink() {
         return YamlConfiguration.loadConfiguration(lobbyFile).getString("discord", "https://discord.gg/aQwCaXYTRQ");
+    }
+
+    public int getPlayTime(OfflinePlayer player) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerTimesFile);
+        UUID uuid = player.getUniqueId();
+        return config.getInt(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
+    }
+
+    public void savePlayTime(OfflinePlayer player) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerTimesFile);
+        UUID uuid = player.getUniqueId();
+        config.set(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
+        try {
+            config.save(playerTimesFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

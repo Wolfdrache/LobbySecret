@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.listener;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Statistic;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -67,6 +68,8 @@ public class LobbyProtectionListener implements Listener {
         LobbyBossBar.showCurrentBossBar(player);
         player.setMaximumAir(300);
         player.setRemainingAir(player.getMaximumAir());
+        int playTime = fileManager.getPlayTime(player);
+        player.setStatistic(Statistic.PLAY_ONE_MINUTE, playTime);
     }
 
     @EventHandler 
@@ -77,6 +80,7 @@ public class LobbyProtectionListener implements Listener {
             lobbyManager.toggleBuildMode(player);
         }
         LobbyBossBar.hideCurrentBossBar(player);
+        fileManager.savePlayTime(player);
     }
 
     @EventHandler 
@@ -183,5 +187,10 @@ public class LobbyProtectionListener implements Listener {
         event.getRecipients().removeIf(recipient ->
             !recipient.getWorld().equals(sender.getWorld())
         );
+    }
+
+    @EventHandler
+    public void onMobSpawn(CreatureSpawnEvent event) {
+        event.setCancelled(true);
     }
 }
