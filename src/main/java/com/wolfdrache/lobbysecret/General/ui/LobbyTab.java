@@ -3,12 +3,17 @@ package com.wolfdrache.lobbysecret.General.ui;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
+import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigManager;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.PlayerLobbyConfig;
+import com.wolfdrache.party.api.PartyService;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -17,7 +22,17 @@ import org.bukkit.scoreboard.Scoreboard;
 
 
 public class LobbyTab {
-    public static void updateTab(World world) {
+    private final LobbyConfigManager lobbyConfigManager;
+    private final FriendsService friendsService;
+    private final PartyService partyService;
+
+    public LobbyTab(LobbyConfigManager lobbyConfigManager, FriendsService friendsService, PartyService partyService) {
+        this.lobbyConfigManager = lobbyConfigManager;
+        this.friendsService = friendsService;
+        this.partyService = partyService;
+    }
+
+    public void updateTab(World world) {
         for (Player player : Bukkit.getOnlinePlayers()) {
             for (Player otherPlayer : Bukkit.getOnlinePlayers()) {
                 if (otherPlayer == player) continue;
@@ -47,6 +62,35 @@ public class LobbyTab {
             if (pingObj != null) {
                 int playerPing = player.getPing();
                 pingObj.getScore(player.getName()).setScore(playerPing);
+            }
+            PlayerLobbyConfig playerConfig = lobbyConfigManager.getPlayerLobbyConfig(player);
+            List<Player> playersToShow = world.getPlayers();
+            switch (playerConfig.playerVisibility) {
+                case FRIENDS:
+                    playersToShow.removeIf(otherPlayer -> !friendsService.areFriends(player, otherPlayer));
+                    break;
+                case PARTY:
+                    playersToShow.removeIf(otherPlayer -> !partyService.areSameParty(player, otherPlayer));
+                    break;
+                case ALL:
+                    break;
+                case NONE:
+                    playersToShow.clear();
+                    break;
+                case TEAM:
+                    playersToShow.removeIf(otherPlayer -> !otherPlayer.hasPermission("team.team"));
+                    break;
+                case PARTY_FRIENDS:
+                    playersToShow.removeIf(otherPlayer -> !partyService.areSameParty(player, otherPlayer) && !friendsService.areFriends(player, otherPlayer));
+                    break;
+            }
+            for (Player otherPlayer : world.getPlayers()) {
+                if (otherPlayer == player) continue;
+                if (!playersToShow.contains(otherPlayer)) {
+                    player.hidePlayer(LobbySecret.getInstance(), otherPlayer);
+                } else {
+                    player.showPlayer(LobbySecret.getInstance(), otherPlayer);
+                }
             }
         }
     }

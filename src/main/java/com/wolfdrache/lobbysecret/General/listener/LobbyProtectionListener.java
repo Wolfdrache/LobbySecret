@@ -19,17 +19,20 @@ import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar;
 import com.wolfdrache.lobbysecret.General.ui.LobbyScoreBoard;
 import com.wolfdrache.lobbysecret.LobbySecret;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigManager;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 
 public class LobbyProtectionListener implements Listener {
     private final LobbyManager lobbyManager;
     private final FileManager fileManager;
     private final LobbyScoreBoard lobbyScoreBoard;
+    private final LobbyConfigManager lobbyConfigManager;
 
-    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard) {
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager) {
         this.lobbyManager = lobbyManager;
         this.fileManager = fileManager;
         this.lobbyScoreBoard = lobbyScoreBoard;
+        this.lobbyConfigManager = lobbyConfigManager;
     }
 
     @EventHandler 
@@ -71,6 +74,7 @@ public class LobbyProtectionListener implements Listener {
         player.setRemainingAir(player.getMaximumAir());
         int playTime = fileManager.getPlayTime(player);
         player.setStatistic(Statistic.PLAY_ONE_MINUTE, playTime);
+        lobbyConfigManager.loadPlayerLobbyConfig(player);
     }
 
     @EventHandler 
@@ -82,6 +86,7 @@ public class LobbyProtectionListener implements Listener {
         }
         LobbyBossBar.hideCurrentBossBar(player);
         fileManager.savePlayTime(player);
+        lobbyConfigManager.savePlayerLobbyConfig(player, true);
     }
 
     @EventHandler 

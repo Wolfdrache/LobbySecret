@@ -30,6 +30,8 @@ import com.destroystokyo.paper.profile.ProfileProperty;
 import com.wolfdrache.friends.FriendData;
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems.NavMode;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.LobbyConfigMode;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.LobbyConfigType;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.serverapi.achievements.*;
@@ -44,6 +46,7 @@ public class ItemHelper {
     private static final NamespacedKey navKey = new NamespacedKey("lobbysecret", "nav");
     private static final NamespacedKey teleportKey = new NamespacedKey("lobbysecret", "teleport");
     private static final NamespacedKey configurationKey = new NamespacedKey("lobbysecret", "configuration");
+    private static final NamespacedKey lobbyConfigModeKey = new NamespacedKey("lobbysecret", "lobby_config_mode");
 
     public static ItemStack createFillerItem(Material material) {
         ItemStack item = new ItemStack(material);
@@ -411,5 +414,34 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public static ItemStack createLobbyConfigItem(LobbyConfigMode mode) {
+        ItemStack item = new ItemStack(mode.getMaterial());
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(mode.getDisplayName()));
+            meta.getPersistentDataContainer().set(lobbyConfigModeKey, PersistentDataType.STRING, mode.getType().name());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static boolean isLobbyConfigItem(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        return meta.getPersistentDataContainer().has(lobbyConfigModeKey, PersistentDataType.STRING);
+    }
+    public static boolean isLobbyConfigItem(ItemStack item, LobbyConfigMode mode) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        return meta.getPersistentDataContainer().has(lobbyConfigModeKey, PersistentDataType.STRING) &&
+               mode.getType().name().equals(meta.getPersistentDataContainer().get(lobbyConfigModeKey, PersistentDataType.STRING));
+    }
+    public static LobbyConfigType getLobbyConfigType(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        ItemMeta meta = item.getItemMeta();
+        if (!meta.getPersistentDataContainer().has(lobbyConfigModeKey, PersistentDataType.STRING)) return null;
+        return LobbyConfigType.valueOf(meta.getPersistentDataContainer().get(lobbyConfigModeKey, PersistentDataType.STRING));
     }
 }

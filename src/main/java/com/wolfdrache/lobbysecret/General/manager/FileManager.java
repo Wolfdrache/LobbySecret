@@ -27,6 +27,9 @@ import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData;
 import com.wolfdrache.lobbysecret.Dancefloor.FloorData.FloorArea;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.PlayerVisibility;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.ScoreBoardVisibility;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.PlayerLobbyConfig;
 import com.wolfdrache.lobbysecret.General.ui.LobbyBossBar.LobbyBarData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.PlayerSecret;
@@ -41,6 +44,7 @@ public class FileManager {
     private final File danceFloorsFile;
     private final File lobbyFile;
     private final File playerTimesFile;
+    private final File lobbyConfigFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
@@ -49,6 +53,7 @@ public class FileManager {
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
         this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
+        this.lobbyConfigFile = new File(plugin.getDataFolder(), "lobbyconfig.yml");
         this.playerTimesFile = new File(plugin.getDataFolder(), "playerTimes.yml");
     }
 
@@ -326,6 +331,28 @@ public class FileManager {
         config.set(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
         try {
             config.save(playerTimesFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public PlayerLobbyConfig loadPlayerLobbyConfig(Player player) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyConfigFile);
+        UUID uuid = player.getUniqueId();
+        String playerVisibilityStrg = config.getString(uuid.toString() + ".playerVisibility", "ALL");
+        PlayerVisibility playerVisibility = PlayerVisibility.valueOf(playerVisibilityStrg);
+        String scoreBoardVisibilityStrg = config.getString(uuid.toString() + ".scoreBoardVisibility", "ON");
+        ScoreBoardVisibility scoreBoardVisibility = ScoreBoardVisibility.valueOf(scoreBoardVisibilityStrg);
+        return new PlayerLobbyConfig(playerVisibility, scoreBoardVisibility );
+    }
+
+    public void savePlayerLobbyConfig(Player player, PlayerLobbyConfig config) {
+        YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(lobbyConfigFile);
+        UUID uuid = player.getUniqueId();
+        yamlConfig.set(uuid.toString() + ".playerVisibility", config.playerVisibility.name());
+        yamlConfig.set(uuid.toString() + ".scoreBoardVisibility", config.scoreBoardVisibility.name());
+        try {
+            yamlConfig.save(lobbyConfigFile);
         } catch (IOException e) {
             e.printStackTrace();
         }

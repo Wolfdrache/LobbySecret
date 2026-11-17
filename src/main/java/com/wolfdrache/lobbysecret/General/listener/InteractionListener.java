@@ -16,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigGui;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
@@ -27,12 +28,14 @@ public class InteractionListener implements Listener {
     private final LobbyManager lobbyManager;
     private final TeleporterGui teleporterGui;
     private final LobbyGuiListener lobbyGuiListener;
+    private final LobbyConfigGui lobbyConfigGui;
     private final FileManager fileManager;
 
-    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, FileManager fileManager) {
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, LobbyConfigGui lobbyConfigGui, FileManager fileManager) {
         this.lobbyManager = lobbyManager;
         this.teleporterGui = teleporterGui;
         this.lobbyGuiListener = lobbyGuiListener;
+        this.lobbyConfigGui = lobbyConfigGui;
         this.fileManager = fileManager;
     }
 
@@ -54,8 +57,7 @@ public class InteractionListener implements Listener {
             String discordLink = fileManager.getDiscordLink();
             MessageHelper.sendDiscordLink(player, discordLink);
         } else if (item.equals(NavItems.LOBBY_SETTINGS_ITEM)) {
-            MessageHelper.sendMessage(player, "§cLobby Einstellungen noch nicht implementiert.");
-            lobbyGuiListener.openGui(LobbyInvType.CONFIGURATION, player, 0);
+            lobbyConfigGui.open(player);
         } else if (item.equals(NavItems.GADGETS_ITEM)) {
             MessageHelper.sendMessage(player, "§cGadgets noch nicht implementiert.");
         } else if (item.equals(NavItems.NICK_ITEM(player))) {

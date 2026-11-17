@@ -19,6 +19,9 @@ import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 
 import com.wolfdrache.helper.Helper;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.ScoreBoardVisibility;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigManager;
+import com.wolfdrache.lobbysecret.General.lobbyConfig.PlayerLobbyConfig;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 
 public class LobbyScoreBoard {
@@ -32,14 +35,23 @@ public class LobbyScoreBoard {
     }
     private final Map<Player, ScoreboardData> boards = new HashMap<>();
     private final CoinManager coinManager;
+    private final LobbyConfigManager lobbyConfigManager;
     private final NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
 
-    public LobbyScoreBoard(CoinManager coinManager) {
+    public LobbyScoreBoard(CoinManager coinManager, LobbyConfigManager lobbyConfigManager) {
         this.coinManager = coinManager;
+        this.lobbyConfigManager = lobbyConfigManager;
     }
 
     public void updateScoreBoard(World world) {
         for (Player player : world.getPlayers()) {
+            PlayerLobbyConfig playerConfig = lobbyConfigManager.getPlayerLobbyConfig(player);
+            if (playerConfig.scoreBoardVisibility == ScoreBoardVisibility.OFF) {
+                if (boards.containsKey(player)) {
+                    removeScoreBoard(player);
+                }
+                continue;
+            }
             updateScoreboardForPlayer(player);
         }
     }
