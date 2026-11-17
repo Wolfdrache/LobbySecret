@@ -171,6 +171,9 @@ public class LobbyProtectionListener implements Listener {
         if (!lobbyManager.isInLobby(player.getLocation())) {
             LobbyBossBar.hideCurrentBossBar(player);
             lobbyScoreBoard.removeScoreBoard(player);
+            if (lobbyManager.isInBuildMode(player)) {
+                lobbyManager.removeFromBuildMode(player);
+            }
             return;
         }
         player.setGameMode(GameMode.ADVENTURE);

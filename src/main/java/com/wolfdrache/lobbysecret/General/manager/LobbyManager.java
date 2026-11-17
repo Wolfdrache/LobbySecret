@@ -112,5 +112,13 @@ public class LobbyManager {
     public Map<Integer, ItemStack> getTeleporterItems() {
         return teleporterItems;
     }
+
+    public void removeFromBuildMode(Player player) {
+        if (buildModePlayers.contains(player)) {
+            buildModePlayers.remove(player);
+            MessageHelper.sendMessage(player, "§7Du bist nicht mehr im §cBaumodus§7."); 
+            LobbyBossBar.hideBuildModeBossBar(player);
+        }
+    }
     
 }
