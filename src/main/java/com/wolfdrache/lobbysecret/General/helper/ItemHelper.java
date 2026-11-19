@@ -381,7 +381,14 @@ public class ItemHelper {
             meta.displayName(Helper.createComponent(achievement.getName()));
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent("§7Beschreibung§8:"));
-            lore.add(Helper.createComponent("§d" + achievement.getDescription()));
+            if (completed || !achievement.isDescriptionHidden()) {
+                List<String> descriptionLines = achievement.getDescription();
+                for (String line : descriptionLines) {
+                    lore.add(Helper.createComponent("§d" + line));
+                }
+            } else {
+                lore.add(Helper.createComponent("§d???"));
+            }
             lore.add(Helper.createComponent(""));
             lore.add(Helper.createComponent("§7Status§8:"));
             if (completed) {
