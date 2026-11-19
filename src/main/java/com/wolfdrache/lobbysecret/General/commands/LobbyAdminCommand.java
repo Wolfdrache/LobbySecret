@@ -89,8 +89,10 @@ public class LobbyAdminCommand implements TabExecutor {
             String name = String.join(" ", Arrays.copyOfRange(args, 8, args.length));
             int id = secretManager.getNextSecretNumber();
             Location location = new Location(null, signX, signY, signZ);
-            OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(playerName);
-            if (offlinePlayer != null) playerName = offlinePlayer.getUniqueId().toString();
+            if (playerName != null) {
+                OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(playerName);
+                playerName = offlinePlayer.getUniqueId().toString();
+            }
             
             LobbySecretData newSecret = new LobbySecretData(id, name, location, reward, material, customTexture, playerName, radius);
             secretManager.addNewSecret(newSecret);

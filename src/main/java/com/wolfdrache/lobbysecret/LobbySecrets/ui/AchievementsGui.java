@@ -56,6 +56,7 @@ public class AchievementsGui {
 
     public Inventory openCategoryMenu(Player player, AchievementCategory category, int page) {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.ACHIEVEMENTS, player);
+        inventory.setItem(LobbyInvHelper.LobbyInvType.ACHIEVEMENTS.slot, ItemHelper.createAchievementCategoryItem(category, achievementsService.getAmountDone(player, category), achievementsService.getAchievements(category).size()));
         if (!achievementsService.getAchievements(category).isEmpty()) {
             if (page > 0) {
                 inventory.setItem(45, NavItems.PREVIOUS_ARROW);
