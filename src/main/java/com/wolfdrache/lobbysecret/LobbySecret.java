@@ -4,6 +4,7 @@ import com.wolfdrache.lobbysecret.General.gadgets.GadgetsGui;
 import com.wolfdrache.lobbysecret.General.gadgets.PetFollowTimer;
 import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
 import org.bukkit.Location;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -198,6 +199,11 @@ public class LobbySecret extends JavaPlugin {
         reportService.addReason(baseReportCategory, "skin");
         reportService.addReason(baseReportCategory, "hacking");
         reportService.addReason(baseReportCategory, "spam");
+
+        for (Entity entity : fileManager.getLobbySpawn().getWorld().getEntities()) {
+            if (entity instanceof Player) continue;
+            if (petManager.isPet(entity)) entity.remove();
+        }
 
         getLogger().info("LobbySecret has been enabled!");
     }

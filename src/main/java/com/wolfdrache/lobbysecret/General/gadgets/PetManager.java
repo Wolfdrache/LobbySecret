@@ -2,10 +2,11 @@ package com.wolfdrache.lobbysecret.General.gadgets;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Tameable;
+import org.bukkit.persistence.PersistentDataType;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +20,7 @@ public class PetManager {
             this.petEntity = petEntity;
         }
     }
+    private final NamespacedKey petKey = new NamespacedKey("lobbysecret", "pet");
     private final Map<Player, PetData> playerPets = new HashMap<>();
 
     private final LobbyManager lobbyManager;
@@ -42,13 +44,8 @@ public class PetManager {
             }
             removePet(player);
         }
-        Entity petEntity = player.getWorld().spawnEntity(player.getLocation(), pet.entityType);
-        petEntity.setInvulnerable(true);
-        petEntity.customName(Helper.createComponent(Helper.getPlayerRankName(player)));
-        if (petEntity instanceof Mob mob) {
-            petFollowTimer.start(mob, player);
-        }
-        playerPets.put(player, new PetData(pet, petEntity));
+        playerPets.put(player, new PetData(pet, null));
+        spawnSelectedPet(player);
     }
 
     public void removePet(Player player) {
@@ -74,12 +71,17 @@ public class PetManager {
                 Entity petEntity = player.getWorld().spawnEntity(player.getLocation(), petData.pet.entityType);
                 petEntity.setInvulnerable(true);
                 petEntity.customName(Helper.createComponent(Helper.getPlayerRankName(player)));
+                petEntity.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, player.getUniqueId().toString());
                 if (petEntity instanceof Mob mob) {
                     petFollowTimer.start(mob, player);
                 }
                 petData.petEntity = petEntity;
             }
         }
+    }
+
+    public boolean isPet(Entity entity) {
+        return entity.getPersistentDataContainer().has(petKey, PersistentDataType.STRING);
     }
 
     public Entity getPlayerPet(Player player) {
