@@ -9,6 +9,7 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
+import com.wolfdrache.lobbysecret.General.gadgets.Pets;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -47,6 +48,7 @@ public class ItemHelper {
     private static final NamespacedKey teleportKey = new NamespacedKey("lobbysecret", "teleport");
     private static final NamespacedKey configurationKey = new NamespacedKey("lobbysecret", "configuration");
     private static final NamespacedKey lobbyConfigModeKey = new NamespacedKey("lobbysecret", "lobby_config_mode");
+    private static final NamespacedKey petKey = new NamespacedKey("lobbysecret", "pet");
 
     public static ItemStack createFillerItem(Material material) {
         ItemStack item = new ItemStack(material);
@@ -450,5 +452,35 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (!meta.getPersistentDataContainer().has(lobbyConfigModeKey, PersistentDataType.STRING)) return null;
         return LobbyConfigType.valueOf(meta.getPersistentDataContainer().get(lobbyConfigModeKey, PersistentDataType.STRING));
+    }
+
+    public static ItemStack createPetItem(Pets pet) {
+        ItemStack item = new ItemStack(pet.displayMaterial);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(pet.displayName));
+            meta.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, pet.name());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+
+    public static boolean isPetItem(ItemStack item, @Nullable Pets pet) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return false;
+        String petValue = meta.getPersistentDataContainer().get(petKey, PersistentDataType.STRING);
+        if (petValue == null) return false;
+        if (pet == null) return true;
+        return petValue.equals(pet.name());
+    }
+
+    public static Pets getPetFromItem(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return null;
+        String petValue = meta.getPersistentDataContainer().get(petKey, PersistentDataType.STRING);
+        if (petValue == null) return null;
+        return Pets.valueOf(petValue);
     }
 }

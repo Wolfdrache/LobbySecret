@@ -5,6 +5,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
@@ -16,6 +17,7 @@ import com.wolfdrache.lobbysecret.General.lobbyConfig.PlayerLobbyConfig;
 import com.wolfdrache.party.api.PartyService;
 
 import net.kyori.adventure.text.Component;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
@@ -25,11 +27,13 @@ public class LobbyTab {
     private final LobbyConfigManager lobbyConfigManager;
     private final FriendsService friendsService;
     private final PartyService partyService;
+    private final PetManager petManager;
 
-    public LobbyTab(LobbyConfigManager lobbyConfigManager, FriendsService friendsService, PartyService partyService) {
+    public LobbyTab(LobbyConfigManager lobbyConfigManager, FriendsService friendsService, PartyService partyService, PetManager petManager) {
         this.lobbyConfigManager = lobbyConfigManager;
         this.friendsService = friendsService;
         this.partyService = partyService;
+        this.petManager = petManager;
     }
 
     public void updateTab(World world) {
@@ -88,8 +92,16 @@ public class LobbyTab {
                 if (otherPlayer == player) continue;
                 if (!playersToShow.contains(otherPlayer)) {
                     player.hidePlayer(LobbySecret.getInstance(), otherPlayer);
+                    Entity pet = petManager.getPlayerPet(otherPlayer);
+                    if (pet != null) {
+                        player.hideEntity(LobbySecret.getInstance(), pet);
+                    }
                 } else {
                     player.showPlayer(LobbySecret.getInstance(), otherPlayer);
+                    Entity pet = petManager.getPlayerPet(otherPlayer);
+                    if (pet != null) {
+                        player.showEntity(LobbySecret.getInstance(), pet);
+                    }
                 }
             }
         }

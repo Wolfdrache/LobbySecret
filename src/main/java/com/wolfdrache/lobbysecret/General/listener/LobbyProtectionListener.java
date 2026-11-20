@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -27,12 +28,14 @@ public class LobbyProtectionListener implements Listener {
     private final FileManager fileManager;
     private final LobbyScoreBoard lobbyScoreBoard;
     private final LobbyConfigManager lobbyConfigManager;
+    private final PetManager petManager;
 
-    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager) {
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager, PetManager petManager) {
         this.lobbyManager = lobbyManager;
         this.fileManager = fileManager;
         this.lobbyScoreBoard = lobbyScoreBoard;
         this.lobbyConfigManager = lobbyConfigManager;
+        this.petManager = petManager;
     }
 
     @EventHandler 
@@ -45,7 +48,6 @@ public class LobbyProtectionListener implements Listener {
             }
         }
         event.setCancelled(true);
-        
     }
 
     @EventHandler 
@@ -87,6 +89,7 @@ public class LobbyProtectionListener implements Listener {
         LobbyBossBar.hideCurrentBossBar(player);
         fileManager.savePlayTime(player);
         lobbyConfigManager.savePlayerLobbyConfig(player, true);
+        petManager.removePet(player);
     }
 
     @EventHandler 
@@ -187,6 +190,7 @@ public class LobbyProtectionListener implements Listener {
         player.setLevel(0);
         player.setExp(1.0f);
         LobbyBossBar.showCurrentBossBar(player);
+        petManager.spawnSelectedPet(player);
     }
 
     @EventHandler (priority = EventPriority.HIGHEST)

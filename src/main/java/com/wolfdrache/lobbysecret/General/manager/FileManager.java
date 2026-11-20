@@ -8,13 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import org.bukkit.Bukkit;
-import org.bukkit.GameRule;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.OfflinePlayer;
-import org.bukkit.Statistic;
-import org.bukkit.World;
+import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -39,22 +33,18 @@ public class FileManager {
     private final LobbySecret plugin;
 
     private final File secretsFile;
-    private final File playerSecretsFile;
+    private final File playerDataFile;
     private final File minecartRoadsFile;
     private final File danceFloorsFile;
     private final File lobbyFile;
-    private final File playerTimesFile;
-    private final File lobbyConfigFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
         this.secretsFile = new File(plugin.getDataFolder(), "lobbysecrets.yml");
-        this.playerSecretsFile = new File(plugin.getDataFolder(), "playersecrets.yml");
+        this.playerDataFile = new File(plugin.getDataFolder(), "playersecrets.yml");
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
         this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
-        this.lobbyConfigFile = new File(plugin.getDataFolder(), "lobbyconfig.yml");
-        this.playerTimesFile = new File(plugin.getDataFolder(), "playerTimes.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -102,7 +92,7 @@ public class FileManager {
     }
 
     public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerSecretsFile);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         String uuid = player.getUniqueId().toString();
         if (!config.contains(uuid)) {
             return new PlayerSecret(new ArrayList<>());
@@ -121,7 +111,7 @@ public class FileManager {
     }
 
     public void savePlayerSecret(Player player, PlayerSecret playerSecret) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerSecretsFile);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         String uuid = player.getUniqueId().toString();
         List<Integer> foundIds = new ArrayList<>();
         for (LobbySecretData secret : playerSecret.foundSecrets()) {
@@ -130,7 +120,7 @@ public class FileManager {
         config.set(uuid + ".name", player.getName());
         config.set(uuid + ".found", foundIds);
         try {
-            config.save(playerSecretsFile);
+            config.save(playerDataFile);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -203,6 +193,9 @@ public class FileManager {
         String locationString = config.getString("lobbySpawn");
         Location location = readLocation(locationString);
         World world = plugin.getServer().getWorld(config.getString("worldName"));
+        if (world == null) {
+            world = plugin.getServer().getWorlds().get(0);
+        }
         world.setAutoSave(true);
         world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
@@ -222,6 +215,7 @@ public class FileManager {
         world.setGameRule(GameRule.NATURAL_REGENERATION, true);
         world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
         world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+        world.setDifficulty(Difficulty.EASY);
         location.setWorld(world);
         return location;
     }
@@ -320,39 +314,41 @@ public class FileManager {
     }
 
     public int getPlayTime(OfflinePlayer player) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerTimesFile);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         return config.getInt(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
     }
 
     public void savePlayTime(OfflinePlayer player) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerTimesFile);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         config.set(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
         try {
-            config.save(playerTimesFile);
+            config.save(playerDataFile);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public PlayerLobbyConfig loadPlayerLobbyConfig(Player player) {
-        YamlConfiguration config = YamlConfiguration.loadConfiguration(lobbyConfigFile);
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String playerVisibilityStrg = config.getString(uuid.toString() + ".playerVisibility", "ALL");
+        String path = uuid.toString() + ".lobbySettings";
+        String playerVisibilityStrg = config.getString(path + ".playerVisibility", "ALL");
         PlayerVisibility playerVisibility = PlayerVisibility.valueOf(playerVisibilityStrg);
-        String scoreBoardVisibilityStrg = config.getString(uuid.toString() + ".scoreBoardVisibility", "ON");
+        String scoreBoardVisibilityStrg = config.getString(path + ".scoreBoardVisibility", "ON");
         ScoreBoardVisibility scoreBoardVisibility = ScoreBoardVisibility.valueOf(scoreBoardVisibilityStrg);
         return new PlayerLobbyConfig(playerVisibility, scoreBoardVisibility );
     }
 
     public void savePlayerLobbyConfig(Player player, PlayerLobbyConfig config) {
-        YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(lobbyConfigFile);
+        YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        yamlConfig.set(uuid.toString() + ".playerVisibility", config.playerVisibility.name());
-        yamlConfig.set(uuid.toString() + ".scoreBoardVisibility", config.scoreBoardVisibility.name());
+        String path = uuid.toString() + ".lobbySettings";
+        yamlConfig.set(path + ".playerVisibility", config.playerVisibility.name());
+        yamlConfig.set(path + ".scoreBoardVisibility", config.scoreBoardVisibility.name());
         try {
-            yamlConfig.save(lobbyConfigFile);
+            yamlConfig.save(playerDataFile);
         } catch (IOException e) {
             e.printStackTrace();
         }

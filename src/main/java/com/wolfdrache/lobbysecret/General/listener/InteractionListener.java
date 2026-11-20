@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
+import com.wolfdrache.lobbysecret.General.gadgets.GadgetsGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
@@ -29,13 +30,15 @@ public class InteractionListener implements Listener {
     private final TeleporterGui teleporterGui;
     private final LobbyGuiListener lobbyGuiListener;
     private final LobbyConfigGui lobbyConfigGui;
+    private final GadgetsGui gadgetsGui;
     private final FileManager fileManager;
 
-    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, LobbyConfigGui lobbyConfigGui, FileManager fileManager) {
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, LobbyConfigGui lobbyConfigGui, GadgetsGui gadgetsGui, FileManager fileManager) {
         this.lobbyManager = lobbyManager;
         this.teleporterGui = teleporterGui;
         this.lobbyGuiListener = lobbyGuiListener;
         this.lobbyConfigGui = lobbyConfigGui;
+        this.gadgetsGui = gadgetsGui;
         this.fileManager = fileManager;
     }
 
@@ -59,7 +62,7 @@ public class InteractionListener implements Listener {
         } else if (item.equals(NavItems.LOBBY_SETTINGS_ITEM)) {
             lobbyConfigGui.open(player);
         } else if (item.equals(NavItems.GADGETS_ITEM)) {
-            MessageHelper.sendMessage(player, "§cGadgets noch nicht implementiert.");
+            gadgetsGui.open(player);
         } else if (item.equals(NavItems.NICK_ITEM(player))) {
             MessageHelper.sendMessage(player, "§cNick noch nicht implementiert.");
         } else if (item.equals(NavItems.MUSIC_ITEM)) {

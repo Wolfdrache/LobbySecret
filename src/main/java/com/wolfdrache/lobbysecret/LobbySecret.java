@@ -1,5 +1,8 @@
 package com.wolfdrache.lobbysecret;
 
+import com.wolfdrache.lobbysecret.General.gadgets.GadgetsGui;
+import com.wolfdrache.lobbysecret.General.gadgets.PetFollowTimer;
+import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
@@ -47,6 +50,10 @@ public class LobbySecret extends JavaPlugin {
     private CoinManager coinManager;
     private SecretManager secretManager;
     private LobbyManager lobbyManager;
+
+    private PetManager petManager;
+    private GadgetsGui gadgetsGui;
+    private PetFollowTimer petFollowTimer;
 
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
@@ -159,15 +166,20 @@ public class LobbySecret extends JavaPlugin {
         
         lobbyConfigManager = new LobbyConfigManager(fileManager);
         lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager);
-        
+
+        petFollowTimer = new PetFollowTimer();
+        petManager = new PetManager(lobbyManager, petFollowTimer);
+        gadgetsGui = new GadgetsGui(petManager);
+
         lobbyScoreBoard = new LobbyScoreBoard(coinManager, lobbyConfigManager);
-        lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService);
+        lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService, petManager);
         tabTimer = new TabTimer(lobbyTab, lobbyScoreBoard);
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(lobbyConfigGui, this);
-        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager), this);
-        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, fileManager), this);
+        getServer().getPluginManager().registerEvents(gadgetsGui, this);
+        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager), this);
+        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGui, fileManager), this);
         
         gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
         gameService.registerPluginAlias(this, "Lobby");
