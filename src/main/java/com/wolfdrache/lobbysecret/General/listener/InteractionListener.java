@@ -1,6 +1,7 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
-import com.wolfdrache.lobbysecret.General.gadgets.GadgetsGui;
+import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiHelper;
+import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
@@ -30,15 +31,15 @@ public class InteractionListener implements Listener {
     private final TeleporterGui teleporterGui;
     private final LobbyGuiListener lobbyGuiListener;
     private final LobbyConfigGui lobbyConfigGui;
-    private final GadgetsGui gadgetsGui;
+    private final GadgetsGuiListener gadgetsGuiListener;
     private final FileManager fileManager;
 
-    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, LobbyConfigGui lobbyConfigGui, GadgetsGui gadgetsGui, FileManager fileManager) {
+    public InteractionListener(LobbyManager lobbyManager, TeleporterGui teleporterGui, LobbyGuiListener lobbyGuiListener, LobbyConfigGui lobbyConfigGui, GadgetsGuiListener gadgetsGuiListener, FileManager fileManager) {
         this.lobbyManager = lobbyManager;
         this.teleporterGui = teleporterGui;
         this.lobbyGuiListener = lobbyGuiListener;
         this.lobbyConfigGui = lobbyConfigGui;
-        this.gadgetsGui = gadgetsGui;
+        this.gadgetsGuiListener = gadgetsGuiListener;
         this.fileManager = fileManager;
     }
 
@@ -48,7 +49,7 @@ public class InteractionListener implements Listener {
         ItemStack item = event.getItem();
         if (item == null) return;
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         if (item.equals(NavItems.TELEPORTER_ITEM)) {
             teleporterGui.open(player);
@@ -62,7 +63,7 @@ public class InteractionListener implements Listener {
         } else if (item.equals(NavItems.LOBBY_SETTINGS_ITEM)) {
             lobbyConfigGui.open(player);
         } else if (item.equals(NavItems.GADGETS_ITEM)) {
-            gadgetsGui.open(player);
+            gadgetsGuiListener.openGui(player, 0, GadgetsGuiHelper.Gadgets.Pets);
         } else if (item.equals(NavItems.NICK_ITEM(player))) {
             MessageHelper.sendMessage(player, "§cNick noch nicht implementiert.");
         } else if (item.equals(NavItems.MUSIC_ITEM)) {
@@ -78,7 +79,7 @@ public class InteractionListener implements Listener {
                 return;
             }
         }
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -91,7 +92,7 @@ public class InteractionListener implements Listener {
                 return;
             }
         }
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -101,7 +102,7 @@ public class InteractionListener implements Listener {
         Player player = event.getPlayer();
         ArmorStand armorStand = event.getRightClicked();
         if (armorStand.getScoreboardTags().contains(NpcHelper.npcTag)) return;
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -110,7 +111,7 @@ public class InteractionListener implements Listener {
     public void onPlayerInteractBlock(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         Block block = event.getClickedBlock();
         if (block.getType().name().contains("BUTTON")) return;

@@ -6,7 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 
 public class LobbyConfigItems {
-    public static enum LobbyConfigType {
+    public enum LobbyConfigType {
         PLAYER_VISIBILITY,
         SCOREBOARD_VISIBILITY
     }
@@ -15,7 +15,7 @@ public class LobbyConfigItems {
         String getDisplayName();
         LobbyConfigType getType();
     }
-    public static enum PlayerVisibility implements LobbyConfigMode {
+    public enum PlayerVisibility implements LobbyConfigMode {
         ALL (Material.LIME_DYE, "§aAlle sichtbar"),
         TEAM (Material.PURPLE_DYE, "§dTeammitglieder sichtbar"),
         FRIENDS (Material.GREEN_DYE, "§2Freunde sichtbar"),
@@ -42,7 +42,7 @@ public class LobbyConfigItems {
         }
     }
 
-    public static enum ScoreBoardVisibility implements LobbyConfigMode {
+    public enum ScoreBoardVisibility implements LobbyConfigMode {
         ON (Material.LIME_DYE, "§aScoreboard sichtbar"),
         OFF (Material.GRAY_DYE, "§7Scoreboard unsichtbar");
         private final Material material;

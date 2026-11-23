@@ -23,6 +23,12 @@ public class CoinManager {
         }
     }
 
+    public void removeCoins(Player player, int amount) {
+        if (economy != null) {
+            economy.withdrawPlayer(player, amount);
+        }
+    }
+
     public int getCoins(Player player) {
         if (economy != null) {
             return (int) economy.getBalance(player);

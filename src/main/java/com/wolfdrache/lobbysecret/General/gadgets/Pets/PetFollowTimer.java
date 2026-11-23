@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.General.gadgets;
+package com.wolfdrache.lobbysecret.General.gadgets.Pets;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
 import org.bukkit.entity.Mob;

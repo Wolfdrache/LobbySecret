@@ -45,7 +45,7 @@ public class LobbyGuiListener implements Listener {
     }
     private static class GuiData implements Data {
         public int page;
-        private Inventory inventory;
+        private final Inventory inventory;
         public LobbyInvHelper.LobbyInvType type;
 
         @Override
@@ -60,7 +60,7 @@ public class LobbyGuiListener implements Listener {
     }
     private static class FriendsMenuData implements Data {
         public FriendData friend;
-        private Inventory inventory;
+        private final Inventory inventory;
         public boolean isFriend;
 
         public FriendsMenuData(FriendData friend, Inventory inventory, boolean isFriend) {
@@ -75,7 +75,7 @@ public class LobbyGuiListener implements Listener {
     }
     private static class PartyMenuData implements Data {
         public OfflinePlayer partyMember;
-        private Inventory inventory;
+        private final Inventory inventory;
 
         public PartyMenuData(OfflinePlayer partyMember, Inventory inventory) {
             this.partyMember = partyMember;
@@ -89,7 +89,7 @@ public class LobbyGuiListener implements Listener {
     }
     private static class AchievementsMenuData implements Data {
         public AchievementCategory category;
-        private Inventory inventory;
+        private final Inventory inventory;
         public int page;
 
         public AchievementsMenuData(AchievementCategory category, Inventory inventory, int page) {

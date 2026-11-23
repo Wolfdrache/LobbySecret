@@ -24,10 +24,10 @@ public class LobbyManager {
     private final Map<Integer, Function<Player, ItemStack>> teamHotbar = Map.of(
         0, player -> NavItems.TELEPORTER_ITEM,
         1, player -> NavItems.MUSIC_ITEM,
-        3, player -> NavItems.NICK_ITEM(player),
+        3, NavItems::NICK_ITEM,
         4, player -> NavItems.TEAM_MENU_ITEM,
         5, player -> NavItems.GADGETS_ITEM,
-        7, player -> NavItems.PROFILE_ITEM(player),
+        7, NavItems::PROFILE_ITEM,
         8, player -> NavItems.LOBBY_SETTINGS_ITEM
     );
     private final Map<Integer, Function<Player, ItemStack>> defaultHotbar = Map.of(
@@ -35,16 +35,16 @@ public class LobbyManager {
         1, player -> NavItems.DISCORD_ITEM,
         3, player -> NavItems.MUSIC_ITEM,
         5, player -> NavItems.GADGETS_ITEM,
-        7, player -> NavItems.PROFILE_ITEM(player),
+        7, NavItems::PROFILE_ITEM,
         8, player -> NavItems.LOBBY_SETTINGS_ITEM
     );
     private final Map<Integer, Function<Player, ItemStack>> vipHotbar = Map.of(
         0, player -> NavItems.TELEPORTER_ITEM,
         1, player -> NavItems.DISCORD_ITEM,
-        3, player -> NavItems.NICK_ITEM(player),
+        3, NavItems::NICK_ITEM,
         4, player -> NavItems.MUSIC_ITEM,
         5, player -> NavItems.GADGETS_ITEM,
-        7, player -> NavItems.PROFILE_ITEM(player),
+        7, NavItems::PROFILE_ITEM,
         8, player -> NavItems.LOBBY_SETTINGS_ITEM
     );
 
@@ -53,12 +53,12 @@ public class LobbyManager {
         teleporterItems.putAll(fileManager.getTeleporterItems());
     }
 
-    public boolean isInLobby(Location location) {
-        return location.getWorld().getName().equalsIgnoreCase("world");
+    public boolean isOutOfLobby(Location location) {
+        return !location.getWorld().getName().equalsIgnoreCase("world");
     }
 
     public void toggleBuildMode(Player player) {
-        if (!isInLobby(player.getLocation())) return;
+        if (isOutOfLobby(player.getLocation())) return;
         if (buildModePlayers.contains(player)) {
             buildModePlayers.remove(player);
             player.setGameMode(GameMode.ADVENTURE);

@@ -5,7 +5,8 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 
@@ -28,12 +29,14 @@ public class LobbyTab {
     private final FriendsService friendsService;
     private final PartyService partyService;
     private final PetManager petManager;
+    private final TitleManager titleManager;
 
-    public LobbyTab(LobbyConfigManager lobbyConfigManager, FriendsService friendsService, PartyService partyService, PetManager petManager) {
+    public LobbyTab(LobbyConfigManager lobbyConfigManager, FriendsService friendsService, PartyService partyService, PetManager petManager, TitleManager titleManager) {
         this.lobbyConfigManager = lobbyConfigManager;
         this.friendsService = friendsService;
         this.partyService = partyService;
         this.petManager = petManager;
+        this.titleManager = titleManager;
     }
 
     public void updateTab(World world) {
@@ -96,11 +99,19 @@ public class LobbyTab {
                     if (pet != null) {
                         player.hideEntity(LobbySecret.getInstance(), pet);
                     }
+                    Entity titleEntity = titleManager.getTitleEntity(otherPlayer);
+                    if (titleEntity != null) {
+                        player.hideEntity(LobbySecret.getInstance(), titleEntity);
+                    }
                 } else {
                     player.showPlayer(LobbySecret.getInstance(), otherPlayer);
                     Entity pet = petManager.getPlayerPet(otherPlayer);
                     if (pet != null) {
                         player.showEntity(LobbySecret.getInstance(), pet);
+                    }
+                    Entity titleEntity = titleManager.getTitleEntity(otherPlayer);
+                    if (titleEntity != null) {
+                        player.showEntity(LobbySecret.getInstance(), titleEntity);
                     }
                 }
             }

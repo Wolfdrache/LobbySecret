@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -37,6 +40,7 @@ public class FileManager {
     private final File minecartRoadsFile;
     private final File danceFloorsFile;
     private final File lobbyFile;
+    private final File titlesFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
@@ -45,6 +49,7 @@ public class FileManager {
         this.minecartRoadsFile = new File(plugin.getDataFolder(), "minecartroads.yml");
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
         this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
+        this.titlesFile = new File(plugin.getDataFolder(), "titles.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -349,6 +354,80 @@ public class FileManager {
         yamlConfig.set(path + ".scoreBoardVisibility", config.scoreBoardVisibility.name());
         try {
             yamlConfig.save(playerDataFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public List<LobbyTitle> loadTitles() {
+        List<LobbyTitle> titles = new ArrayList<>();
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(titlesFile);
+        ConfigurationSection section = config.getConfigurationSection("titles");
+        if (section == null) {
+            plugin.getLogger().warning("No titles found in titles.yml");
+            return titles;
+        }
+        for (String key : section.getKeys(false)) {
+            ConfigurationSection titleSection = section.getConfigurationSection(key);
+            if (titleSection == null) {
+                plugin.getLogger().warning("Invalid title configuration for key " + key);
+                continue;
+            }
+            String title = titleSection.getString("title");
+            String materialStrg = titleSection.getString("material");
+            Material material = Material.getMaterial(materialStrg.toUpperCase());
+            int price = titleSection.getInt("price");
+            if (title == null || material == null) {
+                plugin.getLogger().warning("Invalid title configuration for entry " + titleSection);
+                continue;
+            }
+            title = title.replace("&", "§");
+            titles.add(new LobbyTitle(Integer.parseInt(key), title, material, price));
+        }
+        return titles;
+    }
+
+    public PlayerTitles loadPlayerTitles(Player player, List<LobbyTitle> allTitles) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = player.getUniqueId();
+        String path = uuid.toString() + ".lobbyTitles";
+        List<Integer> unlockedTitleIds = config.getIntegerList(path + ".unlockedTitles");
+        List<LobbyTitle> unlockedTitles = new ArrayList<>();
+        for (Integer id : unlockedTitleIds) {
+            for (LobbyTitle title : allTitles) {
+                if (title.id == id) {
+                    unlockedTitles.add(title);
+                    break;
+                }
+            }
+        }
+        int selectedTitleId = config.getInt(path + ".selectedTitle", -1);
+        LobbyTitle selectedTitle = null;
+        for (LobbyTitle title : allTitles) {
+            if (title.id == selectedTitleId) {
+                selectedTitle = title;
+                break;
+            }
+        }
+        return new PlayerTitles(selectedTitle, unlockedTitles);
+    }
+
+    public void savePlayerTitles(Player player, PlayerTitles playerTitles) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = player.getUniqueId();
+        String path = uuid.toString() + ".lobbyTitles";
+        List<Integer> unlockedTitleIds = new ArrayList<>();
+        for (LobbyTitle title : playerTitles.boughtTitles) {
+            unlockedTitleIds.add(title.id);
+        }
+        config.set(path + ".unlockedTitles", unlockedTitleIds);
+        if (playerTitles.selectedTitle != null) {
+            config.set(path + ".selectedTitle", playerTitles.selectedTitle.id);
+        } else {
+            config.set(path + ".selectedTitle", -1);
+        }
+        try {
+            config.save(playerDataFile);
         } catch (IOException e) {
             e.printStackTrace();
         }

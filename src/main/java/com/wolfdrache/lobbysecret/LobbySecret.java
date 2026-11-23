@@ -1,8 +1,10 @@
 package com.wolfdrache.lobbysecret;
 
-import com.wolfdrache.lobbysecret.General.gadgets.GadgetsGui;
-import com.wolfdrache.lobbysecret.General.gadgets.PetFollowTimer;
-import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleTimer;
+import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -53,8 +55,10 @@ public class LobbySecret extends JavaPlugin {
     private LobbyManager lobbyManager;
 
     private PetManager petManager;
-    private GadgetsGui gadgetsGui;
     private PetFollowTimer petFollowTimer;
+    private TitleManager titleManager;
+    private TitleTimer titleTimer;
+    private GadgetsGuiListener gadgetsGuiListener;
 
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
@@ -152,10 +156,10 @@ public class LobbySecret extends JavaPlugin {
         
         Location npcLocation = fileManager.getNpcLocation();
         NpcHelper.summonArmorStandNpc(npcLocation);
-        
+
         roadManager = new RoadManager(fileManager);
         getServer().getPluginManager().registerEvents(new RoadListener(roadManager), this);
-        
+
         floorManager = new FloorManager();
         floorTimer = floorManager.getFloorTimer();
         
@@ -170,17 +174,19 @@ public class LobbySecret extends JavaPlugin {
 
         petFollowTimer = new PetFollowTimer();
         petManager = new PetManager(lobbyManager, petFollowTimer);
-        gadgetsGui = new GadgetsGui(petManager);
+        titleTimer = new TitleTimer();
+        titleManager = new TitleManager(fileManager, titleTimer, coinManager, lobbyManager);
+        gadgetsGuiListener = new GadgetsGuiListener(petManager, titleManager);
 
         lobbyScoreBoard = new LobbyScoreBoard(coinManager, lobbyConfigManager);
-        lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService, petManager);
+        lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService, petManager, titleManager);
         tabTimer = new TabTimer(lobbyTab, lobbyScoreBoard);
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(lobbyConfigGui, this);
-        getServer().getPluginManager().registerEvents(gadgetsGui, this);
-        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager), this);
-        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGui, fileManager), this);
+        getServer().getPluginManager().registerEvents(gadgetsGuiListener, this);
+        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager, titleManager), this);
+        getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGuiListener, fileManager), this);
         
         gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
         gameService.registerPluginAlias(this, "Lobby");
@@ -203,6 +209,7 @@ public class LobbySecret extends JavaPlugin {
         for (Entity entity : fileManager.getLobbySpawn().getWorld().getEntities()) {
             if (entity instanceof Player) continue;
             if (petManager.isPet(entity)) entity.remove();
+            if (titleManager.isDisplayTitle(entity)) entity.remove();
         }
 
         getLogger().info("LobbySecret has been enabled!");

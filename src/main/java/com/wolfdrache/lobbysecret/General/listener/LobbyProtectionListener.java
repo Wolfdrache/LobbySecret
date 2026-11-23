@@ -1,6 +1,7 @@
 package com.wolfdrache.lobbysecret.General.listener;
 
-import com.wolfdrache.lobbysecret.General.gadgets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -29,19 +30,21 @@ public class LobbyProtectionListener implements Listener {
     private final LobbyScoreBoard lobbyScoreBoard;
     private final LobbyConfigManager lobbyConfigManager;
     private final PetManager petManager;
+    private final TitleManager titleManager;
 
-    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager, PetManager petManager) {
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager, PetManager petManager, TitleManager titleManager) {
         this.lobbyManager = lobbyManager;
         this.fileManager = fileManager;
         this.lobbyScoreBoard = lobbyScoreBoard;
         this.lobbyConfigManager = lobbyConfigManager;
         this.petManager = petManager;
+        this.titleManager = titleManager;
     }
 
     @EventHandler 
     public void onLobbyDamage(EntityDamageEvent event) {
         Location loc = event.getEntity().getLocation();
-        if (!lobbyManager.isInLobby(loc)) return;
+        if (lobbyManager.isOutOfLobby(loc)) return;
         if (event instanceof EntityDamageByEntityEvent byEntityEvent) {
             if (byEntityEvent.getDamager() instanceof Player damager) {
                 if (lobbyManager.isInBuildMode(damager)) return;
@@ -53,7 +56,7 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onBlockPlace(BlockPlaceEvent event) {
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -61,7 +64,7 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onBlockBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -77,6 +80,8 @@ public class LobbyProtectionListener implements Listener {
         int playTime = fileManager.getPlayTime(player);
         player.setStatistic(Statistic.PLAY_ONE_MINUTE, playTime);
         lobbyConfigManager.loadPlayerLobbyConfig(player);
+        titleManager.loadPlayerTitles(player);
+        titleManager.summonSelectedTitle(player);
     }
 
     @EventHandler 
@@ -90,12 +95,14 @@ public class LobbyProtectionListener implements Listener {
         fileManager.savePlayTime(player);
         lobbyConfigManager.savePlayerLobbyConfig(player, true);
         petManager.removePet(player);
+        titleManager.savePlayerTitles(player, true);
+        titleManager.deselectTitle(player);
     }
 
     @EventHandler 
     public void onFoodLevelChange(FoodLevelChangeEvent event) {
         if (event.getEntity() instanceof Player player) {
-            if (!lobbyManager.isInLobby(player.getLocation())) return;
+            if (lobbyManager.isOutOfLobby(player.getLocation())) return;
             event.setCancelled(true);
             player.setFoodLevel(20);
             player.setSaturation(20);
@@ -105,7 +112,7 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onAirLevelChange(EntityAirChangeEvent event) {
         Entity entity = event.getEntity();
-        if (!lobbyManager.isInLobby(event.getEntity().getLocation())) return;
+        if (lobbyManager.isOutOfLobby(event.getEntity().getLocation())) return;
 
         if (entity instanceof Player player) {
             if (event.getAmount() < player.getRemainingAir()) {
@@ -116,20 +123,20 @@ public class LobbyProtectionListener implements Listener {
 
     @EventHandler
     public void onEntityExplosion(EntityExplodeEvent event) {
-        if (!lobbyManager.isInLobby(event.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(event.getLocation())) return;
         event.blockList().clear();
     }
 
     @EventHandler 
     public void onBlockExplode(BlockExplodeEvent event) {
-        if (!lobbyManager.isInLobby(event.getBlock().getLocation())) return;
+        if (lobbyManager.isOutOfLobby(event.getBlock().getLocation())) return;
         event.blockList().clear();
     }
 
     @EventHandler 
     public void onPlayerRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         Location lobbySpawn = fileManager.getLobbySpawn();
         if (lobbySpawn != null) {
             event.setRespawnLocation(lobbySpawn);
@@ -140,7 +147,7 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onInventoryClick(InventoryClickEvent event) {
         if (event.getWhoClicked() instanceof Player player) {
-            if (!lobbyManager.isInLobby(player.getLocation())) return;
+            if (lobbyManager.isOutOfLobby(player.getLocation())) return;
             if (lobbyManager.isInBuildMode(player)) return;
             event.setCancelled(true);
         }
@@ -149,7 +156,7 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler 
     public void onItemDrop(PlayerDropItemEvent event) {
         Player player = event.getPlayer();
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
@@ -157,14 +164,14 @@ public class LobbyProtectionListener implements Listener {
     @EventHandler
     public void onPlayerPickupItem(EntityPickupItemEvent event) {
         if (!(event.getEntity() instanceof Player player)) return;
-        if (!lobbyManager.isInLobby(player.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }
 
     @EventHandler 
     public void onEntityTarget(EntityTargetEvent event) {
-        if (!lobbyManager.isInLobby(event.getEntity().getLocation())) return;
+        if (lobbyManager.isOutOfLobby(event.getEntity().getLocation())) return;
         event.setCancelled(true);
     }
 
@@ -176,7 +183,7 @@ public class LobbyProtectionListener implements Listener {
             player.showPlayer(LobbySecret.getInstance(), otherPlayer);
             otherPlayer.showPlayer(LobbySecret.getInstance(), player);
         }
-        if (!lobbyManager.isInLobby(player.getLocation())) {
+        if (lobbyManager.isOutOfLobby(player.getLocation())) {
             LobbyBossBar.hideCurrentBossBar(player);
             lobbyScoreBoard.removeScoreBoard(player);
             if (lobbyManager.isInBuildMode(player)) {
@@ -191,6 +198,7 @@ public class LobbyProtectionListener implements Listener {
         player.setExp(1.0f);
         LobbyBossBar.showCurrentBossBar(player);
         petManager.spawnSelectedPet(player);
+        titleManager.summonSelectedTitle(player);
     }
 
     @EventHandler (priority = EventPriority.HIGHEST)

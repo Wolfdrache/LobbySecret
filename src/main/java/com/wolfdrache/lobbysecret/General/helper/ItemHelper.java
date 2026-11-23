@@ -9,7 +9,10 @@ import java.util.UUID;
 
 import javax.annotation.Nullable;
 
-import com.wolfdrache.lobbysecret.General.gadgets.Pets;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
+import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -278,7 +281,7 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createCoinItem(Player player, int coins) {
+    public static ItemStack createCoinItem(int coins) {
         ItemStack item = new ItemStack(Material.SUNFLOWER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -482,5 +485,24 @@ public class ItemHelper {
         String petValue = meta.getPersistentDataContainer().get(petKey, PersistentDataType.STRING);
         if (petValue == null) return null;
         return Pets.valueOf(petValue);
+    }
+
+    public static ItemStack createTitleItem(LobbyTitle title, PlayerTitles playerTitles, Player player) {
+        ItemStack item = new ItemStack(title.displayMaterial);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(title.displayName));
+            List<Component> lore = new ArrayList<>();
+            if (playerTitles.selectedTitle != null && playerTitles.selectedTitle.id == title.id) {
+                lore.add(Helper.createComponent("§aAusgewählt"));
+            } else if (playerTitles.boughtTitles.contains(title) || title.price <= 0 || player.hasPermission("lobby.alltitles")) {
+                lore.add(Helper.createComponent("§eFreigeschaltet"));
+            } else {
+                lore.add(Helper.createComponent("§7Preis§8: §6" + title.price + " Coins"));
+            }
+            meta.lore(lore);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 }

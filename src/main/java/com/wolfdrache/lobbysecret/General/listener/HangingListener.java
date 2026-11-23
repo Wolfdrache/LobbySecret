@@ -26,7 +26,7 @@ public class HangingListener implements Listener {
     @EventHandler
     public void onPlayerInteract(PlayerInteractEntityEvent event) {
         if (!(event.getRightClicked() instanceof ItemFrame itemFrame)) return;
-        if (!lobbyManager.isInLobby(itemFrame.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(itemFrame.getLocation())) return;
         Player player = event.getPlayer();
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
@@ -35,7 +35,7 @@ public class HangingListener implements Listener {
     @EventHandler
     public void onHangingDamage(EntityDamageEvent event) {
         if (!(event.getEntity() instanceof Hanging hanging)) return;
-        if (!lobbyManager.isInLobby(hanging.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(hanging.getLocation())) return;
         if (event instanceof EntityDamageByEntityEvent damageByEntityEvent) {
             if (damageByEntityEvent.getDamager() instanceof Player player) {
                 if (lobbyManager.isInBuildMode(player)) return;
@@ -47,7 +47,7 @@ public class HangingListener implements Listener {
     @EventHandler 
     public void onHangingBreak(HangingBreakEvent event) {
         Hanging hanging = event.getEntity();
-        if (!lobbyManager.isInLobby(hanging.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(hanging.getLocation())) return;
         if (event instanceof HangingBreakByEntityEvent damageByEntityEvent) {
             if (damageByEntityEvent.getRemover() instanceof Player player) {
                 if (lobbyManager.isInBuildMode(player)) return;
@@ -59,7 +59,7 @@ public class HangingListener implements Listener {
     @EventHandler
     public void onBoatDamage(VehicleDamageEvent event) {
         if (!(event.getVehicle() instanceof Boat boat)) return;
-        if (!lobbyManager.isInLobby(boat.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(boat.getLocation())) return;
         if (event.getAttacker() instanceof Player player) {
             if (lobbyManager.isInBuildMode(player)) return;
         }
@@ -69,7 +69,7 @@ public class HangingListener implements Listener {
     @EventHandler 
     public void onLobbyBoatPush(VehicleMoveEvent event) {
         if (!(event.getVehicle() instanceof Boat boat)) return;
-        if (!lobbyManager.isInLobby(boat.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(boat.getLocation())) return;
 
         if (boat.getPassengers().isEmpty()) {
             boat.teleport(event.getFrom());
@@ -81,14 +81,13 @@ public class HangingListener implements Listener {
         }
         if (lobbyManager.isInBuildMode(driver)) return;
         boat.teleport(event.getFrom());
-        return;
     }
 
     @EventHandler
     public void onBoatInteract(PlayerInteractEntityEvent event) {
         Player player = event.getPlayer();
         if (!(event.getRightClicked() instanceof Boat boat)) return;
-        if (!lobbyManager.isInLobby(boat.getLocation())) return;
+        if (lobbyManager.isOutOfLobby(boat.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         event.setCancelled(true);
     }

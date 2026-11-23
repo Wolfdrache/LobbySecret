@@ -43,7 +43,7 @@ public class LobbyAdminCommand implements TabExecutor {
             return true;
         }
 
-        if (!lobbyManager.isInLobby(player.getLocation())) {
+        if (lobbyManager.isOutOfLobby(player.getLocation())) {
             player.sendMessage("You are not in the lobby.");
             return true;
         }

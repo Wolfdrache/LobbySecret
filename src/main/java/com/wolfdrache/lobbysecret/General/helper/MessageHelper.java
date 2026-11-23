@@ -38,8 +38,7 @@ public class MessageHelper {
             Instant.ofEpochMilli(lastLogin),
             ZoneId.systemDefault()
         );
-        String formattedDate = loginDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
-        return formattedDate;
+        return loginDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
     }
 
     public static void sendDiscordLink(Player player, String discordLink) {

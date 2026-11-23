@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.General.commands;
 
 import java.util.List;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -57,7 +58,7 @@ public class TeamToolCommand implements TabExecutor {
         }
         if (args.length == 1) {
             String partial = args[0].toUpperCase();
-            return List.of(TeamOption.values()).stream()
+            return Stream.of(TeamOption.values())
                 .filter(value -> player.hasPermission(value.permission))
                 .map(Enum::name)
                 .filter(name -> name.startsWith(partial))

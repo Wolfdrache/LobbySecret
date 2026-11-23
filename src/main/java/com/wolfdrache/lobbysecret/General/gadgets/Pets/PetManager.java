@@ -1,11 +1,9 @@
-package com.wolfdrache.lobbysecret.General.gadgets;
+package com.wolfdrache.lobbysecret.General.gadgets.Pets;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import org.bukkit.NamespacedKey;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Mob;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.HashMap;
@@ -32,7 +30,7 @@ public class PetManager {
     }
 
     public void setPet(Player player, Pets pet) {
-        if (!lobbyManager.isInLobby(player.getLocation())) {
+        if (lobbyManager.isOutOfLobby(player.getLocation())) {
             return;
         }
         if (playerPets.containsKey(player)) {
@@ -62,7 +60,7 @@ public class PetManager {
     }
 
     public void spawnSelectedPet(Player player) {
-        if (!lobbyManager.isInLobby(player.getLocation())) {
+        if (lobbyManager.isOutOfLobby(player.getLocation())) {
             return;
         }
         if (playerPets.containsKey(player)) {
@@ -72,8 +70,20 @@ public class PetManager {
                 petEntity.setInvulnerable(true);
                 petEntity.customName(Helper.createComponent(Helper.getPlayerRankName(player)));
                 petEntity.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, player.getUniqueId().toString());
+                if (petEntity instanceof LivingEntity livingEntity) {
+                    livingEntity.setRemoveWhenFarAway(false);
+                }
                 if (petEntity instanceof Mob mob) {
                     petFollowTimer.start(mob, player);
+                }
+                if (petEntity instanceof Zombie zombie) {
+                    zombie.setShouldBurnInDay(false);
+                } else if (petEntity instanceof Skeleton skeleton) {
+                    skeleton.setShouldBurnInDay(false);
+                } else if (petEntity instanceof Hoglin hoglin) {
+                    hoglin.setImmuneToZombification(true);
+                } else if (petEntity instanceof Piglin piglin) {
+                    piglin.setImmuneToZombification(true);
                 }
                 petData.petEntity = petEntity;
             }

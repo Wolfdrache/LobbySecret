@@ -1,9 +1,6 @@
 package com.wolfdrache.lobbysecret.LobbySecrets;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -82,7 +79,7 @@ public class SecretManager {
     public void addNewSecret(LobbySecretData secret) {
         secret.location().setWorld(world);
         secrets.add(secret);
-        secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
+        secrets.sort(Comparator.comparingInt(LobbySecretData::number));
         loadSign(secret);
         fileManager.saveNewSecret(secret);
     }

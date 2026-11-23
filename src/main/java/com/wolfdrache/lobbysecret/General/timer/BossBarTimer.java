@@ -13,7 +13,7 @@ public class BossBarTimer {
 
     public void startBossBarTask() {
         if (bossBarTask != null) stop();
-        bossBarTask = Bukkit.getScheduler().runTaskTimer(LobbySecret.getInstance(), () -> updateBossBar(), 0L, 20L);
+        bossBarTask = Bukkit.getScheduler().runTaskTimer(LobbySecret.getInstance(), this::updateBossBar, 0L, 20L);
     }
 
     private void updateBossBar() {
