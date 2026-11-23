@@ -31,10 +31,10 @@ public class ConfigurationGui {
         return gui;
     }
 
-    public void handleConfigurationClick(Player player, ItemStack clickedItem) {
+    public void handleConfigurationClick(Player player, ItemStack clickedItem, boolean forward) {
         ConfigurationService.ConfigurationKey key = ItemHelper.getConfigurationKey(clickedItem);
         if (key != null) {
-            configurationService.rotateStatus(player, key);
+            configurationService.rotateStatus(player, key, forward);
         }
     }
 }

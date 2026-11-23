@@ -10,6 +10,11 @@ import org.bukkit.inventory.Inventory;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 
 public class PetsGui {
+    private final PetManager petManager;
+
+    public PetsGui (PetManager petManager) {
+        this.petManager = petManager;
+    }
 
     public Inventory openPets(Player player, int page) {
         Inventory gui = GadgetsGuiHelper.createBaseInventory(GadgetsGuiHelper.Gadgets.Pets);
@@ -20,7 +25,7 @@ public class PetsGui {
         pets = pets.subList(firstPet, lastPet);
         for (int i = 0; i < pets.size(); i++) {
             Pets pet = pets.get(i);
-            gui.setItem(GadgetsGuiHelper.freeSlots.get(i), ItemHelper.createPetItem(pet));
+            gui.setItem(GadgetsGuiHelper.freeSlots.get(i), ItemHelper.createPetItem(pet, petManager.getPlayerPets(player), player, petManager.getPetPrice(pet)));
         }
         if (page > 0) {
             gui.setItem(2, NavItems.PREVIOUS_ARROW);

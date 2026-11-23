@@ -56,6 +56,9 @@ permissions:
   lobby.alltitles:
     description: Allows the player to unlock all titles.
     default: false
+  lobby.allpets:
+    description: Allows the player to unlock all pets.
+    default: false
   
   team.team:
     description: marks the player as part of a team.

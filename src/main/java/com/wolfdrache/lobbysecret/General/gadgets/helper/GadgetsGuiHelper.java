@@ -12,7 +12,10 @@ import java.util.List;
 public class GadgetsGuiHelper {
     public enum Gadgets {
         Pets ("§6Haustiere", 10),
-        Titles ("§bTitel", 38);
+        Titles ("§bTitel", 38),
+        Armors ("§4Rüstungen", 19),
+        Effects ("§dEffekte", 28);
+
         public final String title;
         public final int slot;
         Gadgets(String title, int slot) {

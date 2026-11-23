@@ -80,6 +80,8 @@ public class LobbyProtectionListener implements Listener {
         int playTime = fileManager.getPlayTime(player);
         player.setStatistic(Statistic.PLAY_ONE_MINUTE, playTime);
         lobbyConfigManager.loadPlayerLobbyConfig(player);
+        petManager.loadPlayerPets(player);
+        petManager.spawnSelectedPet(player);
         titleManager.loadPlayerTitles(player);
         titleManager.summonSelectedTitle(player);
     }
@@ -94,7 +96,7 @@ public class LobbyProtectionListener implements Listener {
         LobbyBossBar.hideCurrentBossBar(player);
         fileManager.savePlayTime(player);
         lobbyConfigManager.savePlayerLobbyConfig(player, true);
-        petManager.removePet(player);
+        petManager.savePlayerPets(player, true);
         titleManager.savePlayerTitles(player, true);
         titleManager.deselectTitle(player);
     }

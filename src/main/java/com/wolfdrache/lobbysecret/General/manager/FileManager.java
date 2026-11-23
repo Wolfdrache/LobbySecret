@@ -8,9 +8,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
-import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -41,6 +42,7 @@ public class FileManager {
     private final File danceFloorsFile;
     private final File lobbyFile;
     private final File titlesFile;
+    private final File petPricesFile;
 
     public FileManager(LobbySecret plugin) {
         this.plugin = plugin;
@@ -50,6 +52,7 @@ public class FileManager {
         this.danceFloorsFile = new File(plugin.getDataFolder(), "dancefloors.yml");
         this.lobbyFile = new File(plugin.getDataFolder(), "lobby.yml");
         this.titlesFile = new File(plugin.getDataFolder(), "titles.yml");
+        this.petPricesFile = new File(plugin.getDataFolder(), "petPrices.yml");
     }
 
     public List<LobbySecretData> loadSecrets() {
@@ -426,6 +429,54 @@ public class FileManager {
         } else {
             config.set(path + ".selectedTitle", -1);
         }
+        try {
+            config.save(playerDataFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Integer getPetPrice(Pets pet) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(petPricesFile);
+        return config.getInt("petPrices." + pet.name(), 1000);
+    }
+
+    public PlayerPets loadPlayerPets(Player player) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = player.getUniqueId();
+        String path = uuid.toString() + ".lobbyPets";
+        String selectedPetStrg = config.getString(path + ".selectedPet", null);
+        Pets selectedPet = null;
+        if (selectedPetStrg != null) {
+            selectedPet = Pets.valueOf(selectedPetStrg);
+        }
+        List<String> unlockedPetStrgs = config.getStringList(path + ".unlockedPets");
+        List<Pets> unlockedPets = new ArrayList<>();
+        for (String petStrg : unlockedPetStrgs) {
+            try {
+                Pets pet = Pets.valueOf(petStrg);
+                unlockedPets.add(pet);
+            } catch (IllegalArgumentException e) {
+                plugin.getLogger().warning("Invalid pet name in player data for player " + player.getName() + ": " + petStrg);
+            }
+        }
+        return new PlayerPets(selectedPet, unlockedPets);
+    }
+
+    public void savePlayerPets(Player player, PlayerPets playerPets) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = player.getUniqueId();
+        String path = uuid.toString() + ".lobbyPets";
+        if (playerPets.selectedPet != null) {
+            config.set(path + ".selectedPet", playerPets.selectedPet.name());
+        } else {
+            config.set(path + ".selectedPet", null);
+        }
+        List<String> unlockedPetStrgs = new ArrayList<>();
+        for (Pets pet : playerPets.boughtPets) {
+            unlockedPetStrgs.add(pet.name());
+        }
+        config.set(path + ".unlockedPets", unlockedPetStrgs);
         try {
             config.save(playerDataFile);
         } catch (IOException e) {

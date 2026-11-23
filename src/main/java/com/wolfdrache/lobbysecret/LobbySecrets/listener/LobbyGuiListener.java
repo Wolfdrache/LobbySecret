@@ -183,7 +183,7 @@ public class LobbyGuiListener implements Listener {
         } else if (clickedItem.equals(ProfileItems.CONFIGURATION_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
         } else if (ItemHelper.isConfigurationItem(clickedItem)) {
-            configurationGui.handleConfigurationClick(player, clickedItem);
+            configurationGui.handleConfigurationClick(player, clickedItem, event.isLeftClick());
             openGui(LobbyInvHelper.LobbyInvType.CONFIGURATION, player, 0);
         } else if (clickedItem.equals(ProfileItems.ACHIEVEMENTS_ITEM)) {
             openGui(LobbyInvHelper.LobbyInvType.ACHIEVEMENTS, player, 0);

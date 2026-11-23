@@ -4,6 +4,7 @@ import com.wolfdrache.lobbysecret.General.gadgets.GadgetItems;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetsGui;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleGui;
@@ -37,7 +38,7 @@ public class GadgetsGuiListener implements Listener {
     public GadgetsGuiListener(PetManager petManager, TitleManager titleManager) {
         this.petManager = petManager;
         this.titleManager = titleManager;
-        this.petsGui = new PetsGui();
+        this.petsGui = new PetsGui(petManager);
         this.titleGui = new TitleGui(titleManager);
     }
 
@@ -49,6 +50,14 @@ public class GadgetsGuiListener implements Listener {
                 break;
             case Titles:
                 gui = titleGui.open(player, page);
+                break;
+            case Armors:
+                gui = GadgetsGuiHelper.createBaseInventory(GadgetsGuiHelper.Gadgets.Armors);
+                gui.setItem(23, GadgetItems.notImplementedItem);
+                break;
+            case Effects:
+                gui = GadgetsGuiHelper.createBaseInventory(GadgetsGuiHelper.Gadgets.Effects);
+                gui.setItem(23, GadgetItems.notImplementedItem);
                 break;
             default:
                 MessageHelper.sendMessage(player, "§cNoch nicht implementiert");
@@ -74,19 +83,27 @@ public class GadgetsGuiListener implements Listener {
         } else if (clickedItem.equals(GadgetItems.ggItem)) {
             player.performCommand("gg");
         } else if (clickedItem.equals(GadgetItems.armorItem)) {
-            MessageHelper.sendMessage(player, "§cNoch nicht implementiert");
+            openGui(player, 0, GadgetsGuiHelper.Gadgets.Armors);
         } else if (clickedItem.equals(GadgetItems.petsItem)) {
             openGui(player, 0, GadgetsGuiHelper.Gadgets.Pets);
         } else if (clickedItem.equals(GadgetItems.effectItem)) {
-            MessageHelper.sendMessage(player, "§cNoch nicht implementiert");
+            openGui(player, 0, GadgetsGuiHelper.Gadgets.Effects);
         } else if (clickedItem.equals(GadgetItems.titleItem)) {
             openGui(player, 0, GadgetsGuiHelper.Gadgets.Titles);
         } else if (data.gadgetType == GadgetsGuiHelper.Gadgets.Pets) {
             if (ItemHelper.isPetItem(clickedItem, null)) {
                 Pets pet = ItemHelper.getPetFromItem(clickedItem);
-                if (pet != null) {
+                if (pet == null) return;
+                PlayerPets playerPets = petManager.getPlayerPets(player);
+                if (playerPets.selectedPet == pet) {
+                    petManager.removePet(player);
+                    player.closeInventory();
+                } else if (playerPets.boughtPets.contains(pet) || petManager.getPetPrice(pet) <= 0 || player.hasPermission("lobby.allpets")) {
                     petManager.setPet(player, pet);
                     player.closeInventory();
+                } else {
+                    petManager.buyPet(player, pet);
+                    openGui(player, data.page, data.gadgetType);
                 }
             }
         } else if (data.gadgetType == GadgetsGuiHelper.Gadgets.Titles) {

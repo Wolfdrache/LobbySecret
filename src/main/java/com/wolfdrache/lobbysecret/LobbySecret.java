@@ -173,7 +173,7 @@ public class LobbySecret extends JavaPlugin {
         lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager);
 
         petFollowTimer = new PetFollowTimer();
-        petManager = new PetManager(lobbyManager, petFollowTimer);
+        petManager = new PetManager(lobbyManager, petFollowTimer, fileManager, coinManager);
         titleTimer = new TitleTimer();
         titleManager = new TitleManager(fileManager, titleTimer, coinManager, lobbyManager);
         gadgetsGuiListener = new GadgetsGuiListener(petManager, titleManager);

@@ -10,9 +10,9 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
+import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
-import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -457,12 +457,21 @@ public class ItemHelper {
         return LobbyConfigType.valueOf(meta.getPersistentDataContainer().get(lobbyConfigModeKey, PersistentDataType.STRING));
     }
 
-    public static ItemStack createPetItem(Pets pet) {
+    public static ItemStack createPetItem(Pets pet, PlayerPets playerPets, Player player, int price) {
         ItemStack item = new ItemStack(pet.displayMaterial);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(Helper.createComponent(pet.displayName));
             meta.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, pet.name());
+            List<Component> lore = new ArrayList<>();
+            if (playerPets.selectedPet != null && playerPets.selectedPet == pet) {
+                lore.add(Helper.createComponent("§aAusgewählt"));
+            } else if (playerPets.boughtPets.contains(pet) || price <= 0 || player.hasPermission("lobby.allpets")) {
+                lore.add(Helper.createComponent("§eFreigeschaltet"));
+            } else {
+                lore.add(Helper.createComponent("§7Preis§8: §6" + price + " Coins"));
+            }
+            meta.lore(lore);
             item.setItemMeta(meta);
         }
         return item;

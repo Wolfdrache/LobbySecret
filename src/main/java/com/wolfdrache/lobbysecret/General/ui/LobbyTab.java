@@ -95,7 +95,7 @@ public class LobbyTab {
                 if (otherPlayer == player) continue;
                 if (!playersToShow.contains(otherPlayer)) {
                     player.hidePlayer(LobbySecret.getInstance(), otherPlayer);
-                    Entity pet = petManager.getPlayerPet(otherPlayer);
+                    Entity pet = petManager.getPetForPlayer(otherPlayer);
                     if (pet != null) {
                         player.hideEntity(LobbySecret.getInstance(), pet);
                     }
@@ -105,7 +105,7 @@ public class LobbyTab {
                     }
                 } else {
                     player.showPlayer(LobbySecret.getInstance(), otherPlayer);
-                    Entity pet = petManager.getPlayerPet(otherPlayer);
+                    Entity pet = petManager.getPetForPlayer(otherPlayer);
                     if (pet != null) {
                         player.showEntity(LobbySecret.getInstance(), pet);
                     }
