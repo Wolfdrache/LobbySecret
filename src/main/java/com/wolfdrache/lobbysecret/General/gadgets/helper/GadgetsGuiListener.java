@@ -54,10 +54,12 @@ public class GadgetsGuiListener implements Listener {
             case Armors:
                 gui = GadgetsGuiHelper.createBaseInventory(GadgetsGuiHelper.Gadgets.Armors);
                 gui.setItem(23, GadgetItems.notImplementedItem);
+                player.openInventory(gui);
                 break;
             case Effects:
                 gui = GadgetsGuiHelper.createBaseInventory(GadgetsGuiHelper.Gadgets.Effects);
                 gui.setItem(23, GadgetItems.notImplementedItem);
+                player.openInventory(gui);
                 break;
             default:
                 MessageHelper.sendMessage(player, "§cNoch nicht implementiert");

@@ -4,12 +4,9 @@ main: com.wolfdrache.lobbysecret.LobbySecret
 api-version: 1.19
 description: A LobbySecret plugin for Minecraft 1.19.3
 author: Wolfdrache
-depend: [Vault, Party]
+depend: [Party]
 
 commands:
-  lobbysecretui:
-    description: Opens the LobbySecret UI
-    usage: /lobbysecretui
   lobby:
     description: Teleports the player to the lobby.
     usage: /lobby

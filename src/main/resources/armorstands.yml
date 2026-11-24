@@ -1,0 +1,181 @@
+rank:
+  1: 
+    location:
+      world: world
+      position: "-17.5 72 272.5 90"
+    headPose: "-27.70 5.43 0.0"
+    bodyPose: "0.0 0.93 0.0"
+    leftArmPose: "-130.0 0.0 50.0"
+    rightArmPose: "-105.0 90.0 10.0"
+    leftLegPose: "-1.0 0.0 -31.0"
+    rightLegPose: "0.0 0.0 30.0"
+    small: false
+    equipment:
+      chestplate:
+        type: DIAMOND_CHESTPLATE
+        enchanted: true
+      leggings:
+        type: DIAMOND_LEGGINGS
+      boots:
+        type: DIAMOND_BOOTS
+        enchanted: true
+      itemInMainHand:
+        type: DIAMOND_SWORD
+        enchanted: true
+      itemInOffHand:
+        type: ENCHANTED_GOLDEN_APPLE
+  2: 
+    location:
+      world: world
+      position: "-17.5 71.5 270.5 90"
+    headPose: "33.3 -5.37 0.0"
+    bodyPose: "0.0 -3.21 0.0"
+    leftArmPose: "-40.0 0.0 -10.0"
+    rightArmPose: "-45.0 0.0 10.0"
+    leftLegPose: "-1.0 0.0 -1.0"
+    rightLegPose: "1.0 0.0 1.0"
+    small: false
+    equipment:
+      chestplate:
+        type: IRON_CHESTPLATE
+      leggings:
+        type: GOLDEN_LEGGINGS
+      boots:
+        type: DIAMOND_BOOTS
+        enchanted: true
+      itemInMainHand:
+        type: BOW
+      itemInOffHand:
+        type: ARROW
+  3: 
+    location:
+      world: world
+      position: "-18.5 71 272.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE
+  4: 
+    location:
+      world: world
+      position: "-18.5 70.5 270.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE
+  5: 
+    location:
+      world: world
+      position: "-19.5 70 272.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE
+  6: 
+    location:
+      world: world
+      position: "-19.5 69.5 270.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE
+  7: 
+    location:
+      world: world
+      position: "-20.5 69 272.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE
+  8: 
+    location:
+      world: world
+      position: "-20.5 68.5 270.5 90"
+    headPose: "-30.0 -2.58 0.0"
+    bodyPose: "0.0 -4.87 0.0"
+    leftArmPose: "-100.0 0.0 -10.0"
+    rightArmPose: "-15.0 0.0 10.0"
+    leftLegPose: "-61.0 0.0 -1.0"
+    rightLegPose: "30.0 0.0 1.0"
+    small: true
+    equipment:
+      chestplate:
+        type: GOLDEN_CHESTPLATE
+      leggings:
+        type: IRON_LEGGINGS
+      boots:
+        type: CHAINMAIL_BOOTS
+      itemInMainHand:
+        type: GOLDEN_SWORD
+      itemInOffHand:
+        type: GOLDEN_APPLE

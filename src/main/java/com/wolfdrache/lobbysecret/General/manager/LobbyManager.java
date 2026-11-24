@@ -60,11 +60,9 @@ public class LobbyManager {
     public void toggleBuildMode(Player player) {
         if (isOutOfLobby(player.getLocation())) return;
         if (buildModePlayers.contains(player)) {
-            buildModePlayers.remove(player);
+            removeFromBuildMode(player);
             player.setGameMode(GameMode.ADVENTURE);
             giveLobbyItems(player);
-            MessageHelper.sendMessage(player, "§7Du bist nicht mehr im §cBaumodus§7."); 
-            LobbyBossBar.hideBuildModeBossBar(player);
         } else {
             buildModePlayers.add(player);
             player.setGameMode(GameMode.CREATIVE);
@@ -99,9 +97,6 @@ public class LobbyManager {
         Location lobbyLocation = fileManager.getLobbySpawn();
         if (lobbyLocation != null) {
             player.teleport(lobbyLocation);
-        }
-        if (isInBuildMode(player)) {
-            buildModePlayers.remove(player);
         }
         player.setGameMode(GameMode.ADVENTURE);
         giveLobbyItems(player);

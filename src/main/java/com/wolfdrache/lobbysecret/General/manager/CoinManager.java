@@ -1,38 +1,40 @@
 package com.wolfdrache.lobbysecret.General.manager;
 
+import com.wolfdrache.serverapi.coins.CoinService;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.lobbysecret.General.helper.MessageHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
-import net.milkbowl.vault.economy.Economy;
-
 public class CoinManager {
 
-    private final Economy economy;
+    private static CoinService coinService;
 
-    public CoinManager(Economy economy) {
-        this.economy = economy;
+    public CoinManager(CoinService coinService) {
+        CoinManager.coinService = coinService;
+    }
+
+    public static CoinService getCoinService() {
+        return coinService;
     }
 
     public void rewardPlayer(Player player, LobbySecretData secret) {
-        if (economy != null) {
-            economy.depositPlayer(player, secret.reward());
+        if (coinService.giveCoins(player, secret.reward())) {
             MessageHelper.sendMessage(player, "§eDu hast das Lobby-Secret Nummer " + secret.number() + " §3" + secret.name() + " §egefunden.");
             MessageHelper.sendMessage(player, "§eBelohnung: §3" + secret.reward() + " Coins §eerhalten.");
+        } else {
+            MessageHelper.sendMessage(player, "§cFehler beim Hinzufügen der Coins. Bitte wende dich an einen Administrator.");
         }
     }
 
-    public void removeCoins(Player player, int amount) {
-        if (economy != null) {
-            economy.withdrawPlayer(player, amount);
+    public boolean spendCoins(Player player, int amount) {
+        if (coinService.hasEnoughCoins(player, amount)) {
+            return coinService.spentCoins(player, amount);
         }
+        return false;
     }
 
     public int getCoins(Player player) {
-        if (economy != null) {
-            return (int) economy.getBalance(player);
-        }
-        return 0;
+        return coinService.getCoins(player);
     }
 }

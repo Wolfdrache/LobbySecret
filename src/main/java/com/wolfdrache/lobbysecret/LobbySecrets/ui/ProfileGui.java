@@ -34,8 +34,7 @@ public class ProfileGui {
         Inventory inventory = LobbyInvHelper.createBaseInventory(LobbyInvHelper.LobbyInvType.PROFILE, player);
         List<ItemStack> items = gameService.getStatsItems(player);
 
-        int coins = coinManager.getCoins(player);
-        inventory.setItem(21, ItemHelper.createCoinItem(coins));
+        inventory.setItem(21, ItemHelper.createCoinItem(player));
         inventory.setItem(23, ItemHelper.createPlayTimeItem(player));
         inventory.setItem(45, NavItems.PREVIOUS_ARROW);
         inventory.setItem(53, NavItems.NEXT_ARROW);

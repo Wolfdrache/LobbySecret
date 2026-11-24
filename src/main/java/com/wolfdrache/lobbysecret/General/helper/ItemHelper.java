@@ -13,6 +13,7 @@ import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
+import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -281,14 +282,22 @@ public class ItemHelper {
         return item;
     }
 
-    public static ItemStack createCoinItem(int coins) {
+    public static ItemStack createCoinItem(Player player) {
         ItemStack item = new ItemStack(Material.SUNFLOWER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.displayName(Helper.createComponent("§7Deine Coins§8:"));
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent(""));
-            lore.add(Helper.createComponent("§e" + format.format(coins)));
+
+            lore.add(Helper.createComponent("§7Coins: §6" + format.format(CoinManager.getCoinService().getCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent("§7Prozentuale Coins im Umlauf: §e" + CoinManager.getCoinService().getPercentage(player) + "%"));
+            lore.add(Helper.createComponent("§7Insgesamter Coin-Wert: §6" + format.format(CoinManager.getCoinService().getAllTimeCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent("§7Prozentualer Coin-Gesamtwert: §e" + CoinManager.getCoinService().getAllTimePercentage(player) + "%"));
+            lore.add(Helper.createComponent("§7Coins ausgegeben: §a" + format.format(CoinManager.getCoinService().getSpentCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent(""));
+            lore.add(Helper.createComponent("§7Alle Coins im Umlauf: §6" + format.format(CoinManager.getCoinService().getCoinsFromAllPlayers()) + " Coins."));
+            lore.add(Helper.createComponent("§7Gesamter Coin-Wert aller Spieler: §6" + format.format(CoinManager.getCoinService().getAllTimeCoinsFromAllPlayers()) + " Coins."));
             meta.lore(lore);
             item.setItemMeta(meta);
         }

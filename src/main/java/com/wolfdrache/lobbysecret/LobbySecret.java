@@ -5,6 +5,10 @@ import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleTimer;
 import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
+import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
+import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
+import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
+import com.wolfdrache.serverapi.coins.CoinService;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -32,8 +36,6 @@ import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 import com.wolfdrache.serverapi.reports.ReportService;
 
-import net.milkbowl.vault.economy.Economy;
-
 public class LobbySecret extends JavaPlugin {
 
     public static LobbySecret getInstance() {
@@ -41,13 +43,13 @@ public class LobbySecret extends JavaPlugin {
     }
     private static LobbySecret instance;
 
-    private Economy economy;
     private PartyService partyService;
     private FriendsService friendsService;
     private ReportService reportService;
     private GameService gameService;
     private ConfigurationService configurationService;
     private AchievementService achievementService;
+    private CoinService coinService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -80,12 +82,14 @@ public class LobbySecret extends JavaPlugin {
     private TabTimer tabTimer;
     private BossBarTimer bossBarTimer;
 
+    private CoinLeaderBoard coinLeaderBoard;
+
     @Override
     public void onEnable(){
         instance = this;
-        economy = setupService(Economy.class);
-        if (economy == null) {
-            getLogger().severe("Vault economy service not found! Disabling plugin.");
+        coinService = setupService(CoinService.class);
+        if (coinService == null) {
+            getLogger().severe("CoinService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -133,8 +137,8 @@ public class LobbySecret extends JavaPlugin {
         }
 
         fileManager = new FileManager(this);
-        coinManager = new CoinManager(economy);
-        
+        coinManager = new CoinManager(coinService);
+        coinLeaderBoard = new CoinLeaderBoard();
         secretManager = new SecretManager(fileManager, coinManager);
         
         lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager, achievementService);
@@ -153,6 +157,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(devToolsGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
+        getServer().getPluginManager().registerEvents(new CoinUpdateListener(coinLeaderBoard), this);
         
         Location npcLocation = fileManager.getNpcLocation();
         NpcHelper.summonArmorStandNpc(npcLocation);
@@ -229,6 +234,9 @@ public class LobbySecret extends JavaPlugin {
             tabTimer.stop();
             tabTimer = null;
         }
+
+        coinLeaderBoard.despawnArmorstands();
+
         getLogger().info("LobbySecret has been disabled!");
     }
 

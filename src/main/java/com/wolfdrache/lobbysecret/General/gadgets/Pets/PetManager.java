@@ -65,8 +65,7 @@ public class PetManager {
 
     public void buyPet(Player player, Pets pet) {
         int price = petPrices.get(pet);
-        if (coinManager.getCoins(player) >= price) {
-            coinManager.removeCoins(player, price);
+        if (coinManager.spendCoins(player, price)) {
             PlayerPets playerPetData = playerPets.get(player);
             playerPetData.boughtPets.add(pet);
             savePlayerPets(player, false);
@@ -95,6 +94,7 @@ public class PetManager {
             petEntity.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, player.getUniqueId().toString());
             if (petEntity instanceof LivingEntity livingEntity) {
                 livingEntity.setRemoveWhenFarAway(false);
+                livingEntity.setCollidable(false);
             }
             if (petEntity instanceof Mob mob) {
                 petFollowTimer.start(mob, player);

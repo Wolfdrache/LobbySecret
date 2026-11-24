@@ -98,8 +98,7 @@ public class TitleManager {
     }
 
     public void buyTitle(Player player, LobbyTitle title) {
-        if (coinManager.getCoins(player) >= title.price) {
-            coinManager.removeCoins(player, title.price);
+        if (coinManager.spendCoins(player, title.price)) {
             PlayerTitles playerTitles = playerTitlesMap.get(player);
             playerTitles.boughtTitles.add(title);
         }
