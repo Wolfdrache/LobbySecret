@@ -1,23 +1,23 @@
-package com.wolfdrache.lobbysecret.General.ui.teamui;
+package com.wolfdrache.lobbysecret.General.teamMenu.teamui;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 
-public class DevToolsGui implements Listener {
-    private static DevToolsGui instance;
+public class BuilderToolsGui implements Listener {
+    private static BuilderToolsGui instance;
 
-    public DevToolsGui() {
+    public BuilderToolsGui() {
         instance = this;
     }
 
@@ -25,33 +25,33 @@ public class DevToolsGui implements Listener {
         instance.openGui(player);
     }
 
-    private final Map<Player, Inventory> devInventories = new HashMap<>();
+    private final Map<Player, Inventory> builderInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = org.bukkit.Bukkit.createInventory(null, 27, Helper.createComponent("§9Dev §8Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§eBuilder §8Tools"));
         gui.setItem(22, NavItems.returnItem);
-        devInventories.put(player, gui);
+        builderInventories.put(player, gui);
         player.openInventory(gui);
     }
 
     @EventHandler 
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
-        if (!devInventories.containsKey(player)) return;
-        if (!event.getView().getTopInventory().equals(devInventories.get(player))) return;
+        if (!builderInventories.containsKey(player)) return;
+        if (!event.getView().getTopInventory().equals(builderInventories.get(player))) return;
         event.setCancelled(true);
-        ItemStack clickedItem = event.getCurrentItem();
+        org.bukkit.inventory.ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null) return;
         if (clickedItem.equals(NavItems.returnItem)) {
             TeamMenuGui.open(player);
         }
     }
 
-    @EventHandler 
+    @EventHandler
     public void onInventoryClose(InventoryCloseEvent event) {
         if (!(event.getPlayer() instanceof Player player)) return;
-        if (!devInventories.containsKey(player)) return;
-        if (!event.getView().getTopInventory().equals(devInventories.get(player))) return;
-        devInventories.remove(player);
+        if (!builderInventories.containsKey(player)) return;
+        if (!event.getView().getTopInventory().equals(builderInventories.get(player))) return;
+        builderInventories.remove(player);
     }
 }

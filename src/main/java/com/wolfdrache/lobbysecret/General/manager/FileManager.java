@@ -12,6 +12,8 @@ import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuManager;
 import org.bukkit.*;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
@@ -478,6 +480,40 @@ public class FileManager {
         config.set(path + ".unlockedPets", unlockedPetStrgs);
         try {
             config.save(playerDataFile);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public TeamMenuManager.TeamMemberConfig loadTeamMemberConfig(OfflinePlayer teamMember) {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = teamMember.getUniqueId();
+        String path = uuid.toString() + ".teamMemberConfig.onlineStatusVisibility";
+        String adminStrg = config.getString(path + ".admin", "ON");
+        TeamMenuItems.JoinMessageVisibility admin = TeamMenuItems.JoinMessageVisibility.valueOf(adminStrg);
+        String modStrg = config.getString(path + ".mod", "ON");
+        TeamMenuItems.JoinMessageVisibility mod = TeamMenuItems.JoinMessageVisibility.valueOf(modStrg);
+        String supStrg = config.getString(path + ".sup", "ON");
+        TeamMenuItems.JoinMessageVisibility sup = TeamMenuItems.JoinMessageVisibility.valueOf(supStrg);
+        String devStrg = config.getString(path + ".dev", "ON");
+        TeamMenuItems.JoinMessageVisibility dev = TeamMenuItems.JoinMessageVisibility.valueOf(devStrg);
+        String builderStrg = config.getString(path + ".builder", "ON");
+        TeamMenuItems.JoinMessageVisibility builder = TeamMenuItems.JoinMessageVisibility.valueOf(builderStrg);
+
+        return new TeamMenuManager.TeamMemberConfig(admin, mod, sup, dev, builder);
+    }
+
+    public void saveTeamMemberConfig(OfflinePlayer teamMember, TeamMenuManager.TeamMemberConfig config) {
+        YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(playerDataFile);
+        UUID uuid = teamMember.getUniqueId();
+        String path = uuid.toString() + ".teamMemberConfig.onlineStatusVisibility";
+        yamlConfig.set(path + ".admin", config.admin.name());
+        yamlConfig.set(path + ".mod", config.mod.name());
+        yamlConfig.set(path + ".sup", config.sup.name());
+        yamlConfig.set(path + ".dev", config.dev.name());
+        yamlConfig.set(path + ".builder", config.builder.name());
+        try {
+            yamlConfig.save(playerDataFile);
         } catch (IOException e) {
             e.printStackTrace();
         }

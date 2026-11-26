@@ -1,4 +1,4 @@
-package com.wolfdrache.lobbysecret.General.ui.teamui;
+package com.wolfdrache.lobbysecret.General.teamMenu.teamui;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
-import com.wolfdrache.lobbysecret.General.items.TeamMenuItems;
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 
 public class AdminToolsGui implements Listener {

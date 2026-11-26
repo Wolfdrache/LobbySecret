@@ -22,7 +22,7 @@ import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigGui;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import com.wolfdrache.lobbysecret.General.ui.TeleporterGui;
-import com.wolfdrache.lobbysecret.General.ui.teamui.TeamMenuGui;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.TeamMenuGui;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper.LobbyInvType;
 import com.wolfdrache.lobbysecret.LobbySecrets.listener.LobbyGuiListener;
 

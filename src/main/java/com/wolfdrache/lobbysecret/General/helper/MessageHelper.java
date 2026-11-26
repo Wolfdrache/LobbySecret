@@ -17,12 +17,24 @@ import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 
 public class MessageHelper {
-    private static final String prefix = "§3§lLobby §7» §e";
-    private static final String discordPrefix = "§5§lDiscord §7» §r";
-    private static final String teamPrefix = "§6§lTEAM §7» §r";
+    public enum Prefix {
+        LOBBY("§3§lLobby §7» §e"),
+        DISCORD("§5§lDiscord §7» §r"),
+        TEAM("§6§lTEAM §7» §r");
+
+        public final String prefix;
+
+        Prefix(String prefix) {
+            this.prefix = prefix;
+        }
+    }
 
     public static void sendMessage(Player player, String message) {
-        player.sendMessage(prefix + message);
+        player.sendMessage(Prefix.LOBBY.prefix + message);
+    }
+
+    public static void sendMessage(Player player, Prefix prefix, String message) {
+        player.sendMessage(prefix.prefix + message);
     }
     
     public static String formatNumber(int number) {
@@ -42,8 +54,8 @@ public class MessageHelper {
     }
 
     public static void sendDiscordLink(Player player, String discordLink) {
-        player.sendMessage(discordPrefix + "§7Wir haben auch einen §eDiscord Server§7!");
-        Component message = Helper.createComponent(discordPrefix + "§7Klicke ")
+        player.sendMessage(Prefix.DISCORD.prefix + "§7Wir haben auch einen §eDiscord Server§7!");
+        Component message = Helper.createComponent(Prefix.DISCORD.prefix + "§7Klicke ")
             .append(Helper.createComponent("§5§l§nhier")
                 .clickEvent(ClickEvent.openUrl(discordLink))
                 .hoverEvent(HoverEvent.showText(Helper.createComponent("§fKlicke, um weitergeleitet\nzu werden!"))))
@@ -52,7 +64,7 @@ public class MessageHelper {
     }
 
     public static void sendTeamMessage(Player player, String message) {
-        String fullMessage = teamPrefix + Helper.getPlayerRankName(player) + "§8: §r" + message;
+        String fullMessage = Prefix.TEAM.prefix + Helper.getPlayerRankName(player) + "§8: §r" + message;
         for (Player teamMember : new ArrayList<>(Bukkit.getOnlinePlayers().stream().filter(p -> p.hasPermission("team.team")).toList())) {
             teamMember.sendMessage(fullMessage);
         }

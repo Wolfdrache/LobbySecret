@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-import com.wolfdrache.lobbysecret.General.ui.teamui.*;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.*;
 
 public class TeamToolCommand implements TabExecutor {
     private enum TeamOption {

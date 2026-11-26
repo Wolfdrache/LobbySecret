@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.General.listener;
 
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuManager;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -31,14 +32,16 @@ public class LobbyProtectionListener implements Listener {
     private final LobbyConfigManager lobbyConfigManager;
     private final PetManager petManager;
     private final TitleManager titleManager;
+    private final TeamMenuManager teamMenuManager;
 
-    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager, PetManager petManager, TitleManager titleManager) {
+    public LobbyProtectionListener(LobbyManager lobbyManager, FileManager fileManager, LobbyScoreBoard lobbyScoreBoard, LobbyConfigManager lobbyConfigManager, PetManager petManager, TitleManager titleManager, TeamMenuManager teamMenuManager) {
         this.lobbyManager = lobbyManager;
         this.fileManager = fileManager;
         this.lobbyScoreBoard = lobbyScoreBoard;
         this.lobbyConfigManager = lobbyConfigManager;
         this.petManager = petManager;
         this.titleManager = titleManager;
+        this.teamMenuManager = teamMenuManager;
     }
 
     @EventHandler 
@@ -84,6 +87,9 @@ public class LobbyProtectionListener implements Listener {
         petManager.spawnSelectedPet(player);
         titleManager.loadPlayerTitles(player);
         titleManager.summonSelectedTitle(player);
+        if (player.hasPermission("team.team")) {
+            teamMenuManager.sentTeamMemberOnlineStatusMessage(player, true);
+        }
     }
 
     @EventHandler 
@@ -99,6 +105,9 @@ public class LobbyProtectionListener implements Listener {
         petManager.savePlayerPets(player, true);
         titleManager.savePlayerTitles(player, true);
         titleManager.deselectTitle(player);
+        if (player.hasPermission("team.team")) {
+            teamMenuManager.sentTeamMemberOnlineStatusMessage(player, false);
+        }
     }
 
     @EventHandler 

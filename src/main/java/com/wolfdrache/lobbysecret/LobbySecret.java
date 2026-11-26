@@ -6,6 +6,7 @@ import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleTimer;
 import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuManager;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.coins.CoinService;
@@ -23,7 +24,7 @@ import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigManager;
 import com.wolfdrache.lobbysecret.General.manager.*;
 import com.wolfdrache.lobbysecret.General.timer.*;
 import com.wolfdrache.lobbysecret.General.ui.*;
-import com.wolfdrache.lobbysecret.General.ui.teamui.*;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.*;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.listener.*;
@@ -62,6 +63,8 @@ public class LobbySecret extends JavaPlugin {
     private TitleTimer titleTimer;
     private GadgetsGuiListener gadgetsGuiListener;
 
+    private TeamMenuManager teamMenuManager;
+
     private LobbyGuiListener lobbyGuiListener;
     private TeleporterGui teleporterGui;
     private TeamMenuGui teamMenuGui;
@@ -69,6 +72,8 @@ public class LobbySecret extends JavaPlugin {
     private ModSupToolsGui modSupToolsGui;
     private BuilderToolsGui builderToolsGui;
     private DevToolsGui devToolsGui;
+    private OnlineStatusGui onlineStatusGui;
+
     private LobbyScoreBoard lobbyScoreBoard;
     private LobbyTab lobbyTab;
 
@@ -144,17 +149,20 @@ public class LobbySecret extends JavaPlugin {
         lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager, achievementService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
+        teamMenuManager = new TeamMenuManager(fileManager);
         teamMenuGui = new TeamMenuGui();
         adminToolsGui = new AdminToolsGui(lobbyManager);
         modSupToolsGui = new ModSupToolsGui(reportService);
         builderToolsGui = new BuilderToolsGui();
         devToolsGui = new DevToolsGui();
+        onlineStatusGui = new OnlineStatusGui(teamMenuManager);
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
         getServer().getPluginManager().registerEvents(teamMenuGui, this);
         getServer().getPluginManager().registerEvents(adminToolsGui, this);
         getServer().getPluginManager().registerEvents(modSupToolsGui, this);
         getServer().getPluginManager().registerEvents(builderToolsGui, this);
         getServer().getPluginManager().registerEvents(devToolsGui, this);
+        getServer().getPluginManager().registerEvents(onlineStatusGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
         getServer().getPluginManager().registerEvents(new HangingListener(lobbyManager), this);
         getServer().getPluginManager().registerEvents(new CoinUpdateListener(coinLeaderBoard), this);
@@ -190,7 +198,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(teleporterGui, this);
         getServer().getPluginManager().registerEvents(lobbyConfigGui, this);
         getServer().getPluginManager().registerEvents(gadgetsGuiListener, this);
-        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager, titleManager), this);
+        getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager, titleManager, teamMenuManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGuiListener, fileManager), this);
         
         gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
