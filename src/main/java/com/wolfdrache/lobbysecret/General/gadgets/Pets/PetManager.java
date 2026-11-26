@@ -1,10 +1,12 @@
 package com.wolfdrache.lobbysecret.General.gadgets.Pets;
 
 import com.wolfdrache.helper.Helper;
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.*;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -38,13 +40,14 @@ public class PetManager {
         PlayerPets playerPetData = playerPets.get(player);
         if (playerPetData.selectedPet == pet) {
             if (playerPetData.petEntity != null && !playerPetData.petEntity.isDead()) {
-                playerPetData.petEntity.remove();
+                removePet(player);
                 return;
             }
         }
         removePet(player);
         playerPetData.selectedPet = pet;
         spawnSelectedPet(player);
+        savePlayerPets(player, false);
     }
 
     public void loadPlayerPets(Player player) {
@@ -69,6 +72,7 @@ public class PetManager {
             PlayerPets playerPetData = playerPets.get(player);
             playerPetData.boughtPets.add(pet);
             savePlayerPets(player, false);
+            AchievementHelper.UpdateAchievementProgress(player, 0, AchievementHelper.AchievementType.PETS);
         }
     }
 
@@ -79,6 +83,7 @@ public class PetManager {
             petData.petEntity.remove();
         }
         petData.selectedPet = null;
+        savePlayerPets(player, false);
     }
 
     public void spawnSelectedPet(Player player) {
@@ -123,11 +128,46 @@ public class PetManager {
         return null;
     }
 
-    public PlayerPets getPlayerPets(Player player) {
-        return playerPets.get(player);
+    public PlayerPets getPlayerPets(OfflinePlayer player) {
+        if (player instanceof Player && playerPets.containsKey(player)) {
+            return playerPets.get(player);
+        }
+        return fileManager.loadPlayerPets(player);
     }
 
     public int getPetPrice(Pets pet) {
         return petPrices.getOrDefault(pet, 1000);
+    }
+
+    public int getAmountBoughtPets(OfflinePlayer player) {
+        if (player instanceof Player) {
+            if (((Player) player).hasPermission("lobby.allpets")) {
+                return getAmountBuyablePets();
+            }
+        }
+        PlayerPets playerPets = getPlayerPets(player);
+        int i = 0;
+        if (playerPets != null) {
+            for (Pets pet : playerPets.boughtPets) {
+                if (pet != null) {
+                    if (getPetPrice(pet) > 0) {
+                        i++;
+                    }
+                }
+            }
+        }
+        return i;
+    }
+
+    public int getAmountBuyablePets() {
+        int i = 0;
+        for (Pets pet : Pets.values()) {
+            if (pet != null) {
+                if (getPetPrice(pet) > 0) {
+                    i++;
+                }
+            }
+        }
+        return i;
     }
 }

@@ -18,7 +18,6 @@ import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
@@ -99,7 +98,7 @@ public class FileManager {
         return new Location(Bukkit.getWorld(worldName), x, y, z, (float) yaw, (float) pitch);
     }
 
-    public PlayerSecret loadPlayerSecret(Player player, List<LobbySecretData> allSecrets) {
+    public PlayerSecret loadPlayerSecret(OfflinePlayer player, List<LobbySecretData> allSecrets) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         String uuid = player.getUniqueId().toString();
         if (!config.contains(uuid)) {
@@ -118,7 +117,7 @@ public class FileManager {
         return new PlayerSecret(found);
     }
 
-    public void savePlayerSecret(Player player, PlayerSecret playerSecret) {
+    public void savePlayerSecret(OfflinePlayer player, PlayerSecret playerSecret) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         String uuid = player.getUniqueId().toString();
         List<Integer> foundIds = new ArrayList<>();
@@ -338,7 +337,7 @@ public class FileManager {
         }
     }
 
-    public PlayerLobbyConfig loadPlayerLobbyConfig(Player player) {
+    public PlayerLobbyConfig loadPlayerLobbyConfig(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbySettings";
@@ -349,7 +348,7 @@ public class FileManager {
         return new PlayerLobbyConfig(playerVisibility, scoreBoardVisibility );
     }
 
-    public void savePlayerLobbyConfig(Player player, PlayerLobbyConfig config) {
+    public void savePlayerLobbyConfig(OfflinePlayer player, PlayerLobbyConfig config) {
         YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbySettings";
@@ -390,7 +389,7 @@ public class FileManager {
         return titles;
     }
 
-    public PlayerTitles loadPlayerTitles(Player player, List<LobbyTitle> allTitles) {
+    public PlayerTitles loadPlayerTitles(OfflinePlayer player, List<LobbyTitle> allTitles) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbyTitles";
@@ -415,7 +414,7 @@ public class FileManager {
         return new PlayerTitles(selectedTitle, unlockedTitles);
     }
 
-    public void savePlayerTitles(Player player, PlayerTitles playerTitles) {
+    public void savePlayerTitles(OfflinePlayer player, PlayerTitles playerTitles) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbyTitles";
@@ -441,7 +440,7 @@ public class FileManager {
         return config.getInt("petPrices." + pet.name(), 1000);
     }
 
-    public PlayerPets loadPlayerPets(Player player) {
+    public PlayerPets loadPlayerPets(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbyPets";
@@ -463,7 +462,7 @@ public class FileManager {
         return new PlayerPets(selectedPet, unlockedPets);
     }
 
-    public void savePlayerPets(Player player, PlayerPets playerPets) {
+    public void savePlayerPets(OfflinePlayer player, PlayerPets playerPets) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
         String path = uuid.toString() + ".lobbyPets";

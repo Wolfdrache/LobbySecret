@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
@@ -338,6 +339,10 @@ public class LobbyGuiListener implements Listener {
     @EventHandler 
     public void onFriendsUpdate(FriendsUpdateEvent event) {
         Player player = event.getPlayer();
+        if (event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.FRIEND_REMOVED || event.getUpdateType() == FriendsUpdateEvent.FriendsUpdateType.REQUEST_ACCEPTED) {
+            AchievementHelper.UpdateAchievementProgress(player, 0, AchievementHelper.AchievementType.FRIEND);
+            AchievementHelper.UpdateAchievementProgress(event.getTarget(), 0, AchievementHelper.AchievementType.FRIEND);
+        }
         Data data = playerDataMap.get(player);
         if (data == null) return;
         if (data instanceof GuiData guiData) {

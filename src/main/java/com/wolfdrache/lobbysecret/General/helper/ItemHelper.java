@@ -85,7 +85,7 @@ public class ItemHelper {
             meta.displayName(Helper.createComponent("§7???"));
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent("§7Lobby-Secret Nummer #" + MessageHelper.formatNumber(secret.number())));
-            lore.add(Helper.createComponent("§7Belohnung: " + secret.reward() + " Coins"));
+            lore.add(Helper.createComponent("§7Belohnung: " + Helper.formatNumber(secret.reward()) + " Coins"));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
@@ -380,7 +380,7 @@ public class ItemHelper {
             meta.displayName(Helper.createComponent(category.getDisplayName()));
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent("§7Fortschritt§8:"));
-            lore.add(Helper.createComponent("§d" + amountDone + " §7von §d" + size));
+            lore.add(Helper.createComponent("§d" + Helper.formatNumber(amountDone) + " §7von §d" + Helper.formatNumber(size)));
             meta.lore(lore);
             item.setItemMeta(meta);
         }
@@ -407,7 +407,7 @@ public class ItemHelper {
             lore.add(Helper.createComponent("§7Status§8:"));
             if (completed) {
                 lore.add(Helper.createComponent("§aAbgeschlossen"));
-                lore.add(Helper.createComponent("§7Belohnung§8: §6" + achievement.getReward() + " Coins"));
+                lore.add(Helper.createComponent("§7Belohnung§8: §6" + Helper.formatNumber(achievement.getReward()) + " Coins"));
             } else {
                 AchievementProgress progress = category.getProgress(player);
                 int allNeeded = 0;
@@ -419,7 +419,7 @@ public class ItemHelper {
                     allNeeded += needed;
                     allProgress += progressValue;
                     String progressBar = achieved ? "§a" : "§c";
-                    progressBar += progressValue + "§8/§7" + needed + " ";
+                    progressBar += Helper.formatNumber(progressValue) + "§8/§7" + Helper.formatNumber(needed) + " ";
                     int percentage = MessageHelper.getPercentage(progressValue, needed);
                     progressBar += MessageHelper.percentageBar(percentage, 10);
                     lore.add(Helper.createComponent(progressBar));
@@ -478,7 +478,7 @@ public class ItemHelper {
             } else if (playerPets.boughtPets.contains(pet) || price <= 0 || player.hasPermission("lobby.allpets")) {
                 lore.add(Helper.createComponent("§eFreigeschaltet"));
             } else {
-                lore.add(Helper.createComponent("§7Preis§8: §6" + price + " Coins"));
+                lore.add(Helper.createComponent("§7Preis§8: §6" + Helper.formatNumber(price) + " Coins"));
             }
             meta.lore(lore);
             item.setItemMeta(meta);
@@ -516,7 +516,7 @@ public class ItemHelper {
             } else if (playerTitles.boughtTitles.contains(title) || title.price <= 0 || player.hasPermission("lobby.alltitles")) {
                 lore.add(Helper.createComponent("§eFreigeschaltet"));
             } else {
-                lore.add(Helper.createComponent("§7Preis§8: §6" + title.price + " Coins"));
+                lore.add(Helper.createComponent("§7Preis§8: §6" + Helper.formatNumber(title.price) + " Coins"));
             }
             meta.lore(lore);
             item.setItemMeta(meta);

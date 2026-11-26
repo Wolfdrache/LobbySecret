@@ -1,10 +1,12 @@
 package com.wolfdrache.lobbysecret.General.gadgets.Titles;
 
 import com.wolfdrache.helper.Helper;
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 import com.wolfdrache.lobbysecret.General.manager.FileManager;
 import com.wolfdrache.lobbysecret.General.manager.LobbyManager;
 import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -37,8 +39,11 @@ public class TitleManager {
         return availableTitles;
     }
 
-    public PlayerTitles getPlayerTitles(Player player) {
-        return playerTitlesMap.get(player);
+    public PlayerTitles getPlayerTitles(OfflinePlayer player) {
+        if (player instanceof Player && playerTitlesMap.containsKey(player)) {
+            return playerTitlesMap.get(player);
+        }
+        return fileManager.loadPlayerTitles(player, availableTitles);
     }
 
     public void loadPlayerTitles(Player player) {
@@ -68,12 +73,14 @@ public class TitleManager {
                 playerTitles.titleArmorStand = null;
             }
         }
+        savePlayerTitles(player, false);
     }
 
     public void selectTitle(Player player, LobbyTitle title) {
         PlayerTitles playerTitles = playerTitlesMap.get(player);
         playerTitles.selectedTitle = title;
         summonSelectedTitle(player);
+        savePlayerTitles(player, false);
     }
 
     public void summonSelectedTitle(Player player) {
@@ -101,6 +108,8 @@ public class TitleManager {
         if (coinManager.spendCoins(player, title.price)) {
             PlayerTitles playerTitles = playerTitlesMap.get(player);
             playerTitles.boughtTitles.add(title);
+            savePlayerTitles(player, false);
+            AchievementHelper.UpdateAchievementProgress(player, 0, AchievementHelper.AchievementType.TITLES);
         }
     }
 
@@ -114,5 +123,37 @@ public class TitleManager {
 
     public boolean isDisplayTitle(Entity entity) {
         return entity.getPersistentDataContainer().has(titleKey, PersistentDataType.STRING);
+    }
+
+    public Integer getAmountBoughtTitle(OfflinePlayer p) {
+        if (p instanceof Player) {
+            if (((Player) p).hasPermission("lobby.alltitles")) {
+                return getAmountBuyableTitle();
+            }
+        }
+        PlayerTitles playerTitles = getPlayerTitles(p);
+        int i = 0;
+        if (playerTitles != null) {
+            for (LobbyTitle title : playerTitles.boughtTitles) {
+                if (title != null) {
+                    if (title.price > 0) {
+                        i++;
+                    }
+                }
+            }
+        }
+        return i;
+    }
+
+    public Integer getAmountBuyableTitle() {
+        int i = 0;
+        for (LobbyTitle title : availableTitles) {
+            if (title != null) {
+                if (title.price > 0) {
+                    i++;
+                }
+            }
+        }
+        return i;
     }
 }

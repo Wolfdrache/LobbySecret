@@ -1,11 +1,11 @@
 package com.wolfdrache.lobbysecret;
 
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleTimer;
 import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
-import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.coins.CoinService;
@@ -216,6 +216,8 @@ public class LobbySecret extends JavaPlugin {
             if (petManager.isPet(entity)) entity.remove();
             if (titleManager.isDisplayTitle(entity)) entity.remove();
         }
+
+        AchievementHelper.init(achievementService, friendsService, coinService, secretManager, petManager, titleManager);
 
         getLogger().info("LobbySecret has been enabled!");
     }

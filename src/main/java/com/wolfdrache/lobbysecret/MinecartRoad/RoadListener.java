@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.MinecartRoad;
 
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import org.bukkit.Bukkit;
 import org.bukkit.Tag;
@@ -48,6 +49,7 @@ public class RoadListener implements Listener {
         if (road.end().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
+            AchievementHelper.UpdateAchievementProgress(player, 1, AchievementHelper.AchievementType.TRAIN);
             return;
         } else if (road.wrongWay().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);

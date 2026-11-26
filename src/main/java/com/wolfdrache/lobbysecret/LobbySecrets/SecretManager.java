@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.LobbySecrets;
 import java.util.*;
 
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
@@ -55,6 +56,14 @@ public class SecretManager {
     public void loadPlayerSecrets(Player player) {
         PlayerSecret playerSecret = fileManager.loadPlayerSecret(player, secrets);
         playerSecrets.put(player, playerSecret);
+    }
+
+    public PlayerSecret getPlayerSecrets(OfflinePlayer player) {
+        if (player instanceof Player && playerSecrets.containsKey(player)) {
+            return playerSecrets.get(player);
+        } else {
+            return fileManager.loadPlayerSecret(player, secrets);
+        }
     }
 
     public void savePlayerSecrets(Player player) {

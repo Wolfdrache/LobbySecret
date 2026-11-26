@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.LobbySecrets.listener;
 
+import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
@@ -45,6 +46,7 @@ public class LobbySecretListener implements Listener {
             if (distance <= secret.radius()) {
                 secretManager.playerFoundSecret(player, secret);
                 secretManager.savePlayerSecrets(player);
+                AchievementHelper.UpdateAchievementProgress(player, 0, AchievementHelper.AchievementType.SECRETS);
             }
         }
     }
