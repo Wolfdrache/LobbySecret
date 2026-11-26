@@ -41,6 +41,7 @@ public class TeamMenuItems {
 
     public static final ItemStack reportsItem = ItemHelper.createProfItem(Material.PAPER, "§cReports");
     public static final ItemStack lobbyBuildItem = ItemHelper.createProfItem(Material.BRICKS, "§6Lobby §eBuild");
+    public static final ItemStack editItem = ItemHelper.createProfItem(Material.GOLDEN_PICKAXE, "§eMap Edit");
 
     public static final ItemStack onlineStatusItem = Helper.createNamedItem(Material.HEART_OF_THE_SEA, "§3Online Status Updates");
 

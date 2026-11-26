@@ -7,9 +7,11 @@ import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
 import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuManager;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.BuilderToolsGui;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.coins.CoinService;
+import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -48,6 +50,7 @@ public class LobbySecret extends JavaPlugin {
     private FriendsService friendsService;
     private ReportService reportService;
     private GameService gameService;
+    private RoundService roundService;
     private ConfigurationService configurationService;
     private AchievementService achievementService;
     private CoinService coinService;
@@ -123,6 +126,12 @@ public class LobbySecret extends JavaPlugin {
         gameService = setupService(GameService.class);
         if (gameService == null) {
             getLogger().severe("GameService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        roundService = setupService(RoundService.class);
+        if (roundService == null) {
+            getLogger().severe("RoundService not found! Disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }

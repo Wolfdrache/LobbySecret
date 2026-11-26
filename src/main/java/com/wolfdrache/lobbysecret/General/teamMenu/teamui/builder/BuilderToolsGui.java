@@ -1,8 +1,10 @@
-package com.wolfdrache.lobbysecret.General.teamMenu.teamui;
+package com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.TeamMenuGui;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -29,6 +31,7 @@ public class BuilderToolsGui implements Listener {
 
     private void openGui(Player player) {
         Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§eBuilder §8Tools"));
+        gui.setItem(11, TeamMenuItems.editItem);
         gui.setItem(22, NavItems.returnItem);
         builderInventories.put(player, gui);
         player.openInventory(gui);
