@@ -340,6 +340,15 @@ public class ItemHelper {
         }
         return item;
     }
+    public static ItemStack createConfigurationIcon(ItemStack item, String displayName, ConfigurationKey configurationKey) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Helper.createComponent(displayName));
+            meta.getPersistentDataContainer().set(ItemHelper.configurationKey, PersistentDataType.STRING, configurationKey.name());
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
 
     public static ConfigurationKey getConfigurationKey(ItemStack item) {
         if (item.getItemMeta() != null) {

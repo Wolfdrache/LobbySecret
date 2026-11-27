@@ -195,8 +195,8 @@ public class LobbySecret extends JavaPlugin {
         
         floorTimer.startTimers();
         
-        lobbyConfigManager = new LobbyConfigManager(fileManager);
-        lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager);
+        lobbyConfigManager = new LobbyConfigManager(fileManager, configurationService);
+        lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager, configurationService);
 
         petFollowTimer = new PetFollowTimer();
         petManager = new PetManager(lobbyManager, petFollowTimer, fileManager, coinManager);

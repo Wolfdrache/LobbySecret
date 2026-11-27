@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.lobbyConfig;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -19,13 +20,16 @@ import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.LobbyConf
 
 public class LobbyConfigGui implements Listener {
     private final LobbyConfigManager lobbyConfigManager;
+    private final ConfigurationService configurationService;
 
     private final Map<Player, Inventory> playerInventories = new HashMap<>();
-    public LobbyConfigGui(LobbyConfigManager lobbyConfigManager) {
+    public LobbyConfigGui(LobbyConfigManager lobbyConfigManager, ConfigurationService configurationService) {
         this.lobbyConfigManager = lobbyConfigManager;
+        this.configurationService = configurationService;
     }
 
     public void open(Player player) {
+        ConfigurationService.Status friendOnlineStatus = configurationService.getFriendOnlineStatus(player);
         PlayerLobbyConfig playerLobbyConfig = lobbyConfigManager.getPlayerLobbyConfig(player);
         Inventory gui = Bukkit.createInventory(null, 36, Helper.createComponent("§3§lLobby§7§l-§b§lEinstellungen"));
         for (int i = 0; i < 9; i++)
@@ -37,17 +41,14 @@ public class LobbyConfigGui implements Listener {
         gui.setItem(17, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         gui.setItem(26, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
 
-        gui.setItem(10, LobbyConfigItems.PLAYER_VISIBILITY_ITEM);
-        gui.setItem(19, ItemHelper.createLobbyConfigItem(playerLobbyConfig.playerVisibility));
+        gui.setItem(11, LobbyConfigItems.PLAYER_VISIBILITY_ITEM);
+        gui.setItem(20, ItemHelper.createLobbyConfigItem(playerLobbyConfig.playerVisibility));
 
-        gui.setItem(12, LobbyConfigItems.SCOREBOARD_VISIBILITY_ITEM);
-        gui.setItem(21, ItemHelper.createLobbyConfigItem(playerLobbyConfig.scoreBoardVisibility));
+        gui.setItem(13, LobbyConfigItems.SCOREBOARD_VISIBILITY_ITEM);
+        gui.setItem(22, ItemHelper.createLobbyConfigItem(playerLobbyConfig.scoreBoardVisibility));
 
-        gui.setItem(14, LobbyConfigItems.NOT_IMPLEMENTED_ITEM);
-        gui.setItem(23, LobbyConfigItems.NOT_IMPLEMENTED_MODE);
-
-        gui.setItem(16, LobbyConfigItems.NOT_IMPLEMENTED_ITEM);
-        gui.setItem(25, LobbyConfigItems.NOT_IMPLEMENTED_MODE);
+        gui.setItem(15, LobbyConfigItems.FRIENDS_ONLINE_STATUS_CONFIGURATION_ITEM);
+        gui.setItem(24, ItemHelper.createConfigurationIcon(friendOnlineStatus.getMaterial(), friendOnlineStatus.getDisplayName(), ConfigurationService.ConfigurationKey.FRIEND_ONLINE_STATUS));
 
         playerInventories.put(player, gui);
         player.openInventory(gui);
@@ -61,11 +62,18 @@ public class LobbyConfigGui implements Listener {
         event.setCancelled(true);
         ItemStack clickedItem = event.getCurrentItem();
         if (clickedItem == null || clickedItem.getType() == Material.AIR) return;
-        if (!ItemHelper.isLobbyConfigItem(clickedItem)) return;
-        LobbyConfigType type = ItemHelper.getLobbyConfigType(clickedItem);
-        if (type == null) return;
-        lobbyConfigManager.rotatePlayerLobbyConfigType(player, type);
-        open(player);
+        if (ItemHelper.isLobbyConfigItem(clickedItem)) {
+            LobbyConfigType type = ItemHelper.getLobbyConfigType(clickedItem);
+            if (type == null) return;
+            lobbyConfigManager.rotatePlayerLobbyConfigType(player, type, event.isLeftClick());
+            open(player);
+        } else if (ItemHelper.isConfigurationItem(clickedItem)) {
+            ConfigurationService.ConfigurationKey key = ItemHelper.getConfigurationKey(clickedItem);
+            if (key != null) {
+                lobbyConfigManager.rotatePlayerApiConfigType(player, key, event.isLeftClick());
+                open(player);
+            }
+        }
     }
 
     @EventHandler 

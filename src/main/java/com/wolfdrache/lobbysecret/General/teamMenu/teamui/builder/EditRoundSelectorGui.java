@@ -8,6 +8,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.PluginData;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
+import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundStatusUpdateEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -17,8 +18,10 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -116,5 +119,18 @@ public class EditRoundSelectorGui implements Listener {
         Data data = playerDataMap.get(player);
         if (!event.getInventory().equals(data.gui)) return;
         playerDataMap.remove(player);
+    }
+
+    @EventHandler
+    public void onRoundUpdate(RoundStatusUpdateEvent event) {
+        Plugin plugin = event.getPlugin();
+        PluginData pluginData = roundService.getPluginDataForPlugin(plugin);
+        if (pluginData == null) return;
+        for (Player player : new HashSet<>(playerDataMap.keySet())) {
+            Data data = playerDataMap.get(player);
+            if (data.pluginData.equals(pluginData)) {
+                openGui(player, data.page, pluginData);
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.lobbyConfig;
 
+import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.LobbyConfigType;
@@ -12,11 +13,13 @@ import java.util.Map;
 
 public class LobbyConfigManager {
     private final FileManager fileManager;
+    private final ConfigurationService configurationService;
 
     private final Map<Player, PlayerLobbyConfig> playerConfigs = new HashMap<>();
 
-    public LobbyConfigManager(FileManager fileManager) {
+    public LobbyConfigManager(FileManager fileManager, ConfigurationService configurationService) {
         this.fileManager = fileManager;
+        this.configurationService = configurationService;
     }
 
     public PlayerLobbyConfig getPlayerLobbyConfig(Player player) {
@@ -41,16 +44,20 @@ public class LobbyConfigManager {
         }
     }
     
-    public void rotatePlayerLobbyConfigType(Player player, LobbyConfigType type) {
+    public void rotatePlayerLobbyConfigType(Player player, LobbyConfigType type, boolean forward) {
         PlayerLobbyConfig config = getPlayerLobbyConfig(player);
         switch (type) {
             case PLAYER_VISIBILITY:
-                config.playerVisibility = PlayerVisibility.values()[(config.playerVisibility.ordinal() + 1) % PlayerVisibility.values().length];
+                config.playerVisibility = PlayerVisibility.values()[(config.playerVisibility.ordinal() + (forward ? 1 : PlayerVisibility.values().length - 1)) % PlayerVisibility.values().length];
                 break;
             case SCOREBOARD_VISIBILITY:
-                config.scoreBoardVisibility = ScoreBoardVisibility.values()[(config.scoreBoardVisibility.ordinal() + 1) % ScoreBoardVisibility.values().length];
+                config.scoreBoardVisibility = ScoreBoardVisibility.values()[(config.scoreBoardVisibility.ordinal() + (forward ? 1 : ScoreBoardVisibility.values().length - 1)) % ScoreBoardVisibility.values().length];
                 break;
         }
         fileManager.savePlayerLobbyConfig(player, config);
+    }
+
+    public void rotatePlayerApiConfigType(Player player, ConfigurationService.ConfigurationKey key, boolean forward) {
+        configurationService.rotateStatus(player, key, forward);
     }
 }

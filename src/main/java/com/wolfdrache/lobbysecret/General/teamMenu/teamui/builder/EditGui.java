@@ -66,7 +66,7 @@ public class EditGui implements Listener {
         Map<Integer, PluginData> pluginSlotMap = new HashMap<>();
         for (int i = 0; i < plugins.size(); i++) {
             PluginData pluginData = plugins.get(i);
-            gui.setItem(contentSlots.get(i), pluginData.getDisplayItem());
+            gui.setItem(contentSlots.get(i), Helper.hideAttributes(pluginData.getDisplayItem()));
             pluginSlotMap.put(contentSlots.get(i), pluginData);
         }
         gui.setItem(27, page > 0 ? NavItems.PREVIOUS_ARROW : ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));

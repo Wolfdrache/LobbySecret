@@ -63,6 +63,8 @@ public class LobbyManager {
             removeFromBuildMode(player);
             player.setGameMode(GameMode.ADVENTURE);
             giveLobbyItems(player);
+            player.setLevel(0);
+            player.setExp(1.0f);
         } else {
             buildModePlayers.add(player);
             player.setGameMode(GameMode.CREATIVE);
@@ -98,10 +100,12 @@ public class LobbyManager {
         if (lobbyLocation != null) {
             player.teleport(lobbyLocation);
         }
-        player.setGameMode(GameMode.ADVENTURE);
-        giveLobbyItems(player);
-        player.setLevel(0);
-        player.setExp(1.0f);
+        if (!isInBuildMode(player)) {
+            player.setGameMode(GameMode.ADVENTURE);
+            giveLobbyItems(player);
+            player.setLevel(0);
+            player.setExp(1.0f);
+        }
     }
 
     public Map<Integer, ItemStack> getTeleporterItems() {
