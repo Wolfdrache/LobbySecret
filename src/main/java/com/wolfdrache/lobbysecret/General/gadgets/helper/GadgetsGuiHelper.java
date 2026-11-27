@@ -39,7 +39,7 @@ public class GadgetsGuiHelper {
         gui.setItem(gadget.slot, ItemHelper.createFillerItem(Material.LIME_STAINED_GLASS_PANE));
         gui.setItem(2, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
         gui.setItem(8, ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
-        gui.setItem(45, ItemHelper.createFillerItem(Material.BARRIER));
+        gui.setItem(45, GadgetItems.resetAllItem);
 
         gui.setItem(9, GadgetItems.petsItem);
         gui.setItem(18, GadgetItems.armorItem);

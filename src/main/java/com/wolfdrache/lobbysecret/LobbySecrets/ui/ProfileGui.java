@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.LobbySecrets.ui;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.wolfdrache.helper.Helper;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -10,18 +11,15 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
-import com.wolfdrache.lobbysecret.General.manager.CoinManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.serverapi.gamemodes.GameService;
 
 public class ProfileGui {
 
     private final GameService gameService;
-    private final CoinManager coinManager;
 
-    public ProfileGui(GameService gameService, CoinManager coinManager) {
+    public ProfileGui(GameService gameService) {
         this.gameService = gameService;
-        this.coinManager = coinManager;
     }
 
     private final List<Integer> statsSlots = new ArrayList<>(List.of(
@@ -51,7 +49,7 @@ public class ProfileGui {
             int normalizedPage = Math.floorMod(page, items.size());
             for (int i = 0; i < statsSlots.size(); i++) {
                 int statsIndex = Math.floorMod(i + normalizedPage, items.size());
-                inventory.setItem(statsSlots.get(i), items.get(statsIndex));
+                inventory.setItem(statsSlots.get(i), Helper.hideAttributes(items.get(statsIndex)));
             }
         }
 

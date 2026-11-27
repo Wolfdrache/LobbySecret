@@ -8,6 +8,8 @@ import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
 import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuManager;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.BuilderToolsGui;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditGui;
+import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditRoundSelectorGui;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.coins.CoinService;
@@ -155,7 +157,7 @@ public class LobbySecret extends JavaPlugin {
         coinLeaderBoard = new CoinLeaderBoard();
         secretManager = new SecretManager(fileManager, coinManager);
         
-        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, coinManager, achievementService);
+        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, achievementService);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         teamMenuManager = new TeamMenuManager(fileManager);
@@ -170,6 +172,8 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(adminToolsGui, this);
         getServer().getPluginManager().registerEvents(modSupToolsGui, this);
         getServer().getPluginManager().registerEvents(builderToolsGui, this);
+        getServer().getPluginManager().registerEvents(new EditGui(roundService), this);
+        getServer().getPluginManager().registerEvents(new EditRoundSelectorGui(roundService), this);
         getServer().getPluginManager().registerEvents(devToolsGui, this);
         getServer().getPluginManager().registerEvents(onlineStatusGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);

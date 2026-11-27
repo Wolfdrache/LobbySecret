@@ -9,7 +9,7 @@ import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
-
+import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -126,14 +126,14 @@ public class LobbyGuiListener implements Listener {
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, CoinManager coinManager, AchievementService achievementService) {
+    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, AchievementService achievementService) {
         this.friendsService = friendsService;
         this.partyService = partyService;
 
         this.lobbySecretGui = new LobbySecretGui(secretManager);
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
-        this.profileGui = new ProfileGui(gameService, coinManager);
+        this.profileGui = new ProfileGui(gameService);
         this.configurationGui = new ConfigurationGui(configurationService);
         this.achievementsGui = new AchievementsGui(achievementService);
     }

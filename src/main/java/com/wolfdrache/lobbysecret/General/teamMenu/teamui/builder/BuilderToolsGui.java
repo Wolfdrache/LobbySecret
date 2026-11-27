@@ -30,7 +30,7 @@ public class BuilderToolsGui implements Listener {
     private final Map<Player, Inventory> builderInventories = new HashMap<>();
 
     private void openGui(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§eBuilder §8Tools"));
+        Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§6Builder §8Tools"));
         gui.setItem(11, TeamMenuItems.editItem);
         gui.setItem(22, NavItems.returnItem);
         builderInventories.put(player, gui);
@@ -47,6 +47,8 @@ public class BuilderToolsGui implements Listener {
         if (clickedItem == null) return;
         if (clickedItem.equals(NavItems.returnItem)) {
             TeamMenuGui.open(player);
+        } else if (clickedItem.equals(TeamMenuItems.editItem)) {
+            EditGui.open(player);
         }
     }
 

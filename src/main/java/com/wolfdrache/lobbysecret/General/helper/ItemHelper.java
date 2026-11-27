@@ -115,6 +115,7 @@ public class ItemHelper {
             meta.lore(lore);
             item.setItemMeta(meta);
         }
+        Helper.hideAttributes(item);
         return item;
     }
 
@@ -384,6 +385,7 @@ public class ItemHelper {
             meta.lore(lore);
             item.setItemMeta(meta);
         }
+        Helper.hideAttributes(item);
         return item;
     }
 
@@ -434,6 +436,7 @@ public class ItemHelper {
             meta.lore(lore);
             item.setItemMeta(meta);
         }
+        Helper.hideAttributes(item);
         return item;
     }
 

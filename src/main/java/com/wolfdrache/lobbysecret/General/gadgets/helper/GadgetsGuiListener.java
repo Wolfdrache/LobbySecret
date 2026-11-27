@@ -92,6 +92,10 @@ public class GadgetsGuiListener implements Listener {
             openGui(player, 0, GadgetsGuiHelper.Gadgets.Effects);
         } else if (clickedItem.equals(GadgetItems.titleItem)) {
             openGui(player, 0, GadgetsGuiHelper.Gadgets.Titles);
+        } else if (clickedItem.equals(GadgetItems.resetAllItem)) {
+            petManager.removePet(player);
+            titleManager.deselectTitle(player);
+            player.closeInventory();
         } else if (data.gadgetType == GadgetsGuiHelper.Gadgets.Pets) {
             if (ItemHelper.isPetItem(clickedItem, null)) {
                 Pets pet = ItemHelper.getPetFromItem(clickedItem);

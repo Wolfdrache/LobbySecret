@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
@@ -261,6 +262,7 @@ public class FileManager {
                     }
                     lore = lore.stream().map(s -> s.replace("&", "§")).toList();
                     ItemStack item = ItemHelper.createTeleporterItem(material, name, developer, lore, teleport);
+                    Helper.hideAttributes(item);
                     items.put(slot, item);
                 }
             }
