@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.teamMenu.teamui;
 
+import com.wolfdrache.serverapi.reports.OpenReportsGuiEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -31,6 +32,7 @@ public class ModSupToolsGui implements Listener {
     }
 
     private final Map<Player, Inventory> modSupInventories = new HashMap<>();
+    private final Map<Player, Inventory> reportsGuiInventories = new HashMap<>();
 
     private void openGui(Player player) {
         Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§2Mod §aSupport §8Tools"));
@@ -61,5 +63,34 @@ public class ModSupToolsGui implements Listener {
         if (!modSupInventories.containsKey(player)) return;
         if (!event.getView().getTopInventory().equals(modSupInventories.get(player))) return;
         modSupInventories.remove(player);
+    }
+
+    @EventHandler
+    public void onReportsGuiOpen(OpenReportsGuiEvent event) {
+        Player player = event.getPlayer();
+        Inventory reportsGui = event.getInventory();
+        reportsGui.setItem(reportsGui.getSize() - 5, NavItems.returnItem);
+        reportsGuiInventories.put(player, reportsGui);
+    }
+
+    @EventHandler
+    public void onReportsGuiReturnClick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        if (!reportsGuiInventories.containsKey(player)) return;
+        if (!event.getView().getTopInventory().equals(reportsGuiInventories.get(player))) return;
+        event.setCancelled(true);
+        ItemStack clickedItem = event.getCurrentItem();
+        if (clickedItem == null) return;
+        if (clickedItem.equals(NavItems.returnItem)) {
+            ModSupToolsGui.open(player);
+        }
+    }
+
+    @EventHandler
+    public void onReportsGuiClose(InventoryCloseEvent event) {
+        if (!(event.getPlayer() instanceof Player player)) return;
+        if (!reportsGuiInventories.containsKey(player)) return;
+        if (!event.getInventory().equals(reportsGuiInventories.get(player))) return;
+        reportsGuiInventories.remove(player);
     }
 }

@@ -42,11 +42,21 @@ public class TeamMenuManager {
             TeamMemberConfig config = getConfig(teamMember);
             assert config != null;
             boolean showMessage = false;
-            if (player.hasPermission("team.admin") && config.admin == JoinMessageVisibility.ON) showMessage = true;
-            else if (player.hasPermission("team.mod") && config.mod == JoinMessageVisibility.ON) showMessage = true;
-            else if (player.hasPermission("team.sup") && config.sup == JoinMessageVisibility.ON) showMessage = true;
-            else if (player.hasPermission("team.dev") && config.dev == JoinMessageVisibility.ON) showMessage = true;
-            else if (player.hasPermission("team.builder") && config.builder == JoinMessageVisibility.ON) showMessage = true;
+            if (player.hasPermission("team.admin")) {
+                if (config.admin == JoinMessageVisibility.ON) showMessage = true;
+            }
+            else if (player.hasPermission("team.mod")) {
+                if (config.mod == JoinMessageVisibility.ON) showMessage = true;
+            }
+            else if (player.hasPermission("team.sup")) {
+                if (config.sup == JoinMessageVisibility.ON) showMessage = true;
+            }
+            else if (player.hasPermission("team.dev")) {
+                if (config.dev == JoinMessageVisibility.ON) showMessage = true;
+            }
+            else if (player.hasPermission("team.builder")) {
+                if (config.builder == JoinMessageVisibility.ON) showMessage = true;
+            }
             if (!showMessage) continue;
             MessageHelper.sendMessage(teamMember, MessageHelper.Prefix.TEAM, Helper.getPlayerRankName(player) + "§7 ist nun " + (joined ? "§aonline" : "§coffline") + "§7.");
         }

@@ -91,6 +91,7 @@ public class PetManager {
             return;
         }
         PlayerPets petData = playerPets.get(player);
+        if (petData == null) return;
         if (petData.selectedPet == null) return;
         if (petData.petEntity == null || petData.petEntity.isDead()) {
             Entity petEntity = player.getWorld().spawnEntity(player.getLocation(), petData.selectedPet.entityType);

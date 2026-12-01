@@ -60,8 +60,14 @@
         <dependency>
             <groupId>com.github.Wolfdrache.Party</groupId>
             <artifactId>party-api</artifactId>
-            <version>1b7a85e2b1</version>
+            <version>b8d6bd382d</version>
             <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.Wolfdrache.customGG</groupId>
+            <artifactId>customgg-api</artifactId>
+            <version>e85a22ed84</version>
         </dependency>
     </dependencies>
 </project>

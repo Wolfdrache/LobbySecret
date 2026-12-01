@@ -14,7 +14,9 @@ public class GadgetsGuiHelper {
         Pets ("§6Haustiere", 10),
         Titles ("§bTitel", 38),
         Armors ("§4Rüstungen", 19),
-        Effects ("§dEffekte", 28);
+        Effects ("§dEffekte", 28),
+        GG ("§aGG §8Anpassen", 39),
+        BG ("§cBG §8Anpassen", 40);
 
         public final String title;
         public final int slot;
@@ -46,6 +48,7 @@ public class GadgetsGuiHelper {
         gui.setItem(27, GadgetItems.effectItem);
         gui.setItem(47, GadgetItems.titleItem);
         gui.setItem(48, GadgetItems.ggItem);
+        gui.setItem(49, GadgetItems.bgItem);
         return gui;
     }
 }

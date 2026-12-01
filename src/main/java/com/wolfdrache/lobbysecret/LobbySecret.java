@@ -1,8 +1,10 @@
 package com.wolfdrache.lobbysecret;
 
+import com.wolfdrache.customggbg.api.CustomGgService;
 import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleTimer;
+import com.wolfdrache.lobbysecret.General.gadgets.customggbg.CustomGgManager;
 import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiListener;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetFollowTimer;
@@ -57,6 +59,8 @@ public class LobbySecret extends JavaPlugin {
     private AchievementService achievementService;
     private CoinService coinService;
 
+    private CustomGgService ggService;
+
     private FileManager fileManager;
     private CoinManager coinManager;
     private SecretManager secretManager;
@@ -66,6 +70,7 @@ public class LobbySecret extends JavaPlugin {
     private PetFollowTimer petFollowTimer;
     private TitleManager titleManager;
     private TitleTimer titleTimer;
+    private CustomGgManager ggManager;
     private GadgetsGuiListener gadgetsGuiListener;
 
     private TeamMenuManager teamMenuManager;
@@ -152,6 +157,13 @@ public class LobbySecret extends JavaPlugin {
             return;
         }
 
+        ggService = setupService(CustomGgService.class);
+        if (ggService == null) {
+            getLogger().severe("CustomGgService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         fileManager = new FileManager(this);
         coinManager = new CoinManager(coinService);
         coinLeaderBoard = new CoinLeaderBoard();
@@ -202,7 +214,8 @@ public class LobbySecret extends JavaPlugin {
         petManager = new PetManager(lobbyManager, petFollowTimer, fileManager, coinManager);
         titleTimer = new TitleTimer();
         titleManager = new TitleManager(fileManager, titleTimer, coinManager, lobbyManager);
-        gadgetsGuiListener = new GadgetsGuiListener(petManager, titleManager);
+        ggManager = new CustomGgManager(ggService, coinManager);
+        gadgetsGuiListener = new GadgetsGuiListener(petManager, titleManager, ggManager);
 
         lobbyScoreBoard = new LobbyScoreBoard(coinManager, lobbyConfigManager);
         lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService, petManager, titleManager);
