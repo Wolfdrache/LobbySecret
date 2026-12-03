@@ -49,14 +49,17 @@ public class InteractionListener implements Listener {
         ItemStack item = event.getItem();
         if (item == null) return;
         Player player = event.getPlayer();
+        if (item.isSimilar(NavItems.TEAM_MENU_ITEM)) {
+            event.setCancelled(true);
+            TeamMenuGui.open(player);
+            return;
+        }
         if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         if (lobbyManager.isInBuildMode(player)) return;
         if (item.equals(NavItems.TELEPORTER_ITEM)) {
             teleporterGui.open(player);
         } else if (ItemHelper.isNavItem(item, NavItems.NavMode.PROFILE)) {
             lobbyGuiListener.openGui(LobbyInvType.PROFILE, player, 0);
-        } else if (item.equals(NavItems.TEAM_MENU_ITEM)) {
-            TeamMenuGui.open(player);
         } else if (item.equals(NavItems.DISCORD_ITEM)) {
             String discordLink = fileManager.getDiscordLink();
             MessageHelper.sendDiscordLink(player, discordLink);

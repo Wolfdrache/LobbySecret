@@ -2,7 +2,6 @@ package com.wolfdrache.lobbysecret.General.achievements;
 
 import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
-import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
 import com.wolfdrache.serverapi.achievements.Achievement;

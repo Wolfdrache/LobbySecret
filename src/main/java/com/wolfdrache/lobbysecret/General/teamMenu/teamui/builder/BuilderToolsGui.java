@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.wolfdrache.aseAPI.ArmorstandEditorService;
 import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.TeamMenuGui;
 import org.bukkit.Bukkit;
@@ -18,9 +19,11 @@ import com.wolfdrache.lobbysecret.General.items.NavItems;
 
 public class BuilderToolsGui implements Listener {
     private static BuilderToolsGui instance;
+    private final ArmorstandEditorService aseService;
 
-    public BuilderToolsGui() {
+    public BuilderToolsGui(ArmorstandEditorService aseService) {
         instance = this;
+        this.aseService = aseService;
     }
 
     public static void open(Player player) {
@@ -32,6 +35,7 @@ public class BuilderToolsGui implements Listener {
     private void openGui(Player player) {
         Inventory gui = Bukkit.createInventory(null, 27, Helper.createComponent("§6Builder §8Tools"));
         gui.setItem(11, TeamMenuItems.editItem);
+        gui.setItem(15, aseService.getArmorstandEditorItem());
         gui.setItem(22, NavItems.returnItem);
         builderInventories.put(player, gui);
         player.openInventory(gui);
@@ -49,6 +53,8 @@ public class BuilderToolsGui implements Listener {
             TeamMenuGui.open(player);
         } else if (clickedItem.equals(TeamMenuItems.editItem)) {
             EditGui.open(player);
+        } else if (clickedItem.isSimilar(aseService.getArmorstandEditorItem())) {
+            aseService.givePlayerArmorstandEditorItem(player);
         }
     }
 

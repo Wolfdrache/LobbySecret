@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
-import org.jetbrains.annotations.Nullable;
 
 public class GadgetItems {
     public final static ItemStack petsItem = ItemHelper.createProfItem(Material.SADDLE, "§6Haustiere");

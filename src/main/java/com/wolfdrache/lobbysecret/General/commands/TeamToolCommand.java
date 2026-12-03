@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
+import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.BuilderToolsGui;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -19,7 +20,8 @@ public class TeamToolCommand implements TabExecutor {
         MOD ("team.mod", player -> { ModSupToolsGui.open(player); return null; }),
         SUP ("team.sup", player -> { ModSupToolsGui.open(player); return null; }),
         ADMIN ("team.admin", player -> { AdminToolsGui.open(player); return null; }),
-        TEAM ("team.team", player -> { TeamMenuGui.open(player); return null; });
+        TEAM ("team.team", player -> { TeamMenuGui.open(player); return null; }),
+        ITEM ("team.team", player -> { player.getInventory().addItem(NavItems.TEAM_MENU_ITEM.clone()); return null; });
 
         public final String permission;
         public final Function<Player, Void> action;

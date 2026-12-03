@@ -6,7 +6,6 @@ import org.bukkit.inventory.ItemStack;
 
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
-import org.jetbrains.annotations.Nullable;
 
 public class ProfileItems {
     public static final ItemStack SECRET_ITEM = ItemHelper.createProfItem(Material.TOTEM_OF_UNDYING, "§6Lobby Secrets");

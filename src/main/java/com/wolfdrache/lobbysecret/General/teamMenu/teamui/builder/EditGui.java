@@ -3,7 +3,6 @@ package com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder;
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
-import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.PluginData;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
@@ -16,7 +15,6 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 import java.util.HashMap;
 import java.util.List;

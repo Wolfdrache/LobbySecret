@@ -8,8 +8,6 @@ import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
-import com.wolfdrache.lobbysecret.General.manager.CoinManager;
-import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;

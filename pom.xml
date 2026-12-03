@@ -69,5 +69,10 @@
             <artifactId>customgg-api</artifactId>
             <version>e85a22ed84</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.Wolfdrache.ArmorstandEditor</groupId>
+            <artifactId>ase-api</artifactId>
+            <version>b47fcebcdd</version>
+        </dependency>
     </dependencies>
 </project>

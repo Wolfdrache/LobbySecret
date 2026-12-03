@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret;
 
+import com.wolfdrache.aseAPI.ArmorstandEditorService;
 import com.wolfdrache.customggbg.api.CustomGgService;
 import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
@@ -60,6 +61,7 @@ public class LobbySecret extends JavaPlugin {
     private CoinService coinService;
 
     private CustomGgService ggService;
+    private ArmorstandEditorService aseService;
 
     private FileManager fileManager;
     private CoinManager coinManager;
@@ -163,6 +165,12 @@ public class LobbySecret extends JavaPlugin {
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        aseService = setupService(ArmorstandEditorService.class);
+        if (aseService == null) {
+            getLogger().severe("ArmorstandEditorService not found! Disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
         fileManager = new FileManager(this);
         coinManager = new CoinManager(coinService);
@@ -176,7 +184,7 @@ public class LobbySecret extends JavaPlugin {
         teamMenuGui = new TeamMenuGui();
         adminToolsGui = new AdminToolsGui(lobbyManager);
         modSupToolsGui = new ModSupToolsGui(reportService);
-        builderToolsGui = new BuilderToolsGui();
+        builderToolsGui = new BuilderToolsGui(aseService);
         devToolsGui = new DevToolsGui();
         onlineStatusGui = new OnlineStatusGui(teamMenuManager);
         getServer().getPluginManager().registerEvents(lobbyGuiListener, this);
