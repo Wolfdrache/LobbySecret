@@ -26,18 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 public class EditRoundSelectorGui implements Listener {
-    private static class Data {
-        public final int page;
-        public final PluginData pluginData;
-        public final Map<Integer, IRound> roundToSlotMap;
-        public final Inventory gui;
-
-        public Data(int page, PluginData pluginData, Map<Integer, IRound> roundToSlotMap, Inventory gui) {
-            this.page = page;
-            this.pluginData = pluginData;
-            this.roundToSlotMap = roundToSlotMap;
-            this.gui = gui;
-        }
+    private record Data(int page, PluginData pluginData, Map<Integer, IRound> roundToSlotMap, Inventory gui) {
     }
     private final List<Integer> borderSlots = List.of(0, 1, 2, 3, 4, 5, 6, 7, 8,
             9, 17,

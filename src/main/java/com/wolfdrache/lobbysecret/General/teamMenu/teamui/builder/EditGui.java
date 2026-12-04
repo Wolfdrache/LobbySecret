@@ -21,16 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 public class EditGui implements Listener {
-    private static class Data {
-        public final int page;
-        public final Map<Integer, PluginData> pluginSlotMap;
-        public final Inventory gui;
-
-        public Data(int page, Map<Integer, PluginData> pluginSlotMap, Inventory gui) {
-            this.page = page;
-            this.pluginSlotMap = pluginSlotMap;
-            this.gui = gui;
-        }
+    private record Data(int page, Map<Integer, PluginData> pluginSlotMap, Inventory gui) {
     }
     private final List<Integer> borderSlots = List.of(0, 1, 2, 3, 4, 5, 6, 7, 8,
             9, 17,

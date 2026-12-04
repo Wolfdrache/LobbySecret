@@ -52,7 +52,6 @@ public class AdminToolsGui implements Listener {
         } else if (clickedItem.equals(TeamMenuItems.lobbyBuildItem)) {
             lobbyManager.toggleBuildMode(player);
             player.closeInventory();
-            return;
         }
     }
 }

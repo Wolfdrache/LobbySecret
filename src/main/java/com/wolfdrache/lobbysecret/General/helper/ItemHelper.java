@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-import javax.annotation.Nullable;
-
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
@@ -44,6 +42,7 @@ import com.wolfdrache.serverapi.achievements.Achievement.IAchievementType;
 import com.wolfdrache.serverapi.configuration.ConfigurationService.ConfigurationKey;
 
 import net.kyori.adventure.text.Component;
+import org.jetbrains.annotations.Nullable;
 
 public class ItemHelper {
     private static final NumberFormat format = NumberFormat.getInstance(Locale.GERMANY);
@@ -184,7 +183,7 @@ public class ItemHelper {
             meta.displayName(Helper.createComponent(displayName));
             meta.getPersistentDataContainer().set(navKey, PersistentDataType.STRING, navMode.name());
             if (navMode.isEnchanted) {
-                meta.addEnchant(Enchantment.DURABILITY, 1, true);
+                meta.addEnchant(Enchantment.UNBREAKING, 1, true);
                 meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
             }
             item.setItemMeta(meta);

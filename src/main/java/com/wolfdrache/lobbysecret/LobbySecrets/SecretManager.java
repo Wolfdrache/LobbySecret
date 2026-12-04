@@ -7,6 +7,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Sign;
+import org.bukkit.block.sign.Side;
 import org.bukkit.entity.Player;
 
 import com.wolfdrache.helper.Helper;
@@ -46,10 +47,10 @@ public class SecretManager {
             world.getBlockAt(secret.location()).setType(Material.SPRUCE_SIGN);
         }
         Sign sign = (Sign) world.getBlockAt(secret.location()).getState();
-        sign.line(0, Helper.createComponent("§f§k-§f----------§k-"));
-        sign.line(1, Helper.createComponent("§bSecret §e#" + MessageHelper.formatNumber(secret.number())));
-        sign.line(2, Helper.createComponent("§a" + secret.name()));
-        sign.line(3, Helper.createComponent("§f§k-§f----------§k-"));
+        sign.getSide(Side.FRONT).line(0, Helper.createComponent("§f§k-§f----------§k-"));
+        sign.getSide(Side.FRONT).line(1, Helper.createComponent("§bSecret §e#" + MessageHelper.formatNumber(secret.number())));
+        sign.getSide(Side.FRONT).line(2, Helper.createComponent("§a" + secret.name()));
+        sign.getSide(Side.FRONT).line(3, Helper.createComponent("§f§k-§f----------§k-"));
         sign.update();
     }
 

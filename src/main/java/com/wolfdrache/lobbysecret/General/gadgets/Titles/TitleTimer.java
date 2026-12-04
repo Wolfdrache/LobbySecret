@@ -2,27 +2,20 @@ package com.wolfdrache.lobbysecret.General.gadgets.Titles;
 
 import com.wolfdrache.lobbysecret.LobbySecret;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class TitleTimer {
-    private static class TimerData {
-        public final ArmorStand displayTitle;
-        public final BukkitTask task;
-
-        public TimerData(ArmorStand displayTitle, BukkitTask task) {
-            this.displayTitle = displayTitle;
-            this.task = task;
-        }
+    private record TimerData(TextDisplay displayTitle, BukkitTask task) {
     }
 
     private final Map<Player, TimerData> titleTasks = new HashMap<>();
 
-    public void start(Player player, ArmorStand armorStand) {
+    public void start(Player player, TextDisplay armorStand) {
         if (titleTasks.containsKey(player)) {
             titleTasks.get(player).task.cancel();
         }

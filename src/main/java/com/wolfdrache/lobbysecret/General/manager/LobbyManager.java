@@ -22,30 +22,30 @@ public class LobbyManager {
     private final Map<Integer, ItemStack> teleporterItems = new HashMap<>();
 
     private final Map<Integer, Function<Player, ItemStack>> teamHotbar = Map.of(
-        0, player -> NavItems.TELEPORTER_ITEM,
-        1, player -> NavItems.MUSIC_ITEM,
+        0, _ -> NavItems.TELEPORTER_ITEM,
+        1, _ -> NavItems.MUSIC_ITEM,
         3, NavItems::NICK_ITEM,
-        4, player -> NavItems.TEAM_MENU_ITEM,
-        5, player -> NavItems.GADGETS_ITEM,
+        4, _ -> NavItems.TEAM_MENU_ITEM,
+        5, _ -> NavItems.GADGETS_ITEM,
         7, NavItems::PROFILE_ITEM,
-        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+        8, _ -> NavItems.LOBBY_SETTINGS_ITEM
     );
     private final Map<Integer, Function<Player, ItemStack>> defaultHotbar = Map.of(
-        0, player -> NavItems.TELEPORTER_ITEM,
-        1, player -> NavItems.DISCORD_ITEM,
-        3, player -> NavItems.MUSIC_ITEM,
-        5, player -> NavItems.GADGETS_ITEM,
+        0, _ -> NavItems.TELEPORTER_ITEM,
+        1, _ -> NavItems.DISCORD_ITEM,
+        3, _ -> NavItems.MUSIC_ITEM,
+        5, _ -> NavItems.GADGETS_ITEM,
         7, NavItems::PROFILE_ITEM,
-        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+        8, _ -> NavItems.LOBBY_SETTINGS_ITEM
     );
     private final Map<Integer, Function<Player, ItemStack>> vipHotbar = Map.of(
-        0, player -> NavItems.TELEPORTER_ITEM,
-        1, player -> NavItems.DISCORD_ITEM,
+        0, _ -> NavItems.TELEPORTER_ITEM,
+        1, _ -> NavItems.DISCORD_ITEM,
         3, NavItems::NICK_ITEM,
-        4, player -> NavItems.MUSIC_ITEM,
-        5, player -> NavItems.GADGETS_ITEM,
+        4, _ -> NavItems.MUSIC_ITEM,
+        5, _ -> NavItems.GADGETS_ITEM,
         7, NavItems::PROFILE_ITEM,
-        8, player -> NavItems.LOBBY_SETTINGS_ITEM
+        8, _ -> NavItems.LOBBY_SETTINGS_ITEM
     );
 
     public LobbyManager(FileManager fileManager) {

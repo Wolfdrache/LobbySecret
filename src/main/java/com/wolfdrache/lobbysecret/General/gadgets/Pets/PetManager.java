@@ -99,11 +99,11 @@ public class PetManager {
             petEntity.customName(Helper.createComponent(Helper.getPlayerRankName(player)));
             petEntity.getPersistentDataContainer().set(petKey, PersistentDataType.STRING, player.getUniqueId().toString());
             if (petEntity instanceof LivingEntity livingEntity) {
-                livingEntity.setRemoveWhenFarAway(false);
                 livingEntity.setCollidable(false);
             }
             if (petEntity instanceof Mob mob) {
                 petFollowTimer.start(mob, player);
+                mob.setPersistenceRequired(true);
             }
             if (petEntity instanceof Zombie zombie) {
                 zombie.setShouldBurnInDay(false);

@@ -10,10 +10,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDismountEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleMoveEvent;
 import org.bukkit.util.Vector;
-import org.spigotmc.event.entity.EntityDismountEvent;
 
 public class RoadListener implements Listener {
     private final RoadManager roadManager;
@@ -27,6 +27,7 @@ public class RoadListener implements Listener {
         Player player = event.getPlayer();
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block block = event.getClickedBlock();
+        assert block != null;
         if (!(Tag.BUTTONS.isTagged(block.getType()))) return;
         RoadModel road = roadManager.getRoad(block.getLocation());
         if (road == null) return;
@@ -37,7 +38,7 @@ public class RoadListener implements Listener {
     public void onRideMonitor(VehicleMoveEvent event) {
         if (!(event.getVehicle() instanceof Minecart minecart)) return;
         if (!event.getVehicle().getScoreboardTags().contains(roadManager.ROAD_MINECART_TAG)) return;
-        Player player = (Player) minecart.getPassengers().get(0);
+        Player player = (Player) minecart.getPassengers().getFirst();
         RoadModel road = roadManager.activeRides.get(player);
         
         Vector vector = minecart.getVelocity();
@@ -50,11 +51,9 @@ public class RoadListener implements Listener {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
             AchievementHelper.UpdateAchievementProgress(player, 1, AchievementHelper.AchievementType.TRAIN);
-            return;
         } else if (road.wrongWay().distance(minecart.getLocation()) < 0.05) {
             roadManager.activeRides.remove(player);
             minecart.removePassenger(player);
-            return;
         }
     }
 

@@ -1,8 +1,8 @@
 name: LobbySecret
 version: ${project.version}
 main: com.wolfdrache.lobbysecret.LobbySecret
-api-version: 1.19
-description: A LobbySecret plugin for Minecraft 1.19.3
+api-version: 26.3
+description: A LobbySecret plugin for Minecraft 26.3 Paper
 author: Wolfdrache
 depend: [Party, CustomGgBg, ArmorstandEditor]
 

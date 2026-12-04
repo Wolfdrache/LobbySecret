@@ -45,7 +45,7 @@ public class AchievementsGui {
             for (int i = 0; i < categories.size(); i++) {
                 AchievementCategory category = categories.get(i);
                 inventory.setItem(categorySlots.get(i), ItemHelper.createAchievementCategoryItem(category, achievementsService.getAmountDone(player, category), achievementsService.getAchievements(category).size()));
-                playerCategoryMap.computeIfAbsent(player, k -> new HashMap<>()).put(categorySlots.get(i), category);
+                playerCategoryMap.computeIfAbsent(player, _ -> new HashMap<>()).put(categorySlots.get(i), category);
             }
         } else {
             inventory.setItem(31, ItemHelper.createProfItem(Material.BARRIER, "§cEs gibt keine Erfolge"));

@@ -2,11 +2,7 @@ package com.wolfdrache.lobbysecret.General.manager;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
@@ -86,7 +82,7 @@ public class FileManager {
                 }
             }
         }
-        secrets.sort((a, b) -> Integer.compare(a.number(), b.number()));
+        secrets.sort(Comparator.comparingInt(LobbySecretData::number));
         return secrets;
     }
 
@@ -204,27 +200,28 @@ public class FileManager {
         Location location = readLocation(locationString);
         World world = plugin.getServer().getWorld(config.getString("worldName"));
         if (world == null) {
-            world = plugin.getServer().getWorlds().get(0);
+            world = plugin.getServer().getWorlds().getFirst();
         }
         world.setAutoSave(true);
-        world.setGameRule(GameRule.ANNOUNCE_ADVANCEMENTS, false);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.SPAWN_RADIUS, 0);
-        world.setGameRule(GameRule.DO_FIRE_TICK, false);
-        world.setGameRule(GameRule.DO_TILE_DROPS, false);
-        world.setGameRule(GameRule.KEEP_INVENTORY, true);
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, true);
-        world.setGameRule(GameRule.DISABLE_RAIDS, true);
-        world.setGameRule(GameRule.DO_INSOMNIA, false);
-        world.setGameRule(GameRule.COMMAND_BLOCK_OUTPUT, false);
-        world.setGameRule(GameRule.LOG_ADMIN_COMMANDS, false);
-        world.setGameRule(GameRule.SHOW_DEATH_MESSAGES, false);
-        world.setGameRule(GameRule.MOB_GRIEFING, false);
-        world.setGameRule(GameRule.NATURAL_REGENERATION, true);
-        world.setGameRule(GameRule.SEND_COMMAND_FEEDBACK, false);
-        world.setGameRule(GameRule.RANDOM_TICK_SPEED, 0);
+        world.setGameRule(GameRules.SHOW_ADVANCEMENT_MESSAGES, false);
+        world.setGameRule(GameRules.ADVANCE_TIME, false);
+        world.setGameRule(GameRules.ADVANCE_WEATHER, false);
+        world.setGameRule(GameRules.SPAWN_MOBS, false);
+        world.setGameRule(GameRules.RESPAWN_RADIUS, 0);
+        world.setGameRule(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER, 0);
+        world.setGameRule(GameRules.BLOCK_DROPS, false);
+        world.setGameRule(GameRules.KEEP_INVENTORY, true);
+        world.setGameRule(GameRules.IMMEDIATE_RESPAWN, true);
+        world.setGameRule(GameRules.RAIDS, false);
+        world.setGameRule(GameRules.SPAWN_PHANTOMS, false);
+        world.setGameRule(GameRules.COMMAND_BLOCK_OUTPUT, false);
+        world.setGameRule(GameRules.LOG_ADMIN_COMMANDS, false);
+        world.setGameRule(GameRules.SHOW_DEATH_MESSAGES, false);
+        world.setGameRule(GameRules.MOB_GRIEFING, false);
+        world.setGameRule(GameRules.NATURAL_HEALTH_REGENERATION, true);
+        world.setGameRule(GameRules.SEND_COMMAND_FEEDBACK, false);
+        world.setGameRule(GameRules.RANDOM_TICK_SPEED, 0);
+        world.setGameRule(GameRules.LOCATOR_BAR, false);
         world.setDifficulty(Difficulty.EASY);
         location.setWorld(world);
         return location;
@@ -327,13 +324,13 @@ public class FileManager {
     public int getPlayTime(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        return config.getInt(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
+        return config.getInt(uuid + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
     }
 
     public void savePlayTime(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        config.set(uuid.toString() + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
+        config.set(uuid + ".playTime", player.getStatistic(Statistic.PLAY_ONE_MINUTE));
         try {
             config.save(playerDataFile);
         } catch (IOException e) {
@@ -344,7 +341,7 @@ public class FileManager {
     public PlayerLobbyConfig loadPlayerLobbyConfig(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbySettings";
+        String path = uuid + ".lobbySettings";
         String playerVisibilityStrg = config.getString(path + ".playerVisibility", "ALL");
         PlayerVisibility playerVisibility = PlayerVisibility.valueOf(playerVisibilityStrg);
         String scoreBoardVisibilityStrg = config.getString(path + ".scoreBoardVisibility", "ON");
@@ -355,7 +352,7 @@ public class FileManager {
     public void savePlayerLobbyConfig(OfflinePlayer player, PlayerLobbyConfig config) {
         YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbySettings";
+        String path = uuid + ".lobbySettings";
         yamlConfig.set(path + ".playerVisibility", config.playerVisibility.name());
         yamlConfig.set(path + ".scoreBoardVisibility", config.scoreBoardVisibility.name());
         try {
@@ -396,7 +393,7 @@ public class FileManager {
     public PlayerTitles loadPlayerTitles(OfflinePlayer player, List<LobbyTitle> allTitles) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbyTitles";
+        String path = uuid + ".lobbyTitles";
         List<Integer> unlockedTitleIds = config.getIntegerList(path + ".unlockedTitles");
         List<LobbyTitle> unlockedTitles = new ArrayList<>();
         for (Integer id : unlockedTitleIds) {
@@ -421,7 +418,7 @@ public class FileManager {
     public void savePlayerTitles(OfflinePlayer player, PlayerTitles playerTitles) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbyTitles";
+        String path = uuid + ".lobbyTitles";
         List<Integer> unlockedTitleIds = new ArrayList<>();
         for (LobbyTitle title : playerTitles.boughtTitles) {
             unlockedTitleIds.add(title.id);
@@ -447,7 +444,7 @@ public class FileManager {
     public PlayerPets loadPlayerPets(OfflinePlayer player) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbyPets";
+        String path = uuid + ".lobbyPets";
         String selectedPetStrg = config.getString(path + ".selectedPet", null);
         Pets selectedPet = null;
         if (selectedPetStrg != null) {
@@ -469,7 +466,7 @@ public class FileManager {
     public void savePlayerPets(OfflinePlayer player, PlayerPets playerPets) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = player.getUniqueId();
-        String path = uuid.toString() + ".lobbyPets";
+        String path = uuid + ".lobbyPets";
         if (playerPets.selectedPet != null) {
             config.set(path + ".selectedPet", playerPets.selectedPet.name());
         } else {
@@ -490,7 +487,7 @@ public class FileManager {
     public TeamMenuManager.TeamMemberConfig loadTeamMemberConfig(OfflinePlayer teamMember) {
         YamlConfiguration config = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = teamMember.getUniqueId();
-        String path = uuid.toString() + ".teamMemberConfig.onlineStatusVisibility";
+        String path = uuid + ".teamMemberConfig.onlineStatusVisibility";
         String adminStrg = config.getString(path + ".admin", "ON");
         TeamMenuItems.JoinMessageVisibility admin = TeamMenuItems.JoinMessageVisibility.valueOf(adminStrg);
         String modStrg = config.getString(path + ".mod", "ON");
@@ -508,7 +505,7 @@ public class FileManager {
     public void saveTeamMemberConfig(OfflinePlayer teamMember, TeamMenuManager.TeamMemberConfig config) {
         YamlConfiguration yamlConfig = YamlConfiguration.loadConfiguration(playerDataFile);
         UUID uuid = teamMember.getUniqueId();
-        String path = uuid.toString() + ".teamMemberConfig.onlineStatusVisibility";
+        String path = uuid + ".teamMemberConfig.onlineStatusVisibility";
         yamlConfig.set(path + ".admin", config.admin.name());
         yamlConfig.set(path + ".mod", config.mod.name());
         yamlConfig.set(path + ".sup", config.sup.name());

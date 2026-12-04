@@ -24,7 +24,7 @@ public class TeamMenuItems {
         return Helper.hideAttributes(Helper.createItemWithLore(material, displayName, lore));
     }
 
-    public static enum JoinMessageVisibility {
+    public enum JoinMessageVisibility {
         ON (Material.LIME_DYE, "§aAn"),
         OFF (Material.GRAY_DYE, "§7Aus");
 
@@ -42,7 +42,7 @@ public class TeamMenuItems {
         }
     }
 
-    public static enum RankKey {
+    public enum RankKey {
         Admin, Mod, Sup, Dev, Builder
     }
     private static final NamespacedKey onlineStatusKey = new NamespacedKey("lobbysecret", "online_status");

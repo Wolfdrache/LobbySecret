@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.General.commands;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -152,7 +153,7 @@ public class LobbyAdminCommand implements TabExecutor {
                         .limit(50) // Limit suggestions to avoid spam
                         .toList();
                 } else if (args[1].equalsIgnoreCase("player")) {
-                    return List.of(Bukkit.getOfflinePlayers()).stream()
+                    return Stream.of(Bukkit.getOfflinePlayers())
                         .map(OfflinePlayer::getName)
                         .filter(name -> name.toLowerCase().startsWith(args[2].toLowerCase()))
                         .toList();

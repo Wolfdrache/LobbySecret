@@ -75,7 +75,7 @@ public class HangingListener implements Listener {
             boat.teleport(event.getFrom());
             return;
         }
-        if (!(boat.getPassengers().get(0) instanceof Player driver)) {
+        if (!(boat.getPassengers().getFirst() instanceof Player driver)) {
             boat.teleport(event.getFrom());
             return;
         }

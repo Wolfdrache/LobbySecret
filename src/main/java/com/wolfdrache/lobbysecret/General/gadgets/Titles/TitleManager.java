@@ -10,6 +10,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataType;
 
 import java.util.HashMap;
@@ -57,8 +58,8 @@ public class TitleManager {
             fileManager.savePlayerTitles(player, playerTitles);
             if (removeAfter) {
                 playerTitlesMap.remove(player);
-                if (playerTitles.titleArmorStand != null) {
-                    playerTitles.titleArmorStand.remove();
+                if (playerTitles.titleDisplay != null) {
+                    playerTitles.titleDisplay.remove();
                 }
             }
         }
@@ -68,9 +69,9 @@ public class TitleManager {
         PlayerTitles playerTitles = playerTitlesMap.get(player);
         if (playerTitles != null) {
             playerTitles.selectedTitle = null;
-            if (playerTitles.titleArmorStand != null) {
-                playerTitles.titleArmorStand.remove();
-                playerTitles.titleArmorStand = null;
+            if (playerTitles.titleDisplay != null) {
+                playerTitles.titleDisplay.remove();
+                playerTitles.titleDisplay = null;
             }
         }
         savePlayerTitles(player, false);
@@ -87,20 +88,17 @@ public class TitleManager {
         if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         PlayerTitles playerTitles = playerTitlesMap.get(player);
         if (playerTitles.selectedTitle != null) {
-            if (playerTitles.titleArmorStand == null || playerTitles.titleArmorStand.isDead()) {
-                ArmorStand armorStand = player.getWorld().spawn(player.getLocation().add(0, 2, 0), ArmorStand.class);
-                armorStand.setVisible(false);
+            if (playerTitles.titleDisplay == null || playerTitles.titleDisplay.isDead()) {
+                TextDisplay armorStand = player.getWorld().spawn(player.getLocation().add(0, 2, 0), TextDisplay.class);
                 armorStand.setGravity(false);
                 armorStand.setInvulnerable(true);
                 armorStand.setCustomNameVisible(true);
-                armorStand.setMarker(true);
-                armorStand.setSmall(true);
                 armorStand.getPersistentDataContainer().set(titleKey, PersistentDataType.STRING, player.getUniqueId().toString());
-                playerTitles.titleArmorStand = armorStand;
+                playerTitles.titleDisplay = armorStand;
 
                 titleTimer.start(player, armorStand);
             }
-            playerTitles.titleArmorStand.customName(Helper.createComponent(playerTitles.selectedTitle.displayName));
+            playerTitles.titleDisplay.customName(Helper.createComponent(playerTitles.selectedTitle.displayName));
         }
     }
 
@@ -116,7 +114,7 @@ public class TitleManager {
     public Entity getTitleEntity(Player player) {
         PlayerTitles playerTitles = playerTitlesMap.get(player);
         if (playerTitles != null) {
-            return playerTitles.titleArmorStand;
+            return playerTitles.titleDisplay;
         }
         return null;
     }
