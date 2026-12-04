@@ -15,6 +15,7 @@ public class GadgetItems {
     public final static ItemStack titleItem = ItemHelper.createProfItem(Material.NAME_TAG, "§bTitel");
     public final static ItemStack effectItem = Helper.hideAttributes(ItemHelper.createProfItem(Material.POTION, "§dEffekte"));
     public final static ItemStack resetAllItem = ItemHelper.createProfItem(Material.BARRIER, "§cAlles zurücksetzen");
+    public final static ItemStack ownGgBgItem = Helper.createNamedItem(Material.ANVIL, "§eEigene GG/BG Nachricht");
 
     public final static ItemStack notImplementedItem = ItemHelper.createProfItem(Material.BARRIER, "§cNoch nicht implementiert");
 }

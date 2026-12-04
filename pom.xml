@@ -67,7 +67,7 @@
         <dependency>
             <groupId>com.github.Wolfdrache.customGG</groupId>
             <artifactId>customgg-api</artifactId>
-            <version>e85a22ed84</version>
+            <version>035d3b60ed</version>
         </dependency>
         <dependency>
             <groupId>com.github.Wolfdrache.ArmorstandEditor</groupId>

@@ -42,4 +42,8 @@ public class CustomGgManager {
             ggService.addBoughtOption(player, option, isGg);
         }
     }
+
+    public void openOwnOptionsGui(Player player, boolean isGg) {
+        ggService.openOwnOptionsGui(player, isGg);
+    }
 }

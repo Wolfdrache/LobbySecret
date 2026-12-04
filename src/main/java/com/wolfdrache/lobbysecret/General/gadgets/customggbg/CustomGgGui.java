@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.gadgets.customggbg;
 
+import com.wolfdrache.lobbysecret.General.gadgets.GadgetItems;
 import com.wolfdrache.lobbysecret.General.gadgets.helper.GadgetsGuiHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
@@ -24,6 +25,9 @@ public class CustomGgGui {
         }
         if (page < LobbyInvHelper.calculateMaxPages(allOptions, GadgetsGuiHelper.freeSlots)) {
             gui.setItem(8, NavItems.NEXT_ARROW);
+        }
+        if (ggManager.ggService.hasOwnOptionPermission(player)) {
+            gui.setItem(5, GadgetItems.ownGgBgItem);
         }
         int firstOption = page * GadgetsGuiHelper.freeSlots.size();
         int lastOption = Math.min(firstOption + GadgetsGuiHelper.freeSlots.size(), allOptions.size());

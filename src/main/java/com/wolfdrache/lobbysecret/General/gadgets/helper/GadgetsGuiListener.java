@@ -155,6 +155,11 @@ public class GadgetsGuiListener implements Listener {
             }
         }
         else if (data.gadgetType == GadgetsGuiHelper.Gadgets.GG || data.gadgetType == GadgetsGuiHelper.Gadgets.BG) {
+            if (clickedItem.equals(GadgetItems.ownGgBgItem)) {
+                boolean isGg = data.gadgetType == GadgetsGuiHelper.Gadgets.GG;
+                ggManager.openOwnOptionsGui(player, isGg);
+                return;
+            }
             String option = ggManager.getOptionFromItem(clickedItem);
             if (option == null) return;
             boolean isGg = data.gadgetType == GadgetsGuiHelper.Gadgets.GG;
