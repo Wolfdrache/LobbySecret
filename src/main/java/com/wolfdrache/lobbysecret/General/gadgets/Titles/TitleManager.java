@@ -89,14 +89,15 @@ public class TitleManager {
         PlayerTitles playerTitles = playerTitlesMap.get(player);
         if (playerTitles.selectedTitle != null) {
             if (playerTitles.titleDisplay == null || playerTitles.titleDisplay.isDead()) {
-                TextDisplay armorStand = player.getWorld().spawn(player.getLocation().add(0, 2, 0), TextDisplay.class);
-                armorStand.setGravity(false);
-                armorStand.setInvulnerable(true);
-                armorStand.setCustomNameVisible(true);
-                armorStand.getPersistentDataContainer().set(titleKey, PersistentDataType.STRING, player.getUniqueId().toString());
-                playerTitles.titleDisplay = armorStand;
+                TextDisplay textDisplay = player.getWorld().spawn(player.getLocation().add(0, 2, 0), TextDisplay.class);
+                textDisplay.setGravity(false);
+                textDisplay.setInvulnerable(true);
+                textDisplay.setCustomNameVisible(true);
+                textDisplay.getPersistentDataContainer().set(titleKey, PersistentDataType.STRING, player.getUniqueId().toString());
+                playerTitles.titleDisplay = textDisplay;
+                textDisplay.text(Helper.createComponent(""));
 
-                titleTimer.start(player, armorStand);
+                titleTimer.start(player, textDisplay);
             }
             playerTitles.titleDisplay.customName(Helper.createComponent(playerTitles.selectedTitle.displayName));
         }
