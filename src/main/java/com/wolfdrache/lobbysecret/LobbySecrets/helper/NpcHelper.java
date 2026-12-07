@@ -21,7 +21,7 @@ public class NpcHelper {
     private static ArmorStand lastSummonedNpc;
 
     public static void summonArmorStandNpc(Location location) {
-        removeAllSummonedNpcs();
+        removeAllSummonedNpcs(location);
         
         Chunk npcChunk = location.getChunk();
         if (!npcChunk.isLoaded()) {
@@ -102,9 +102,9 @@ public class NpcHelper {
         }
     }
 
-    public static void removeAllSummonedNpcs() {
+    public static void removeAllSummonedNpcs(Location location) {
         if (lastSummonedNpc != null) {
-            Chunk npcChunk = lastSummonedNpc.getLocation().getChunk();
+            Chunk npcChunk = location.getChunk();
             if (!npcChunk.isLoaded()) {
                 npcChunk.load();
             }
@@ -115,6 +115,11 @@ public class NpcHelper {
             }
             npcChunk.unload();
             lastSummonedNpc = null;
+        }
+    }
+    public static void removeAllSummonedNpcs() {
+        if (lastSummonedNpc != null) {
+            removeAllSummonedNpcs(lastSummonedNpc.getLocation());
         }
     }
 }
