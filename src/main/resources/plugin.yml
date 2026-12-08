@@ -10,7 +10,7 @@ commands:
   lobby:
     description: Teleports the player to the lobby.
     usage: /lobby
-    aliases: [l]
+    aliases: [l, hub]
   discord:
     description: Opens the Discord link.
     usage: /discord
@@ -18,11 +18,12 @@ commands:
   teamtool:
     description: Opens the team tool UI.
     usage: /teamtool
+    aliases: [tt]
     permission: team.team
   teamchat:
     description: Opens the team chat UI.
     usage: /teamchat
-    aliases: [tc]
+    aliases: [tc, teammsg]
     permission: team.team
 
 permissions:

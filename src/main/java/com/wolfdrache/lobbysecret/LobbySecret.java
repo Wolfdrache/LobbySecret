@@ -17,6 +17,7 @@ import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.coins.CoinService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -235,7 +236,7 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager, titleManager, teamMenuManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGuiListener, fileManager), this);
         
-        gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager));
+        gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager), Bukkit.getPluginManager().getPermission("lobby.admin"));
         gameService.registerPluginAlias(this, "Lobby");
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
         getCommand("discord").setExecutor(new DiscordCommand(fileManager));

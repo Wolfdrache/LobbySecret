@@ -96,6 +96,7 @@ public class LobbyProtectionListener implements Listener {
     public void onPlayerQuit(PlayerQuitEvent event) {
         event.quitMessage(null);
         Player player = event.getPlayer();
+        lobbyScoreBoard.removeScoreBoard(player);
         if (lobbyManager.isInBuildMode(player)) {
             lobbyManager.toggleBuildMode(player);
         }
