@@ -15,6 +15,7 @@ import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditGui;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditRoundSelectorGui;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.coins.CoinService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.Bukkit;
@@ -51,15 +52,6 @@ public class LobbySecret extends JavaPlugin {
         return instance;
     }
     private static LobbySecret instance;
-
-    private PartyService partyService;
-    private FriendsService friendsService;
-    private ReportService reportService;
-    private GameService gameService;
-    private RoundService roundService;
-    private ConfigurationService configurationService;
-    private AchievementService achievementService;
-    private CoinService coinService;
 
     private CustomGgService ggService;
     private ArmorstandEditorService aseService;
@@ -105,60 +97,70 @@ public class LobbySecret extends JavaPlugin {
     @Override
     public void onEnable(){
         instance = this;
-        coinService = setupService(CoinService.class);
-        if (coinService == null) {
-            getLogger().severe("CoinService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
 
-        partyService = setupService(PartyService.class);
-        if (partyService == null) {
-            getLogger().severe("Party API service not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+        PartyService partyService = ApiService.getPartyService();
+        FriendsService friendsService = ApiService.getFriendsService();
+        ReportService reportService = ApiService.getReportService();
+        GameService gameService = ApiService.getGameService();
+        RoundService roundService = ApiService.getRoundService();
+        ConfigurationService configurationService = ApiService.getConfigurationService();
+        AchievementService achievementService = ApiService.getAchievementService();
+        CoinService coinService = ApiService.getCoinService();
 
-        reportService = setupService(ReportService.class);
-        if (reportService == null) {
-            getLogger().severe("ReportService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
-        friendsService = setupService(FriendsService.class);
-        if (friendsService == null) {
-            getLogger().severe("FriendsService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
-        gameService = setupService(GameService.class);
-        if (gameService == null) {
-            getLogger().severe("GameService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-        roundService = setupService(RoundService.class);
-        if (roundService == null) {
-            getLogger().severe("RoundService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
-        configurationService = setupService(ConfigurationService.class);
-        if (configurationService == null) {
-            getLogger().severe("ConfigurationService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
-
-        achievementService = setupService(AchievementService.class);
-        if (achievementService == null) {
-            getLogger().severe("AchievementService not found! Disabling plugin.");
-            getServer().getPluginManager().disablePlugin(this);
-            return;
-        }
+//        coinService = setupService(CoinService.class);
+//        if (coinService == null) {
+//            getLogger().severe("CoinService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        partyService = setupService(PartyService.class);
+//        if (partyService == null) {
+//            getLogger().severe("Party API service not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        reportService = setupService(ReportService.class);
+//        if (reportService == null) {
+//            getLogger().severe("ReportService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        friendsService = setupService(FriendsService.class);
+//        if (friendsService == null) {
+//            getLogger().severe("FriendsService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        gameService = setupService(GameService.class);
+//        if (gameService == null) {
+//            getLogger().severe("GameService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//        roundService = setupService(RoundService.class);
+//        if (roundService == null) {
+//            getLogger().severe("RoundService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        configurationService = setupService(ConfigurationService.class);
+//        if (configurationService == null) {
+//            getLogger().severe("ConfigurationService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
+//
+//        achievementService = setupService(AchievementService.class);
+//        if (achievementService == null) {
+//            getLogger().severe("AchievementService not found! Disabling plugin.");
+//            getServer().getPluginManager().disablePlugin(this);
+//            return;
+//        }
 
         ggService = setupService(CustomGgService.class);
         if (ggService == null) {

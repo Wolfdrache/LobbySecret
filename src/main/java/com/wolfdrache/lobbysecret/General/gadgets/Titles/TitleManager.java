@@ -87,6 +87,7 @@ public class TitleManager {
     public void summonSelectedTitle(Player player) {
         if (lobbyManager.isOutOfLobby(player.getLocation())) return;
         PlayerTitles playerTitles = playerTitlesMap.get(player);
+        if (playerTitles == null) return;
         if (playerTitles.selectedTitle != null) {
             if (playerTitles.titleDisplay == null || playerTitles.titleDisplay.isDead()) {
                 TextDisplay textDisplay = player.getWorld().spawn(player.getLocation().add(0, 2, 0), TextDisplay.class);

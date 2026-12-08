@@ -87,6 +87,7 @@ public class FileManager {
     }
 
     public static Location readLocation(String string) {
+        if (string == null || string.isEmpty()) return null;
         String[] parts = string.split(" ");
         double x = Double.parseDouble(parts[0]);
         double y = Double.parseDouble(parts[1]);

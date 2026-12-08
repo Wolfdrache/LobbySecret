@@ -8,6 +8,11 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.inventory.EntityEquipment;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ArmorMeta;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.trim.ArmorTrim;
+import org.bukkit.inventory.meta.trim.TrimMaterial;
+import org.bukkit.inventory.meta.trim.TrimPattern;
 import org.bukkit.util.EulerAngle;
 
 import com.wolfdrache.helper.Helper;
@@ -80,9 +85,27 @@ public class NpcHelper {
 
         EntityEquipment equipment = armorStand.getEquipment();
         equipment.setHelmet(SecretHead);
-        equipment.setChestplate(ItemHelper.createLeatherArmor(Material.LEATHER_CHESTPLATE, Color.LIME));
-        equipment.setLeggings(ItemHelper.createLeatherArmor(Material.LEATHER_LEGGINGS, Color.LIME));
-        equipment.setBoots(ItemHelper.createLeatherArmor(Material.LEATHER_BOOTS, Color.LIME));
+        ItemStack chestplate = ItemHelper.createLeatherArmor(Material.LEATHER_CHESTPLATE, Color.LIME);
+        ItemMeta chestMeta = chestplate.getItemMeta();
+        if (chestMeta instanceof ArmorMeta armorMeta) {
+            armorMeta.setTrim(new ArmorTrim(TrimMaterial.REDSTONE, TrimPattern.SENTRY));
+            chestplate.setItemMeta(chestMeta);
+        }
+        ItemStack leggings = ItemHelper.createLeatherArmor(Material.LEATHER_LEGGINGS, Color.LIME);
+        ItemMeta legMeta = leggings.getItemMeta();
+        if (legMeta instanceof ArmorMeta armorMetaLeg) {
+            armorMetaLeg.setTrim(new ArmorTrim(TrimMaterial.REDSTONE, TrimPattern.WILD));
+            leggings.setItemMeta(legMeta);
+        }
+        ItemStack boots = ItemHelper.createLeatherArmor(Material.LEATHER_BOOTS, Color.LIME);
+        ItemMeta bootsMeta = boots.getItemMeta();
+        if (bootsMeta instanceof ArmorMeta armorMetaBoots) {
+            armorMetaBoots.setTrim(new ArmorTrim(TrimMaterial.REDSTONE, TrimPattern.VEX));
+            boots.setItemMeta(bootsMeta);
+        }
+        equipment.setChestplate(chestplate);
+        equipment.setLeggings(leggings);
+        equipment.setBoots(boots);
         equipment.setItemInMainHand(SecretHead);
         equipment.setItemInOffHand(SecretHead);
 
