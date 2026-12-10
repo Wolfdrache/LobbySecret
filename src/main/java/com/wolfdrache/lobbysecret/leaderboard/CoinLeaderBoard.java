@@ -11,10 +11,12 @@ import java.util.List;
 import java.util.UUID;
 
 public class CoinLeaderBoard {
+    private static CoinLeaderBoard instance;
     private final LeaderBoardManager leaderBoardManager;
 
     public CoinLeaderBoard () {
         this.leaderBoardManager = new LeaderBoardManager(LobbySecret.getInstance(), this::getPlayerData, getStartLeaderBoard());
+        instance = this;
     }
 
     private List<UUID> getStartLeaderBoard() {
@@ -56,5 +58,8 @@ public class CoinLeaderBoard {
 
     public int getRankOfPlayer(OfflinePlayer player) {
         return leaderBoardManager.getRank(player);
+    }
+    public static int getRankOfPlayerStatic(OfflinePlayer player) {
+        return instance.getRankOfPlayer(player);
     }
 }

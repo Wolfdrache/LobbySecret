@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.lobbyConfig;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import org.bukkit.entity.Player;
 
@@ -13,13 +14,11 @@ import java.util.Map;
 
 public class LobbyConfigManager {
     private final FileManager fileManager;
-    private final ConfigurationService configurationService;
 
     private final Map<Player, PlayerLobbyConfig> playerConfigs = new HashMap<>();
 
-    public LobbyConfigManager(FileManager fileManager, ConfigurationService configurationService) {
+    public LobbyConfigManager(FileManager fileManager) {
         this.fileManager = fileManager;
-        this.configurationService = configurationService;
     }
 
     public PlayerLobbyConfig getPlayerLobbyConfig(Player player) {
@@ -58,6 +57,6 @@ public class LobbyConfigManager {
     }
 
     public void rotatePlayerApiConfigType(Player player, ConfigurationService.ConfigurationKey key, boolean forward) {
-        configurationService.rotateStatus(player, key, forward);
+        ApiService.getConfigurationService().rotateStatus(player, key, forward);
     }
 }

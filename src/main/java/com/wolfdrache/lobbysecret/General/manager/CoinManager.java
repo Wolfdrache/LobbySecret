@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.manager;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.coins.CoinService;
 import org.bukkit.entity.Player;
 
@@ -8,14 +9,10 @@ import com.wolfdrache.lobbysecret.LobbySecrets.models.LobbySecretData;
 
 public class CoinManager {
 
-    private static CoinService coinService;
+    private final CoinService coinService;
 
-    public CoinManager(CoinService coinService) {
-        CoinManager.coinService = coinService;
-    }
-
-    public static CoinService getCoinService() {
-        return coinService;
+    public CoinManager() {
+        this.coinService = ApiService.getCoinService();
     }
 
     public void rewardPlayer(Player player, LobbySecretData secret) {

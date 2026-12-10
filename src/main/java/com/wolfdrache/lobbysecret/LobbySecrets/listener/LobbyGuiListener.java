@@ -8,6 +8,7 @@ import com.wolfdrache.lobbysecret.General.achievements.AchievementHelper;
 import com.wolfdrache.lobbysecret.LobbySecret;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
+import com.wolfdrache.serverapi.ApiService;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -34,9 +35,6 @@ import com.wolfdrache.lobbysecret.LobbySecrets.ui.ProfileGui;
 import com.wolfdrache.party.api.PartyService;
 import com.wolfdrache.party.api.PartyUpdateEvent;
 import com.wolfdrache.serverapi.achievements.AchievementCategory;
-import com.wolfdrache.serverapi.achievements.AchievementService;
-import com.wolfdrache.serverapi.configuration.ConfigurationService;
-import com.wolfdrache.serverapi.gamemodes.GameService;
 
 public class LobbyGuiListener implements Listener {
     private interface Data {
@@ -124,16 +122,16 @@ public class LobbyGuiListener implements Listener {
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public LobbyGuiListener(SecretManager secretManager, FriendsService friendsService, PartyService partyService, GameService gameService, ConfigurationService configurationService, AchievementService achievementService) {
-        this.friendsService = friendsService;
-        this.partyService = partyService;
+    public LobbyGuiListener(SecretManager secretManager) {
+        this.friendsService = ApiService.getFriendsService();
+        this.partyService = ApiService.getPartyService();
 
         this.lobbySecretGui = new LobbySecretGui(secretManager);
         this.friendsGui = new FriendsGui(friendsService);
         this.partyGui = new PartyGui(partyService);
-        this.profileGui = new ProfileGui(gameService);
-        this.configurationGui = new ConfigurationGui(configurationService);
-        this.achievementsGui = new AchievementsGui(achievementService);
+        this.profileGui = new ProfileGui(ApiService.getGameService());
+        this.configurationGui = new ConfigurationGui(ApiService.getConfigurationService());
+        this.achievementsGui = new AchievementsGui(ApiService.getAchievementService());
     }
     
     public void openGui(LobbyInvHelper.LobbyInvType type, Player player, int page) {

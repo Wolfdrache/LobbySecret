@@ -11,7 +11,8 @@ import com.wolfdrache.lobbysecret.General.gadgets.Pets.Pets;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PlayerPets;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.LobbyTitle;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.PlayerTitles;
-import com.wolfdrache.lobbysecret.General.manager.CoinManager;
+import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
+import com.wolfdrache.serverapi.ApiService;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -290,14 +291,15 @@ public class ItemHelper {
             List<Component> lore = new ArrayList<>();
             lore.add(Helper.createComponent(""));
 
-            lore.add(Helper.createComponent("§7Coins: §6" + format.format(CoinManager.getCoinService().getCoins(player)) + " Coins."));
-            lore.add(Helper.createComponent("§7Prozentuale Coins im Umlauf: §e" + CoinManager.getCoinService().getPercentage(player) + "%"));
-            lore.add(Helper.createComponent("§7Insgesamter Coin-Wert: §6" + format.format(CoinManager.getCoinService().getAllTimeCoins(player)) + " Coins."));
-            lore.add(Helper.createComponent("§7Prozentualer Coin-Gesamtwert: §e" + CoinManager.getCoinService().getAllTimePercentage(player) + "%"));
-            lore.add(Helper.createComponent("§7Coins ausgegeben: §a" + format.format(CoinManager.getCoinService().getSpentCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent("§7Coins: §6" + format.format(ApiService.getCoinService().getCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent("§7Prozentuale Coins im Umlauf: §e" + ApiService.getCoinService().getPercentage(player) + "%"));
+            lore.add(Helper.createComponent("§7Insgesamter Coin-Wert: §6" + format.format(ApiService.getCoinService().getAllTimeCoins(player)) + " Coins."));
+            lore.add(Helper.createComponent("§7Prozentualer Coin-Gesamtwert: §e" + ApiService.getCoinService().getAllTimePercentage(player) + "%"));
+            lore.add(Helper.createComponent("§7Coins ausgegeben: §a" + format.format(ApiService.getCoinService().getSpentCoins(player)) + " Coins."));
             lore.add(Helper.createComponent(""));
-            lore.add(Helper.createComponent("§7Alle Coins im Umlauf: §6" + format.format(CoinManager.getCoinService().getCoinsFromAllPlayers()) + " Coins."));
-            lore.add(Helper.createComponent("§7Gesamter Coin-Wert aller Spieler: §6" + format.format(CoinManager.getCoinService().getAllTimeCoinsFromAllPlayers()) + " Coins."));
+            lore.add(Helper.createComponent("§7Alle Coins im Umlauf: §6" + format.format(ApiService.getCoinService().getCoinsFromAllPlayers()) + " Coins."));
+            lore.add(Helper.createComponent("§7Gesamter Coin-Wert aller Spieler: §6" + format.format(ApiService.getCoinService().getAllTimeCoinsFromAllPlayers()) + " Coins."));
+            lore.add(Helper.createComponent("§7Rang: §6" + CoinLeaderBoard.getRankOfPlayerStatic(player)));
             meta.lore(lore);
             item.setItemMeta(meta);
         }

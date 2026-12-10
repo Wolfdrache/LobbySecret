@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.leaderboard;
 
 import com.wolfdrache.leaderboard.IPlayerStats;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
+import com.wolfdrache.serverapi.ApiService;
 import org.bukkit.OfflinePlayer;
 
 public class CoinPlayer implements IPlayerStats {
@@ -13,11 +14,11 @@ public class CoinPlayer implements IPlayerStats {
 
     @Override
     public int getPoints() {
-        return CoinManager.getCoinService().getAllTimeCoins(player);
+        return ApiService.getCoinService().getAllTimeCoins(player);
     }
 
     @Override
     public String getPointsStatistics() {
-        return CoinManager.getCoinService().getAllTimePercentage(player) + "%";
+        return ApiService.getCoinService().getAllTimePercentage(player) + "%";
     }
 }

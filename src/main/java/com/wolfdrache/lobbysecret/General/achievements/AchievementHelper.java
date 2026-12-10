@@ -4,6 +4,7 @@ import com.wolfdrache.friends.FriendsService;
 import com.wolfdrache.lobbysecret.General.gadgets.Pets.PetManager;
 import com.wolfdrache.lobbysecret.General.gadgets.Titles.TitleManager;
 import com.wolfdrache.lobbysecret.LobbySecrets.SecretManager;
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.achievements.Achievement;
 import com.wolfdrache.serverapi.achievements.AchievementCategory;
 import com.wolfdrache.serverapi.achievements.AchievementService;
@@ -50,10 +51,10 @@ public class AchievementHelper {
 
     private static AchievementCategory achievementCategory;
 
-    public static void init(AchievementService achievementService, FriendsService friendsService, CoinService coinService, SecretManager secretManager, PetManager petManager, TitleManager titleManager) {
-        AchievementHelper.achievementService = achievementService;
-        AchievementHelper.friendsService = friendsService;
-        AchievementHelper.coinService = coinService;
+    public static void init(SecretManager secretManager, PetManager petManager, TitleManager titleManager) {
+        AchievementHelper.achievementService = ApiService.getAchievementService();
+        AchievementHelper.friendsService = ApiService.getFriendsService();
+        AchievementHelper.coinService = ApiService.getCoinService();
         AchievementHelper.secretManager = secretManager;
         AchievementHelper.petManager = petManager;
         AchievementHelper.titleManager = titleManager;

@@ -1,5 +1,6 @@
 package com.wolfdrache.lobbysecret.General.teamMenu.teamui;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.reports.OpenReportsGuiEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -22,9 +23,9 @@ public class ModSupToolsGui implements Listener {
     private static ModSupToolsGui instance;
     private final ReportService reportService;
 
-    public ModSupToolsGui(ReportService reportService) {
+    public ModSupToolsGui() {
         instance = this;
-        this.reportService = reportService;
+        this.reportService = ApiService.getReportService();
     }
 
     public static void open(Player player) {
@@ -53,7 +54,7 @@ public class ModSupToolsGui implements Listener {
         if (clickedItem.equals(NavItems.returnItem)) {
             TeamMenuGui.open(player);
         } else if (clickedItem.equals(TeamMenuItems.reportsItem)) {
-            reportService.openReports(player);
+            reportService.openReportsGui(player);
         }
     }
 

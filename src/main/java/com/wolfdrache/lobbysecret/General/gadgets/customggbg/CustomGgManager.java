@@ -2,6 +2,7 @@ package com.wolfdrache.lobbysecret.General.gadgets.customggbg;
 
 import com.wolfdrache.customggbg.api.CustomGgService;
 import com.wolfdrache.lobbysecret.General.manager.CoinManager;
+import com.wolfdrache.serverapi.ApiService;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -37,7 +38,7 @@ public class CustomGgManager {
 
     public void buyOption(Player player, String option, boolean isGg) {
         int price = ggService.getPriceForOption(option, isGg);
-        if (CoinManager.getCoinService().hasEnoughCoins(player, price)) {
+        if (ApiService.getCoinService().hasEnoughCoins(player, price)) {
             coinManager.spendCoins(player, price);
             ggService.addBoughtOption(player, option, isGg);
         }

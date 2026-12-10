@@ -5,9 +5,9 @@ import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.General.teamMenu.TeamMenuItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.IRound;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.PluginData;
-import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundStatusUpdateEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -36,7 +36,6 @@ public class EditRoundSelectorGui implements Listener {
             19, 20, 21, 22, 23, 24, 25);
 
     private static EditRoundSelectorGui instance;
-    private final RoundService roundService;
 
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
@@ -44,9 +43,8 @@ public class EditRoundSelectorGui implements Listener {
         instance.openGui(player, 0, pluginData);
     }
 
-    public EditRoundSelectorGui(RoundService roundService) {
+    public EditRoundSelectorGui() {
         instance = this;
-        this.roundService = roundService;
     }
 
     private void openGui(Player player, int page, PluginData pluginData) {
@@ -62,7 +60,7 @@ public class EditRoundSelectorGui implements Listener {
         for (int i = 0; i < rounds.size(); i++) {
             IRound round = rounds.get(i);
             int slot = contentSlots.get(i);
-            gui.setItem(slot, TeamMenuItems.createRoundItem(roundService.getRoundDataForRound(round)));
+            gui.setItem(slot, TeamMenuItems.createRoundItem(ApiService.getRoundService().getRoundDataForRound(round)));
             roundToSlotMap.put(slot, round);
         }
         gui.setItem(27, page > 0 ? NavItems.PREVIOUS_ARROW : ItemHelper.createFillerItem(Material.WHITE_STAINED_GLASS_PANE));
@@ -93,9 +91,9 @@ public class EditRoundSelectorGui implements Listener {
         IRound round = data.roundToSlotMap.get(slot);
         if (round != null) {
             if (event.isLeftClick()) {
-                roundService.executeEditFunction(player, round);
+                ApiService.getRoundService().executeEditFunction(player, round);
             } else if (event.isRightClick()) {
-                roundService.executeSaveFunction(round);
+                ApiService.getRoundService().executeSaveFunction(round);
                 openGui(player, data.page, data.pluginData);
             }
         }
@@ -113,7 +111,7 @@ public class EditRoundSelectorGui implements Listener {
     @EventHandler
     public void onRoundUpdate(RoundStatusUpdateEvent event) {
         Plugin plugin = event.getPlugin();
-        PluginData pluginData = roundService.getPluginDataForPlugin(plugin);
+        PluginData pluginData = ApiService.getRoundService().getPluginDataForPlugin(plugin);
         if (pluginData == null) return;
         for (Player player : new HashSet<>(playerDataMap.keySet())) {
             Data data = playerDataMap.get(player);

@@ -4,8 +4,8 @@ import com.wolfdrache.helper.Helper;
 import com.wolfdrache.lobbysecret.General.helper.ItemHelper;
 import com.wolfdrache.lobbysecret.General.items.NavItems;
 import com.wolfdrache.lobbysecret.LobbySecrets.helper.LobbyInvHelper;
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.gamemodes.roundManagement.PluginData;
-import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -31,11 +31,9 @@ public class EditGui implements Listener {
             19, 20, 21, 22, 23, 24, 25);
     private static EditGui instance;
 
-    private final RoundService roundService;
     private final Map<Player, Data> playerDataMap = new HashMap<>();
 
-    public EditGui(RoundService roundService) {
-        this.roundService = roundService;
+    public EditGui() {
         instance = this;
     }
 
@@ -48,7 +46,7 @@ public class EditGui implements Listener {
         for (int slot : borderSlots) {
             gui.setItem(slot, ItemHelper.createFillerItem(Material.GRAY_STAINED_GLASS_PANE));
         }
-        List<PluginData> allPlugins = roundService.getAllPluginData().stream().filter(pluginData -> pluginData.getEditFunction() != null).toList();
+        List<PluginData> allPlugins = ApiService.getRoundService().getAllPluginData().stream().filter(pluginData -> pluginData.getEditFunction() != null).toList();
         int startIndex = page * contentSlots.size();
         int endIndex = Math.min(startIndex + contentSlots.size(), allPlugins.size());
         List<PluginData> plugins = allPlugins.subList(startIndex, endIndex);

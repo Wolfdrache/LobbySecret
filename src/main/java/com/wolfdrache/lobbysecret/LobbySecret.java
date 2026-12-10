@@ -14,10 +14,11 @@ import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.BuilderToolsGu
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditGui;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditRoundSelectorGui;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
+import com.wolfdrache.lobbysecret.leaderboard.CoinStatsCommand;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.ApiService;
-import com.wolfdrache.serverapi.coins.CoinService;
-import com.wolfdrache.serverapi.gamemodes.roundManagement.RoundService;
+import com.wolfdrache.serverapi.gamemodes.GameCmdCategory;
+import com.wolfdrache.serverapi.reports.ReportService;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -39,12 +40,7 @@ import com.wolfdrache.lobbysecret.LobbySecrets.helper.NpcHelper;
 import com.wolfdrache.lobbysecret.LobbySecrets.listener.*;
 import com.wolfdrache.lobbysecret.MinecartRoad.*;
 
-import com.wolfdrache.friends.FriendsService;
-import com.wolfdrache.party.api.PartyService;
-import com.wolfdrache.serverapi.achievements.AchievementService;
-import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import com.wolfdrache.serverapi.gamemodes.GameService;
-import com.wolfdrache.serverapi.reports.ReportService;
 
 public class LobbySecret extends JavaPlugin {
 
@@ -98,70 +94,6 @@ public class LobbySecret extends JavaPlugin {
     public void onEnable(){
         instance = this;
 
-        PartyService partyService = ApiService.getPartyService();
-        FriendsService friendsService = ApiService.getFriendsService();
-        ReportService reportService = ApiService.getReportService();
-        GameService gameService = ApiService.getGameService();
-        RoundService roundService = ApiService.getRoundService();
-        ConfigurationService configurationService = ApiService.getConfigurationService();
-        AchievementService achievementService = ApiService.getAchievementService();
-        CoinService coinService = ApiService.getCoinService();
-
-//        coinService = setupService(CoinService.class);
-//        if (coinService == null) {
-//            getLogger().severe("CoinService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        partyService = setupService(PartyService.class);
-//        if (partyService == null) {
-//            getLogger().severe("Party API service not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        reportService = setupService(ReportService.class);
-//        if (reportService == null) {
-//            getLogger().severe("ReportService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        friendsService = setupService(FriendsService.class);
-//        if (friendsService == null) {
-//            getLogger().severe("FriendsService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        gameService = setupService(GameService.class);
-//        if (gameService == null) {
-//            getLogger().severe("GameService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//        roundService = setupService(RoundService.class);
-//        if (roundService == null) {
-//            getLogger().severe("RoundService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        configurationService = setupService(ConfigurationService.class);
-//        if (configurationService == null) {
-//            getLogger().severe("ConfigurationService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-//
-//        achievementService = setupService(AchievementService.class);
-//        if (achievementService == null) {
-//            getLogger().severe("AchievementService not found! Disabling plugin.");
-//            getServer().getPluginManager().disablePlugin(this);
-//            return;
-//        }
-
         ggService = setupService(CustomGgService.class);
         if (ggService == null) {
             getLogger().severe("CustomGgService not found! Disabling plugin.");
@@ -176,17 +108,21 @@ public class LobbySecret extends JavaPlugin {
         }
 
         fileManager = new FileManager(this);
-        coinManager = new CoinManager(coinService);
+        coinManager = new CoinManager();
         coinLeaderBoard = new CoinLeaderBoard();
         secretManager = new SecretManager(fileManager, coinManager);
+
+        GameService gameService = ApiService.getGameService();
+        GameCmdCategory coinCategory = gameService.registerCommandCategory("coins", this);
+        gameService.registerCommand(coinCategory, GameService.CommandType.STATS, new CoinStatsCommand(coinLeaderBoard));
         
-        lobbyGuiListener = new LobbyGuiListener(secretManager, friendsService, partyService, gameService, configurationService, achievementService);
+        lobbyGuiListener = new LobbyGuiListener(secretManager);
         lobbyManager = new LobbyManager(fileManager);
         teleporterGui = new TeleporterGui(lobbyManager);
         teamMenuManager = new TeamMenuManager(fileManager);
         teamMenuGui = new TeamMenuGui();
         adminToolsGui = new AdminToolsGui(lobbyManager);
-        modSupToolsGui = new ModSupToolsGui(reportService);
+        modSupToolsGui = new ModSupToolsGui();
         builderToolsGui = new BuilderToolsGui(aseService);
         devToolsGui = new DevToolsGui();
         onlineStatusGui = new OnlineStatusGui(teamMenuManager);
@@ -195,8 +131,8 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(adminToolsGui, this);
         getServer().getPluginManager().registerEvents(modSupToolsGui, this);
         getServer().getPluginManager().registerEvents(builderToolsGui, this);
-        getServer().getPluginManager().registerEvents(new EditGui(roundService), this);
-        getServer().getPluginManager().registerEvents(new EditRoundSelectorGui(roundService), this);
+        getServer().getPluginManager().registerEvents(new EditGui(), this);
+        getServer().getPluginManager().registerEvents(new EditRoundSelectorGui(), this);
         getServer().getPluginManager().registerEvents(devToolsGui, this);
         getServer().getPluginManager().registerEvents(onlineStatusGui, this);
         getServer().getPluginManager().registerEvents(new LobbySecretListener(secretManager, lobbyGuiListener), this);
@@ -218,8 +154,8 @@ public class LobbySecret extends JavaPlugin {
         
         floorTimer.startTimers();
         
-        lobbyConfigManager = new LobbyConfigManager(fileManager, configurationService);
-        lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager, configurationService);
+        lobbyConfigManager = new LobbyConfigManager(fileManager);
+        lobbyConfigGui = new LobbyConfigGui(lobbyConfigManager);
 
         petFollowTimer = new PetFollowTimer();
         petManager = new PetManager(lobbyManager, petFollowTimer, fileManager, coinManager);
@@ -229,7 +165,7 @@ public class LobbySecret extends JavaPlugin {
         gadgetsGuiListener = new GadgetsGuiListener(petManager, titleManager, ggManager);
 
         lobbyScoreBoard = new LobbyScoreBoard(coinManager, lobbyConfigManager);
-        lobbyTab = new LobbyTab(lobbyConfigManager, friendsService, partyService, petManager, titleManager);
+        lobbyTab = new LobbyTab(lobbyConfigManager, petManager, titleManager);
         tabTimer = new TabTimer(lobbyTab, lobbyScoreBoard);
 
         getServer().getPluginManager().registerEvents(teleporterGui, this);
@@ -237,9 +173,9 @@ public class LobbySecret extends JavaPlugin {
         getServer().getPluginManager().registerEvents(gadgetsGuiListener, this);
         getServer().getPluginManager().registerEvents(new LobbyProtectionListener(lobbyManager, fileManager, lobbyScoreBoard, lobbyConfigManager, petManager, titleManager, teamMenuManager), this);
         getServer().getPluginManager().registerEvents(new InteractionListener(lobbyManager, teleporterGui, lobbyGuiListener, lobbyConfigGui, gadgetsGuiListener, fileManager), this);
-        
-        gameService.registerCommand(this, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager), Bukkit.getPluginManager().getPermission("lobby.admin"));
-        gameService.registerPluginAlias(this, "Lobby");
+
+        GameCmdCategory lobbyCategory = gameService.registerCommandCategory("Lobby", this);
+        gameService.registerCommand(lobbyCategory, GameService.CommandType.ADMIN, new LobbyAdminCommand(lobbyManager, secretManager, fileManager), Bukkit.getPluginManager().getPermission("lobby.admin"));
         getCommand("lobby").setExecutor(new LobbyCommand(lobbyManager));
         getCommand("discord").setExecutor(new DiscordCommand(fileManager));
 
@@ -250,6 +186,7 @@ public class LobbySecret extends JavaPlugin {
         bossBarTimer = new BossBarTimer();
         bossBarTimer.startBossBarTask();
 
+        ReportService reportService = ApiService.getReportService();
         String baseReportCategory = reportService.getBaseCategoryName();
         reportService.addReason(baseReportCategory, "chat");
         reportService.addReason(baseReportCategory, "skin");
@@ -262,7 +199,7 @@ public class LobbySecret extends JavaPlugin {
             if (titleManager.isDisplayTitle(entity)) entity.remove();
         }
 
-        AchievementHelper.init(achievementService, friendsService, coinService, secretManager, petManager, titleManager);
+        AchievementHelper.init(secretManager, petManager, titleManager);
 
         getLogger().info("LobbySecret has been enabled!");
     }

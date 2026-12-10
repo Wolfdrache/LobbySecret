@@ -3,6 +3,7 @@ package com.wolfdrache.lobbysecret.General.lobbyConfig;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.configuration.ConfigurationService;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -20,16 +21,14 @@ import com.wolfdrache.lobbysecret.General.lobbyConfig.LobbyConfigItems.LobbyConf
 
 public class LobbyConfigGui implements Listener {
     private final LobbyConfigManager lobbyConfigManager;
-    private final ConfigurationService configurationService;
 
     private final Map<Player, Inventory> playerInventories = new HashMap<>();
-    public LobbyConfigGui(LobbyConfigManager lobbyConfigManager, ConfigurationService configurationService) {
+    public LobbyConfigGui(LobbyConfigManager lobbyConfigManager) {
         this.lobbyConfigManager = lobbyConfigManager;
-        this.configurationService = configurationService;
     }
 
     public void open(Player player) {
-        ConfigurationService.Status friendOnlineStatus = configurationService.getFriendOnlineStatus(player);
+        ConfigurationService.Status friendOnlineStatus = ApiService.getConfigurationService().getFriendOnlineStatus(player);
         PlayerLobbyConfig playerLobbyConfig = lobbyConfigManager.getPlayerLobbyConfig(player);
         Inventory gui = Bukkit.createInventory(null, 36, Helper.createComponent("§3§lLobby§7§l-§b§lEinstellungen"));
         for (int i = 0; i < 9; i++)
