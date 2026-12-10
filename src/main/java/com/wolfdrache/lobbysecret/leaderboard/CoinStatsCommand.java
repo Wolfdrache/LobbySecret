@@ -53,6 +53,9 @@ public class CoinStatsCommand implements TabExecutor {
         player.sendMessage("§7Coins ausgegeben: §a" + format.format(coinService.getSpentCoins(targetPlayer)) + " Coins.");
         player.sendMessage("§7Rang: §6" + coinLeaderBoard.getRankOfPlayer(targetPlayer));
         player.sendMessage("§8§m------------------------------");
+        player.sendMessage("§7Alle Coins im Umlauf: §6" + format.format(coinService.getCoinsFromAllPlayers()) + " Coins.");
+        player.sendMessage("§7Gesamter Coin-Wert aller Spieler: §6" + format.format(ApiService.getCoinService().getAllTimeCoinsFromAllPlayers()) + " Coins.");
+        player.sendMessage("§8§m------------------------------");
         return true;
     }
 
