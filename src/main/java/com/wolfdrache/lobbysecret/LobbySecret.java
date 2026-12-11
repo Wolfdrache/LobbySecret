@@ -14,10 +14,11 @@ import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.BuilderToolsGu
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditGui;
 import com.wolfdrache.lobbysecret.General.teamMenu.teamui.builder.EditRoundSelectorGui;
 import com.wolfdrache.lobbysecret.leaderboard.CoinLeaderBoard;
-import com.wolfdrache.lobbysecret.leaderboard.CoinStatsCommand;
 import com.wolfdrache.lobbysecret.leaderboard.CoinUpdateListener;
 import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.gamemodes.GameCmdCategory;
+import com.wolfdrache.serverapi.gamemodes.GmLeaderboardCommand;
+import com.wolfdrache.serverapi.gamemodes.GmStatsCommand;
 import com.wolfdrache.serverapi.reports.ReportService;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -113,8 +114,9 @@ public class LobbySecret extends JavaPlugin {
         secretManager = new SecretManager(fileManager, coinManager);
 
         GameService gameService = ApiService.getGameService();
-        GameCmdCategory coinCategory = gameService.registerCommandCategory("coins", this);
-        gameService.registerCommand(coinCategory, GameService.CommandType.STATS, new CoinStatsCommand(coinLeaderBoard));
+        GameCmdCategory coinCategory = gameService.registerCommandCategory("Coins", this);
+        gameService.registerCommand(coinCategory, GameService.CommandType.STATS, new GmStatsCommand(coinLeaderBoard));
+        gameService.registerCommand(coinCategory, GameService.CommandType.LEADERBOARD, new GmLeaderboardCommand(coinLeaderBoard, "§6§lCoins"));
         
         lobbyGuiListener = new LobbyGuiListener(secretManager);
         lobbyManager = new LobbyManager(fileManager);

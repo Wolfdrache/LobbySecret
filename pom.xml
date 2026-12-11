@@ -62,7 +62,7 @@
         <dependency>
             <groupId>com.github.Wolfdrache.Party</groupId>
             <artifactId>party-api</artifactId>
-            <version>3f7c669699</version>
+            <version>2385fae0e1</version>
             <scope>provided</scope>
         </dependency>
 
@@ -70,11 +70,13 @@
             <groupId>com.github.Wolfdrache.customGG</groupId>
             <artifactId>customgg-api</artifactId>
             <version>035d3b60ed</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.github.Wolfdrache.ArmorstandEditor</groupId>
             <artifactId>ase-api</artifactId>
             <version>b47fcebcdd</version>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
 </project>
