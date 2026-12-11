@@ -19,7 +19,7 @@ public enum Pets {
     SHEEP ("§fSchaf", EntityType.SHEEP, Material.SHEEP_SPAWN_EGG),
     RABBIT ("§cHase", EntityType.RABBIT, Material.RABBIT_SPAWN_EGG),
     TURTLE ("§aSchildkröte", EntityType.TURTLE, Material.TURTLE_SPAWN_EGG),
-    PANDA ("§fP§0a§fn§0d§fa", EntityType.PANDA, Material.PANDA_SPAWN_EGG),
+    PANDA ("§fP§8a§fn80d§fa", EntityType.PANDA, Material.PANDA_SPAWN_EGG),
     DOLPHIN ("§bDelfin", EntityType.DOLPHIN, Material.DOLPHIN_SPAWN_EGG);
 
     public final String displayName;
