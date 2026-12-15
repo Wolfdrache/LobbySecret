@@ -69,7 +69,7 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             if (next) {
-                meta.displayName(Helper.createComponent("§aNexte Seite"));
+                meta.displayName(Helper.createComponent("§aNächste Seite"));
             } else {
                 meta.displayName(Helper.createComponent("§aVorherige Seite"));
             }
