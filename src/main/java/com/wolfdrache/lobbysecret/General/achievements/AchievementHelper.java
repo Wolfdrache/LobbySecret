@@ -67,16 +67,16 @@ public class AchievementHelper {
         Achievement coins10000 = new Achievement(id++, "§6Coins-Sammler 10.000", "Sammle 10.000 Coins.", Material.NETHERITE_INGOT, Map.of(AchievementType.COINS, () -> 10000), 1000);
         Achievement coins100000 = new Achievement(id++, "§6Nächsten Coins gehen auf mich.", "Sammle 100.000 Coins.", Material.NETHER_STAR, Map.of(AchievementType.COINS, () -> 100000), 5000);
 
-        Achievement spentCoins500 = new Achievement(id++, "§6Coins-Ausgeber 500", "Gib 500 Coins aus.", Material.GOLD_INGOT, Map.of(AchievementType.COINS_SPENT, () -> 500), 100);
-        Achievement spentCoins1000 = new Achievement(id++, "§6Coins-Ausgeber 1.000", "Gib 1.000 Coins aus.", Material.GOLD_INGOT, Map.of(AchievementType.COINS_SPENT, () -> 1000), 200);
-        Achievement spentCoins5000 = new Achievement(id++, "§6Coins-Ausgeber 5.000", "Gib 5.000 Coins aus.", Material.GOLD_INGOT, Map.of(AchievementType.COINS_SPENT, () -> 5000), 500);
-        Achievement spentCoins10000 = new Achievement(id++, "§6Wo sind meine Coins hin?", "Gib 10.000 Coins aus.", Material.GOLD_INGOT, Map.of(AchievementType.COINS_SPENT, () -> 10000), 1000);
+        Achievement spentCoins500 = new Achievement(id++, "§6Coins-Ausgeber 500", "Gib 500 Coins aus.", Material.RAW_GOLD, Map.of(AchievementType.COINS_SPENT, () -> 500), 100);
+        Achievement spentCoins1000 = new Achievement(id++, "§6Coins-Ausgeber 1.000", "Gib 1.000 Coins aus.", Material.RAW_GOLD, Map.of(AchievementType.COINS_SPENT, () -> 1000), 200);
+        Achievement spentCoins5000 = new Achievement(id++, "§6Coins-Ausgeber 5.000", "Gib 5.000 Coins aus.", Material.RAW_GOLD, Map.of(AchievementType.COINS_SPENT, () -> 5000), 500);
+        Achievement spentCoins10000 = new Achievement(id++, "§6Wo sind meine Coins hin?", "Gib 10.000 Coins aus.", Material.RAW_GOLD, Map.of(AchievementType.COINS_SPENT, () -> 10000), 1000);
 
-        Achievement coinValue5000 = new Achievement(id++, "§6Coin-Wert 5.000", "Erreiche einen Gesamtwert von 5.000 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COIN_VALUE, () -> 5000), 200);
-        Achievement coinValue10000 = new Achievement(id++, "§6Coin-Wert 10.000", "Erreiche einen Gesamtwert von 10.000 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COIN_VALUE, () -> 10000), 750);
-        Achievement coinValue50000 = new Achievement(id++, "§6Coin-Wert 50.000", "Erreiche einen Gesamtwert von 50.000 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COIN_VALUE, () -> 50000), 2000);
-        Achievement coinValue100000 = new Achievement(id++, "§6Coin-Wert 100.000", "Erreiche einen Gesamtwert von 100.000 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COIN_VALUE, () -> 100000), 5000);
-        Achievement coinValue500000 = new Achievement(id++, "§6Halber Weg geschafft", "Erreiche einen Gesamtwert von 500.000 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COIN_VALUE, () -> 500000), 10000);
+        Achievement coinValue5000 = new Achievement(id++, "§6Coin-Wert 5.000", "Erreiche einen Gesamtwert von 5.000 Coins.", Material.GOLD_BLOCK, Map.of(AchievementType.COIN_VALUE, () -> 5000), 200);
+        Achievement coinValue10000 = new Achievement(id++, "§6Coin-Wert 10.000", "Erreiche einen Gesamtwert von 10.000 Coins.", Material.DIAMOND_BLOCK, Map.of(AchievementType.COIN_VALUE, () -> 10000), 750);
+        Achievement coinValue50000 = new Achievement(id++, "§6Coin-Wert 50.000", "Erreiche einen Gesamtwert von 50.000 Coins.", Material.EMERALD_BLOCK, Map.of(AchievementType.COIN_VALUE, () -> 50000), 2000);
+        Achievement coinValue100000 = new Achievement(id++, "§6Coin-Wert 100.000", "Erreiche einen Gesamtwert von 100.000 Coins.", Material.NETHERITE_BLOCK, Map.of(AchievementType.COIN_VALUE, () -> 100000), 5000);
+        Achievement coinValue500000 = new Achievement(id++, "§6Halber Weg geschafft", "Erreiche einen Gesamtwert von 500.000 Coins.", Material.DRAGON_EGG, Map.of(AchievementType.COIN_VALUE, () -> 500000), 10000);
 
         Achievement friend1 = new Achievement(id++, "§aIch hab Freunde", "Füge 1 Freund hinzu.", Material.PIGLIN_HEAD, Map.of(AchievementType.FRIEND, () -> 1), 50);
         Achievement friendsMaxed = new Achievement(id++, "§2Ich bin beliebt", "Erreiche das Limit der Freundesliste.", Material.PLAYER_HEAD, Map.of(AchievementType.FRIEND, friendsService::getMaxFriends), 200);

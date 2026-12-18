@@ -19,6 +19,7 @@ import com.wolfdrache.serverapi.ApiService;
 import com.wolfdrache.serverapi.gamemodes.GameCmdCategory;
 import com.wolfdrache.serverapi.gamemodes.GmLeaderboardCommand;
 import com.wolfdrache.serverapi.gamemodes.GmStatsCommand;
+import com.wolfdrache.serverapi.reports.ReportCategory;
 import com.wolfdrache.serverapi.reports.ReportService;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -189,7 +190,7 @@ public class LobbySecret extends JavaPlugin {
         bossBarTimer.startBossBarTask();
 
         ReportService reportService = ApiService.getReportService();
-        String baseReportCategory = reportService.getBaseCategoryName();
+        ReportCategory baseReportCategory = reportService.getBaseCategory();
         reportService.addReason(baseReportCategory, "chat");
         reportService.addReason(baseReportCategory, "skin");
         reportService.addReason(baseReportCategory, "hacking");

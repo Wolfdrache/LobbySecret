@@ -20,17 +20,13 @@ public class CoinLeaderBoard implements IStatsManager {
     private final LeaderBoardManager leaderBoardManager;
 
     public CoinLeaderBoard () {
-        this.leaderBoardManager = new LeaderBoardManager(LobbySecret.getInstance(), this::getPlayerStats, getStartLeaderBoard());
+        this.leaderBoardManager = new LeaderBoardManager(LobbySecret.getInstance(), this::getPlayerStats);
         instance = this;
     }
 
-    private List<UUID> getStartLeaderBoard() {
-        OfflinePlayer[] allOfflinePlayers = Bukkit.getOfflinePlayers();
-        List<UUID> playerUUIDs = new ArrayList<>();
-        for (OfflinePlayer player : allOfflinePlayers) {
-            playerUUIDs.add(player.getUniqueId());
-        }
-        return playerUUIDs;
+    @Override
+    public LeaderBoardManager getLeaderBoardManager() {
+        return leaderBoardManager;
     }
 
     public void onPlayerJoin(Player player) {
@@ -60,7 +56,6 @@ public class CoinLeaderBoard implements IStatsManager {
         player.sendMessage("§8§m------------------------------");
     }
 
-    @Override
     public void updateLeaderboard() {
         leaderBoardManager.updateLeaderboard();
     }
@@ -70,17 +65,10 @@ public class CoinLeaderBoard implements IStatsManager {
         leaderBoardManager.removeOldArmorstands(LobbySecret.getInstance());
     }
 
-    @Override
-    public void savePlayerStats(Player player, boolean removeAfter) {
-        return;
-    }
-
-    @Override
     public int getRankForPlayer(OfflinePlayer target) {
         return leaderBoardManager.getRank(target);
     }
 
-    @Override
     public OfflinePlayer getPlayerAtRank(int rank) {
         return leaderBoardManager.getPlayerAtRank(rank);
     }
@@ -89,7 +77,6 @@ public class CoinLeaderBoard implements IStatsManager {
         return leaderBoardManager.getLowestLeaderboardRank();
     }
 
-    @Override
     public int getPointsForRank(int rank) {
         return leaderBoardManager.getPointsOfRank(rank);
     }
