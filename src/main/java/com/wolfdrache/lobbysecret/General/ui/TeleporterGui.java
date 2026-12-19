@@ -52,6 +52,7 @@ public class TeleporterGui implements Listener {
         if (teleport != null) {
             player.teleport(teleport);
             player.playSound(player.getLocation(), Sound.ENTITY_SHULKER_TELEPORT, 1.0f, 0.5f);
+            player.closeInventory();
         }
     }
 

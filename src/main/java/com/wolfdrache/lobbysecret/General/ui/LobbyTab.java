@@ -50,7 +50,7 @@ public class LobbyTab {
         String date = now.toLocalDate().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         String time = now.toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
 
-        Component header = Helper.createComponent("§6§lPixelGames§7§l.§c§lzap§7§l.§e§lcluod §8| §7§lSpieler §aonline§8: §f" + onlinePlayers + "§7/" +  maxPlayers + "\n");
+        Component header = Helper.createComponent("§6§lPixelGames§7§l.§c§lzap§7§l.§e§lcloud §8| §7§lSpieler §aonline§8: §f" + onlinePlayers + "§7/" +  maxPlayers + "\n");
         Component footer = Helper.createComponent("\n§7§lDatum: §e" + date + " §8| §7§lUhrzeit: §e" + time +
             "\n§d§lDiscord§7§l: §7nutze §6/discord"
         );

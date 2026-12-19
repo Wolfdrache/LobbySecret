@@ -100,7 +100,7 @@ public class LobbyScoreBoard {
 
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
 
-        Objective objective = board.registerNewObjective("lobby", Criteria.DUMMY, Helper.createComponent("§6PixelGames§7.§czap§7.§ecluod"));
+        Objective objective = board.registerNewObjective("lobby", Criteria.DUMMY, Helper.createComponent("§6PixelGames§7.§czap§7.§ecloud"));
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         int score = 15;

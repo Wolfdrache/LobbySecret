@@ -228,4 +228,12 @@ public class LobbyProtectionListener implements Listener {
         if (event.getEntityType() == EntityType.ARMOR_STAND) return;
         event.setCancelled(true);
     }
+
+    @EventHandler
+    public void handSwap (PlayerSwapHandItemsEvent event) {
+        Player player = event.getPlayer();
+        if (lobbyManager.isOutOfLobby(player.getLocation())) return;
+        if (lobbyManager.isInBuildMode(player)) return;
+        event.setCancelled(true);
+    }
 }

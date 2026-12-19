@@ -60,7 +60,7 @@ public class AchievementHelper {
         AchievementHelper.titleManager = titleManager;
 
         int id = 1;
-        Achievement iLikeTrains = new Achievement(id++, "§7Ich mag Züge!", "Fahre 100x mit der Lobby-Bahn.", Material.MINECART, Map.of(AchievementType.TRAIN, () -> 100), 1000);
+        Achievement iLikeTrains = new Achievement(id++, "§7Ich mag Züge!", "Fahre 100x mit der Lobby-Bahn.", Material.MINECART, Map.of(AchievementType.TRAIN, () -> 100), 1000, true);
 
         Achievement coins500 = new Achievement(id++, "§6Coins-Sammler", "Sammle 500 Coins.", Material.GOLD_INGOT, Map.of(AchievementType.COINS, () -> 500), 100);
         Achievement coins1000 = new Achievement(id++, "§6Coins-Sammler 1.000", "Sammle 1.000 Coins.", Material.DIAMOND, Map.of(AchievementType.COINS, () -> 1000), 200);
